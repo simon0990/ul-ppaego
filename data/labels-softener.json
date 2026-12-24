@@ -1,0 +1,475 @@
+[
+ {
+  "id": "downy-mystique",
+  "name": "다우니 향수컬렉션(호텔 컬렉션) 미스티크 초고농축 섬유유연제",
+  "maker": "한국피앤지판매 (P&G)",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "다우니 미스티크",
+   "다우니 호텔 컬렉션 미스티크",
+   "다우니 향수컬렉션",
+   "Downy Mystique"
+  ],
+  "label": {
+   "status": "verified",
+   "bans": [
+    "direct_contact"
+   ],
+   "quote": "내용물을 섬유에 직접 붓지 않도록 주의!",
+   "ph": "원액(산성)",
+   "enzyme": null,
+   "source": {
+    "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000018738052",
+    "title": "다우니 호텔컬렉션 미스티크 2L 초고농축 섬유유연제 본품 1개",
+    "publisher": "SSG.COM",
+    "type": "retailer",
+    "checked": "2026-12-24"
+   },
+   "enzyme_source": null
+  },
+  "dose": {
+   "capsule_kg": null,
+   "text": "드럼 빨래량 7kg 초과 50mL(1컵), 5~7kg 33mL(2/3컵), 3~5kg 25mL(1/2컵), 3kg 미만 17mL(1/3컵). 마지막 헹굼 때 넣는다.",
+   "source_url": "https://www.ssg.com/item/itemView.ssg?itemId=1000018738052"
+  },
+  "kca": null,
+  "notes": "표시사항에 수건·기능성 의류·다운·방수·방염·유아 잠옷·울·실크를 쓰지 말라는 문구는 없음. dose.text는 표를 풀어 쓴 것(원문 그대로 아님)."
+ },
+ {
+  "id": "downy-indoor-dry",
+  "name": "다우니 초고농축 섬유유연제 실내 건조 프레시 클린",
+  "maker": "한국피앤지판매 (P&G)",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "다우니 실내건조",
+   "다우니 실내건조 플러스",
+   "다우니 프레시 클린"
+  ],
+  "label": {
+   "status": "verified",
+   "bans": [
+    "direct_contact"
+   ],
+   "quote": "내용물을 섬유에 직접 붓지 않도록 주의!",
+   "ph": null,
+   "enzyme": null,
+   "source": {
+    "url": "https://www.costco.co.kr/HomeKitchen/p/660491",
+    "title": "다우니 섬유유연제 실내건조 4L x 2",
+    "publisher": "코스트코 코리아",
+    "type": "retailer",
+    "checked": "2026-12-24"
+   },
+   "enzyme_source": null
+  },
+  "dose": null,
+  "kca": null,
+  "notes": "표시사항에 수건·기능성 의류·다운·방수·방염·유아 잠옷·울·실크를 쓰지 말라는 문구는 없음. 이 페이지에는 표준사용량 수치와 액성이 없음(\"표준사용량을 지켜주세요.\"만 있음). 페이지 주소 이름에는 Indoor Dry Plus가 들어 있음."
+ },
+ {
+  "id": "downy-white-tea-lily",
+  "name": "다우니 초고농축 섬유유연제 화이트티와 릴리",
+  "maker": "한국피앤지판매 (P&G)",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "다우니 화이트티와 릴리",
+   "다우니 퍼플",
+   "다우니 고농축 화이트티"
+  ],
+  "label": {
+   "status": "verified",
+   "bans": [
+    "direct_contact"
+   ],
+   "quote": "내용물을 섬유에 직접 붓지 않도록 주의!",
+   "ph": "원액(산성)",
+   "enzyme": null,
+   "source": {
+    "url": "https://www.ssg.com/item/itemView.ssg?itemId=0000008420854",
+    "title": "다우니 2L(화이트티&릴리 향)",
+    "publisher": "SSG.COM",
+    "type": "retailer",
+    "checked": "2026-12-24"
+   },
+   "enzyme_source": null
+  },
+  "dose": {
+   "capsule_kg": null,
+   "text": "드럼 빨래량 5kg 초과 2/3컵(33mL), 3~5kg 1/2컵(25mL), 3kg 미만 1/3컵(17mL).",
+   "source_url": "https://www.ssg.com/item/itemView.ssg?itemId=0000008420854"
+  },
+  "kca": null,
+  "notes": "표시사항에 수건·기능성 의류·다운·방수·방염·유아 잠옷·울·실크를 쓰지 말라는 문구는 없음. 같은 페이지의 제품정보 칸에는 액성이 \"약산성\"으로도 적혀 있어 두 표기가 다름. 코스트코의 '다우니 초고농축 섬유유연제 화이트 티' 4L 페이지(p/694586)도 같은 주의 문구. dose.text는 표를 풀어 쓴 것."
+ },
+ {
+  "id": "downy-expert",
+  "name": "다우니 엑스퍼트 실내건조",
+  "maker": "한국피앤지판매 (P&G)",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "다우니 엑스퍼트",
+   "Downy Expert"
+  ],
+  "label": {
+   "status": "not_found",
+   "bans": [],
+   "quote": null,
+   "ph": "약산성",
+   "enzyme": null,
+   "source": {
+    "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000034908405",
+    "title": "다우니 초고농축 섬유유연제 실내 건조 프레시 클린향 1L (품명: 다우니 엑스퍼트 실내건조 1L)",
+    "publisher": "SSG.COM",
+    "type": "retailer",
+    "checked": "2026-12-24"
+   },
+   "enzyme_source": null
+  },
+  "dose": null,
+  "kca": null,
+  "notes": "상품 필수정보에서 액성 \"약산성\"만 읽음. 사용상 주의사항과 표준사용량은 상세 이미지 안에 있어 읽지 못함."
+ },
+ {
+  "id": "downy-april-fresh",
+  "name": "다우니 섬유유연제 에이프릴 프레쉬 5.03L (미국 제조)",
+  "maker": "프록터 앤드 갬블(P&G), 수입 코스트코 코리아",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "다우니 에이프릴 프레쉬",
+   "다우니 에이프릴 후레쉬",
+   "Downy April Fresh"
+  ],
+  "label": {
+   "status": "verified",
+   "bans": [],
+   "quote": "용도 외에는 사용하지 마시오.",
+   "ph": null,
+   "enzyme": null,
+   "source": {
+    "url": "https://www.costco.co.kr/HomeKitchen/p/649272",
+    "title": "다우니섬유유연제에이프릴프레쉬 5.03L",
+    "publisher": "코스트코 코리아",
+    "type": "retailer",
+    "checked": "2026-12-24"
+   },
+   "enzyme_source": null
+  },
+  "dose": {
+   "capsule_kg": null,
+   "text": "세탁량 2kg : 20ml 사용(계량컵 눈금 1) / 세탁량 3~4kg : 40ml 사용(계량컵 눈금 2) / 세탁량 5kg : 75ml 사용(계량컵 눈금 3)",
+   "source_url": "https://www.costco.co.kr/HomeKitchen/p/649272"
+  },
+  "kca": null,
+  "notes": "표시사항에 수건·기능성 의류·다운·방수·방염·유아 잠옷·울·실크를 쓰지 말라는 문구는 없음. 섬유에 직접 붓지 말라는 문구도 이 페이지에는 없음. 액성 표기 없음. 미국 원제품 라벨(영문)은 읽지 못함."
+ },
+ {
+  "id": "snuggle-huggable-cotton",
+  "name": "스너글 초고농축 섬유유연제 허거블 코튼",
+  "maker": "유니레버코리아 (제조 켐스필드코리아)",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "스너글 허거블 코튼",
+   "Snuggle Huggable Cotton",
+   "스너글"
+  ],
+  "label": {
+   "status": "same_line",
+   "bans": [],
+   "quote": "표시사항에 기재된 제품의 용도 외에는 사용하지 마시오.",
+   "ph": "원액(약산성)",
+   "enzyme": null,
+   "source": {
+    "url": "https://m.ssg.com/item/itemView.ssg?itemId=1000632938297",
+    "title": "스너글 섬유유연제 2.6L(드림판타지)",
+    "publisher": "SSG.COM",
+    "type": "retailer",
+    "checked": "2026-12-24"
+   },
+   "enzyme_source": null
+  },
+  "dose": {
+   "capsule_kg": null,
+   "text": "(드림 판타지 표시) 빨래량 5kg 이상 36mL, 3~5kg 25mL, 3kg 이하 18mL, 손빨래 물 5L에 5mL.",
+   "source_url": "https://m.ssg.com/item/itemView.ssg?itemId=1000632938297"
+  },
+  "kca": null,
+  "notes": "같은 스너글 초고농축 라인의 '무드테라피 드림 판타지' 표시사항을 읽음. 허거블 코튼 표시는 컬리 상품 페이지가 상세 이미지 참조로만 되어 있어 읽지 못함. 표시사항에 수건·기능성 의류·다운·방수·방염·유아 잠옷·울·실크를 쓰지 말라는 문구는 없음."
+ },
+ {
+  "id": "aura-smoky-musk",
+  "name": "아우라 섬유유연제 스모키머스크",
+  "maker": "LG생활건강",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "아우라 스모키머스크",
+   "아우라 스모키머스크 자스민",
+   "샤프란 아우라",
+   "AURA"
+  ],
+  "label": {
+   "status": "verified",
+   "bans": [
+    "direct_contact"
+   ],
+   "quote": "⑤원액이 직접 의류에 닿을 경우 얼룩이나, 염착이 발생할 수 있으므로 직접 붓지 마십시오.",
+   "ph": "원액(약산성)",
+   "enzyme": null,
+   "source": {
+    "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000262376854",
+    "title": "아우라 섬유유연제 2.3L(스모키머스크)",
+    "publisher": "SSG.COM",
+    "type": "retailer",
+    "checked": "2026-12-24"
+   },
+   "enzyme_source": null
+  },
+  "dose": {
+   "capsule_kg": null,
+   "text": "물 10 L에 2.2 mL (일반) / 빨래량 4 kg에 20 mL (드럼)",
+   "source_url": "https://www.ssg.com/item/itemView.ssg?itemId=1000262376854"
+  },
+  "kca": null,
+  "notes": "표시사항에 수건·기능성 의류·다운·방수·방염·유아 잠옷·울·실크를 쓰지 말라는 문구는 없음. 페이지 상품명에는 '자스민'이 없고 '스모키머스크'로만 적혀 있음. 표준사용량의 \"2.2 mL\"는 페이지에 적힌 그대로이며 22 mL의 오기일 수 있음(확인 못 함)."
+ },
+ {
+  "id": "pigeon-pink-rose",
+  "name": "피죤 레귤러 섬유유연제 핑크로즈",
+  "maker": "피죤",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "피죤 핑크로즈",
+   "피죤 레귤러",
+   "Pigeon"
+  ],
+  "label": {
+   "status": "verified",
+   "bans": [],
+   "quote": "사용하기 전에 표시사항을 확인하시오.",
+   "ph": null,
+   "enzyme": null,
+   "source": {
+    "url": "https://www.costco.co.kr/HomeKitchen/Cleaning-Products/Laundry-Detergent/Pigeon-Regular-Fabric-Softener-31L-x-2-23L-x-4-PinkRose/p/668593-PR",
+    "title": "피죤 레귤러 섬유유연제 3.1L x 2 + 2.3L x 4 - 핑크로즈",
+    "publisher": "코스트코 코리아",
+    "type": "retailer",
+    "checked": "2026-12-24"
+   },
+   "enzyme_source": null
+  },
+  "dose": null,
+  "kca": null,
+  "notes": "이 페이지의 사용상 주의사항은 세 줄뿐이고 옷 종류 제한, 직접 붓지 말라는 문구, 표준사용량, 액성이 없음. 용기 라벨 전체는 읽지 못함."
+ },
+ {
+  "id": "lechatelard-peony",
+  "name": "르샤트라 섬유유연제 피오니부케",
+  "maker": "애경산업",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "르샤트라 피오니부케",
+   "르샤트라",
+   "Le Chatelard"
+  ],
+  "label": {
+   "status": "same_line",
+   "bans": [],
+   "quote": "의류에 부착된 세탁라벨을 확인 후 세탁 하시오.",
+   "ph": null,
+   "enzyme": null,
+   "source": {
+    "url": "https://www.costco.co.kr/HomeKitchen/p/632011",
+    "title": "르샤트라 라벤더부케 섬유유연제 2Lx4",
+    "publisher": "코스트코 코리아",
+    "type": "retailer",
+    "checked": "2026-12-24"
+   },
+   "enzyme_source": null
+  },
+  "dose": null,
+  "kca": null,
+  "notes": "같은 르샤트라 라인의 '라벤더부케' 표시를 읽음. 인용 문장 뒤에 \"(물 빨래 불가능한 의류, 의류에 금속이 부착되어 있는 경우 세탁에 주의하시오.)\"가 이어짐. 표시사항에 수건·기능성 의류·다운·방수·방염·유아 잠옷·울·실크를 쓰지 말라는 문구는 없음. 표준사용량·액성 표기 없음. 피오니부케 페이지(컬리)는 상세 이미지 참조로만 되어 있음."
+ },
+ {
+  "id": "salimbaekseo-softener",
+  "name": "살림백서 섬유유연제",
+  "maker": "살림백서",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "살림백서"
+  ],
+  "label": {
+   "status": "not_found",
+   "bans": [],
+   "quote": null,
+   "ph": null,
+   "enzyme": null,
+   "source": null,
+   "enzyme_source": null
+  },
+  "dose": null,
+  "kca": null,
+  "notes": "표시사항을 글자로 볼 수 있는 페이지를 찾지 못함."
+ },
+ {
+  "id": "lavoir-perfume",
+  "name": "라브아 퍼퓸 섬유유연제",
+  "maker": "원앤코 (제조 켐스필드코리아)",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "라브아",
+   "LAVOIR",
+   "라브아 퍼퓸"
+  ],
+  "label": {
+   "status": "same_line",
+   "bans": [
+    "direct_contact"
+   ],
+   "quote": "용액이 의류에 직접 닿을 경우 얼룩이나 염착될 수 있으므로 직접 붓지 마시오.",
+   "ph": null,
+   "enzyme": null,
+   "source": {
+    "url": "https://www.costco.co.kr/HomeKitchen/p/669119",
+    "title": "라브아 섬유유연제 프랑지파니 & 가이악 4L",
+    "publisher": "코스트코 코리아",
+    "type": "retailer",
+    "checked": "2026-12-24"
+   },
+   "enzyme_source": null
+  },
+  "dose": {
+   "capsule_kg": null,
+   "text": "세탁별 표준 사용량 5kg이상 20ml, 10kg이상 25ml 사용해주세요.",
+   "source_url": "https://www.costco.co.kr/HomeKitchen/p/669119"
+  },
+  "kca": null,
+  "notes": "라브아 '프랑지파니 & 가이악' 4L 표시를 읽음. 컬리의 '라브아 퍼퓸 대용량 섬유유연제 리필 2L 아이리스&피오니'는 상세 이미지 참조로만 되어 있어 읽지 못함. 코스트코 페이지의 제조사 표기는 '(주) 캠스필드코리아'. 표시사항에 수건·기능성 의류·다운·방수·방염·유아 잠옷·울·실크를 쓰지 말라는 문구는 없음."
+ },
+ {
+  "id": "uvue-softener",
+  "name": "우브에 섬유유연제",
+  "maker": "우브에",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "우브에",
+   "UVUE"
+  ],
+  "label": {
+   "status": "not_found",
+   "bans": [],
+   "quote": null,
+   "ph": null,
+   "enzyme": null,
+   "source": null,
+   "enzyme_source": null
+  },
+  "dose": null,
+  "kca": null,
+  "notes": "표시사항을 글자로 볼 수 있는 페이지를 찾지 못함. 제조사 이름도 확인 못 함."
+ },
+ {
+  "id": "landorin-softener",
+  "name": "란도린 섬유유연제",
+  "maker": "란도린",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "란도린",
+   "Laundrin"
+  ],
+  "label": {
+   "status": "not_found",
+   "bans": [],
+   "quote": null,
+   "ph": null,
+   "enzyme": null,
+   "source": null,
+   "enzyme_source": null
+  },
+  "dose": null,
+  "kca": null,
+  "notes": "표시사항을 글자로 볼 수 있는 페이지를 찾지 못함. 제조사 이름도 확인 못 함."
+ },
+ {
+  "id": "lenor-chosochwi",
+  "name": "레노아 초소취 섬유유연제",
+  "maker": "한국피앤지판매 (P&G)",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "레노아",
+   "레노아 초소취",
+   "Lenor"
+  ],
+  "label": {
+   "status": "same_line",
+   "bans": [
+    "direct_contact"
+   ],
+   "quote": "내용물을 섬유에 직접 붓지 않도록 주의!",
+   "ph": null,
+   "enzyme": null,
+   "source": {
+    "url": "https://www.costco.co.kr/HomeKitchen/p/680586",
+    "title": "레노아화이트머스크향 섬유유연제4L",
+    "publisher": "코스트코 코리아",
+    "type": "retailer",
+    "checked": "2026-12-24"
+   },
+   "enzyme_source": null
+  },
+  "dose": null,
+  "kca": null,
+  "notes": "국내 판매 '레노아 화이트머스크향' 4L 표시를 읽음. 일본판 '초소취' 표시는 읽지 못함. 표시사항에 수건·기능성 의류·다운·방수·방염·유아 잠옷·울·실크를 쓰지 말라는 문구는 없음. 표준사용량 수치·액성 표기 없음."
+ },
+ {
+  "id": "kanto-softener",
+  "name": "칸토 섬유유연제",
+  "maker": "칸토",
+  "role": "general",
+  "kind": "softener",
+  "form": "liquid",
+  "aliases": [
+   "칸토",
+   "KANTO"
+  ],
+  "label": {
+   "status": "not_found",
+   "bans": [],
+   "quote": null,
+   "ph": null,
+   "enzyme": null,
+   "source": null,
+   "enzyme_source": null
+  },
+  "dose": null,
+  "kca": null,
+  "notes": "표시사항을 글자로 볼 수 있는 페이지를 찾지 못함. 제조사 이름도 확인 못 함."
+ }
+]

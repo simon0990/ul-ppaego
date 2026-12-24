@@ -1,0 +1,2128 @@
+[
+  {
+    "id": "persil-disc",
+    "name": "퍼실 디스크 캡슐세제 (25g)",
+    "maker": "헨켈홈케어코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "퍼실 디스크",
+      "퍼실 딥클린 디스크",
+      "퍼실 딥클린",
+      "Persil Discs",
+      "퍼실 캡슐세제"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "wool",
+        "silk",
+        "neutral_only"
+      ],
+      "quote": "모, 견, 울, 실크 및 중성세제 사용 의류 및 금속 염료로 나염한 의류에는 사용하지 마십시오.",
+      "ph": "약알칼리성",
+      "enzyme": null,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/684863",
+        "title": "퍼실 디스크 캡슐세제 25g x 60pc",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": {
+      "capsule_kg": 7,
+      "text": "세탁물 7kg 이하 캡슐 1개, 7kg 초과 캡슐 2개. 20℃ 미만에서 세탁하면 잔여물이 남을 수 있음",
+      "source_url": "https://m.ssg.com/item/itemView.ssg?itemId=1000900676958"
+    },
+    "kca": null,
+    "notes": "금지 문구는 코스트코 상품정보 본문에서 읽음. 같은 쪽에 '손세탁용으로 사용하지 마시기 바랍니다'도 있음. 액성과 표준사용량은 SSG '퍼실 디스크 라벤더 캡슐세제 26개입'(25g) 상세 이미지의 표시사항: '원액(중성, 약알칼리성, pH 6.0~9.0)'. 성분표에 효소 이름 없음. 프로·파워 등 세부 라인 구분은 두 쪽 모두에 없음."
+  },
+  {
+    "id": "kirkland-ultra-clean-pacs",
+    "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+    "maker": "코스트코 코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "커클랜드 시그니춰 울트라 클린 팩세제(캡슐)",
+      "커클랜드 캡슐세제",
+      "커클랜드 팩세제",
+      "Kirkland Signature Ultra Clean Pacs"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": true,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/1899665",
+        "title": "커클랜드 시그니춰 울트라 클린 팩세제 140팩",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://www.ewg.org/cleaners/products/5878-KirklandSignatureUltraCleanPremiumLaundryDetergentPacsFreshScent",
+        "title": "Kirkland Signature Ultra Clean Premium Laundry Detergent Pacs, Fresh Scent",
+        "publisher": "EWG",
+        "type": "press",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": {
+      "capsule_kg": 6,
+      "text": "보통 빨래량(6kg 이하) 1팩, 많은 빨래량(6kg 초과) 2팩",
+      "source_url": "https://www.costco.co.kr/HomeKitchen/p/1899665"
+    },
+    "kca": {
+      "cold8": 2,
+      "warm25": 2,
+      "capsule_kg_text": "6kg 미만",
+      "cost4kg": 157,
+      "cost7kg": 314
+    },
+    "notes": "코스트코 상품정보에는 울·실크 등 옷감 금지 문구가 없음. 찬물 주의 문구도 없음. 한국 쪽 성분표에는 효소 이름이 없고, 효소 표기는 미국 판매 제품의 EWG 성분 목록('enzymes', 2020년 자료, 종류 미상) 기준이라 한국 판매 제품과 다를 수 있음. 소비자원 표의 권장 세탁량은 6kg미만."
+  },
+  {
+    "id": "kirkland-ultra-clean-liquid",
+    "name": "커클랜드 시그니춰 울트라 세탁세제 5.73L",
+    "maker": "코스트코 코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "커클랜드 울트라 클린 액체",
+      "커클랜드 액체세제",
+      "Kirkland Signature Ultra Clean Liquid"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/1899658",
+        "title": "커클랜드 시그니춰 울트라 세탁세제 5.73L",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": {
+      "capsule_kg": null,
+      "text": "적은 빨래량(4kg이하) 39ml, 보통(5kg) 49ml, 많은 빨래량(7kg이상) 69ml",
+      "source_url": "https://www.costco.co.kr/HomeKitchen/p/1899658"
+    },
+    "kca": null,
+    "notes": "코스트코 상품정보에는 옷감 금지 문구가 없음. 성분표에 효소 이름 없음, 형광증백제 FWA-5 표기 있음."
+  },
+  {
+    "id": "lavoir-indoor-dry-capsule",
+    "name": "라브아 실내건조 캡슐세제 아이리스&피오니",
+    "maker": "라브아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "라브아 캡슐세제",
+      "라브아 실내건조 캡슐세제",
+      "LAVOIR Capsule Detergent"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "wool",
+        "silk"
+      ],
+      "quote": "의류에 부착된 표기사항을 확인 후 세탁하십시오.(모,견,울,실크,금속이 부착된 의류, 염료로 나염한 의류에는 사용하지 마십시오.)",
+      "ph": null,
+      "enzyme": true,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/685437",
+        "title": "라브아실내건조캡슐세제 아이리스&피오니 60개",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/685437",
+        "title": "라브아실내건조캡슐세제 아이리스&피오니 60개",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": {
+      "capsule_kg": null,
+      "text": "찬물로 세탁하면 잔여물이 남을 수 있고, 이 경우 20°C 이상의 물로 재세탁",
+      "source_url": "https://www.costco.co.kr/HomeKitchen/p/685437"
+    },
+    "kca": null,
+    "notes": "같은 쪽 특징란은 '옷감 손상 없이 중성세제로 한번에'라고 쓰면서 주의사항은 모·견·울·실크에 쓰지 말라고 함. 액성 항목은 따로 없음. 효소는 광고 문구('덴마크 7종 효소') 기준이고 성분표에는 효소 이름이 없음."
+  },
+  {
+    "id": "actz-perfect-liquid",
+    "name": "액츠 퍼펙트 세탁세제",
+    "maker": "피죤",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "액츠 퍼펙트",
+      "액츠 퍼펙트(일반)",
+      "Act'z Perfect"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "silk",
+        "leather_fur",
+        "no_water_wash"
+      ],
+      "quote": "(가죽, 실크, 손세탁 불가의류 등은 사용하지 마시고",
+      "ph": null,
+      "enzyme": true,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/699387",
+        "title": "액츠 퍼펙트 세탁세제 2.7L x 2 + 2L x 3",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/699387",
+        "title": "액츠 퍼펙트 세탁세제 2.7L x 2 + 2L x 3",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "금지 문구에 울·모는 없고 가죽, 실크, 손세탁 불가 의류만 적혀 있음. '손세탁 불가의류'는 no_water_wash로 옮김. 효소는 광고 문구('9중 효소') 기준, 성분표에 효소 이름 없음. 액성 표기 없음."
+  },
+  {
+    "id": "liq-gel-essence",
+    "name": "리큐 진한 겔에센스 세탁세제",
+    "maker": "애경산업",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "리큐 진한겔",
+      "리큐 진한 겔",
+      "리큐 진한겔 딥클린",
+      "LiQ"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "no_water_wash",
+        "neutral_only"
+      ],
+      "quote": "(물 빨래 불가능한 의류, 중성세제 전용 의류 등은 사용하지 마시고, 의류에 금속이 부착되어 있는 경우 세탁에 주의하시오.)",
+      "ph": null,
+      "enzyme": true,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/523034",
+        "title": "리큐 진한 겔에센스 세탁세제 4.5L",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/523034",
+        "title": "리큐 진한 겔에센스 세탁세제 4.5L",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "울·실크를 이름으로 적지 않고 '중성세제 전용 의류'로 묶어 금지함. 효소는 광고 문구('얼룩제거 7종 효소 함유') 기준. 액성 표기 없음. 코스트코 판매명은 '진한 겔에센스'라 GenRank의 '진한겔 딥클린'과 향·세부명이 다를 수 있음."
+  },
+  {
+    "id": "liq-clean-power",
+    "name": "리큐 클린파워 세탁세제",
+    "maker": "애경산업",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "리큐클린파워",
+      "리큐 클린파워",
+      "LiQ Clean Power"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "no_water_wash",
+        "neutral_only"
+      ],
+      "quote": "(물 빨래 불가능한 의류, 중성세제 전용 의류 등은 사용하지 마시고, 의류에 금속이 부착되어 있는 경우 세탁에 주의하시오.)",
+      "ph": "약산성",
+      "enzyme": null,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/694438",
+        "title": "리큐클린파워 세탁세제 리필 2L x 6(일반/드럼)",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": {
+      "capsule_kg": null,
+      "text": "일반세탁기 물 30L에 30mL, 드럼세탁기 물 30L에 45mL",
+      "source_url": "https://www.costco.co.kr/HomeKitchen/p/694438"
+    },
+    "kca": null,
+    "notes": "쪽에 '약산성 포뮬라'라고 적혀 있는데도 중성세제 전용 의류에는 쓰지 말라고 함. 성분표에 효소 이름 없음."
+  },
+  {
+    "id": "sugarbubble-natural-bubble",
+    "name": "슈가버블 친환경 세탁세제 내추럴버블",
+    "maker": "슈가버블",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "슈가버블 내추럴버블",
+      "슈가버블 세탁세제",
+      "Sugar Bubble"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/654932",
+        "title": "슈가버블 친환경 세탁세제 내추럴버블 3L x 4",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "코스트코 상품정보에는 옷감 금지 문구가 없음. 성분표와 설명에 효소 표기가 보이지 않음(없다는 확인은 아님). 액성 표기 없음."
+  },
+  {
+    "id": "sugarbubble-oneshot-capsule",
+    "name": "슈가버블 원샷 캡슐세탁세제",
+    "maker": "슈가버블",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "슈가버블 캡슐세제",
+      "슈가버블 원샷"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/666557",
+        "title": "슈가버블 원샷 캡슐세탁세제 50입 x3",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "옷감 금지 문구는 없고 '손세탁용으로 사용하지 마시오'만 있음. 요청 목록에는 없지만 같은 브랜드 캡슐이라 넣음."
+  },
+  {
+    "id": "beat-powder",
+    "name": "비트 분말 세탁세제",
+    "maker": "라이온코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "powder",
+    "aliases": [
+      "비트 가루세제",
+      "때가쏙 비트",
+      "비트세탁세제",
+      "비트 더화이트 가루",
+      "Beat"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": true,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/519026",
+        "title": "비트세탁세제 7kg",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/519026",
+        "title": "비트세탁세제 7kg",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "옷감 금지 문구는 없고 \"세탁 전 '물세탁 가능', '산소계 표백제 사용 가능' 등 품질표시를 확인하고 사용하시오\"만 있음. 효소는 광고 문구('단백질 분해효소') 기준. 코스트코 판매 규격(7kg, 파우치 3kg x 2)에서 읽었고 '더화이트'·'때가쏙' 세부 제품 쪽은 따로 확인하지 않음."
+  },
+  {
+    "id": "frosch-aloe-vera",
+    "name": "프로쉬 알로에 베라 세탁세제",
+    "maker": "프로쉬",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "프로쉬 알로에베라 세탁세제",
+      "프로쉬 세탁세제",
+      "Frosch Aloe Vera"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": true,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/659117",
+        "title": "프로쉬 알로에 베라 세탁세제 3L x 2",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/659117",
+        "title": "프로쉬 알로에 베라 세탁세제 3L x 2",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "코스트코 상품정보에는 옷감 금지 문구가 없음. 효소는 광고 문구('핵심 6중 효소') 기준. 액성 표기 없음."
+  },
+  {
+    "id": "actz-premium-gel",
+    "name": "액츠 프리미엄 젤 세탁세제",
+    "maker": "피죤",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "액츠 프리미엄 젤",
+      "액츠 젤"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": true,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/625370",
+        "title": "액츠 프리미엄 젤 세탁세제 2.7L x 2 + 리필 1L x 4",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/625370",
+        "title": "액츠 프리미엄 젤 세탁세제 2.7L x 2 + 리필 1L x 4",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "코스트코 상품정보에는 옷감 금지 문구가 없음. 같은 액츠인 '퍼펙트'에는 가죽·실크 금지 문구가 있음. 효소는 광고 문구('8중 복합효소') 기준."
+  },
+  {
+    "id": "actz-capsule-compact-deepclean",
+    "name": "액츠 캡슐세제 컴팩트 딥클린",
+    "maker": "피죤",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "액츠 3way 캡슐세제 컴팩트 딥클린",
+      "액츠 캡슐세제",
+      "액츠 딥클린 캡슐세제"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": true,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/699392",
+        "title": "액츠 캡슐세제 컴팩트 딥클린 50개입 x 3",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/699392",
+        "title": "액츠 캡슐세제 컴팩트 딥클린 50개입 x 3",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": {
+      "capsule_kg": null,
+      "text": "찬물로 세탁하면 잔여물이 남을 수 있고, 이 경우 20℃ 이상의 물로 재세탁",
+      "source_url": "https://www.costco.co.kr/HomeKitchen/p/699392"
+    },
+    "kca": null,
+    "notes": "옷감 금지 문구는 없고 '세탁 전 의류에 부착된 표기사항, 물세탁 가능 여부 확인 후 세탁하시오'만 있음. 효소는 광고 문구('9중 효소 함유') 기준. 소비자원 시험 제품 '액츠 퍼펙트 딥클린 캡슐세제'와는 다른 규격임."
+  },
+  {
+    "id": "persil-advanced-gel",
+    "name": "퍼실 어드밴스드젤 세탁세제",
+    "maker": "헨켈홈케어코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "퍼실 어드밴스드 젤",
+      "퍼실 액체세제",
+      "퍼실 딥클린 액체",
+      "Persil Advanced Gel"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "wool",
+        "silk",
+        "neutral_only"
+      ],
+      "quote": "모, 견, 울, 실크 및 중성서제 사용 의류 및 금속 염료로 나염한 의류에는 사용하지 마십시오.",
+      "ph": null,
+      "enzyme": true,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/714105",
+        "title": "퍼실 어드밴스드젤 세탁세제 4.0L x 2",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/714105",
+        "title": "퍼실 어드밴스드젤 세탁세제 4.0L x 2",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": {
+      "capsule_kg": null,
+      "text": "세탁량 5kg에 40mL, 10kg에 80mL",
+      "source_url": "https://www.costco.co.kr/HomeKitchen/p/714105"
+    },
+    "kca": null,
+    "notes": "인용문의 '중성서제'는 쪽에 적힌 오타 그대로임. 효소는 광고 문구('파워 마이크로 효소') 기준. 요청 목록에는 없지만 퍼실 액체 대표 제품이라 넣음."
+  },
+  {
+    "id": "fiji-moraxella-capsule",
+    "name": "피지 모락셀라 냄새제거 캡슐세제",
+    "maker": "LG생활건강",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "피지 모락셀라 캡슐",
+      "FiJi 모락셀라 캡슐세제",
+      "피지 캡슐세제"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": "중성",
+      "enzyme": true,
+      "source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14232623887887",
+        "title": "◈피지 모락셀라 냄새제거 캡슐세제 [일드겸용] (캡슐) [사용법]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14232642838415",
+        "title": "◈피지 모락셀라 냄새제거 캡슐세제 [일드겸용] (캡슐) [제품특징]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": {
+      "capsule_kg": 7,
+      "text": "세탁물 7kg이하 캡슐1개, 7kg초과 캡슐2개. 20°C 미만에서는 잔여물이 남을 수 있음",
+      "source_url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14232623887887"
+    },
+    "kca": null,
+    "notes": "사용법 글에 울·실크 금지 문구가 없음. 액성은 성분/재질 글의 '액성: 원액(중성)'. 효소는 제품특징 글의 '효소 9종'."
+  },
+  {
+    "id": "fiji-deodorize99-indoor-dry",
+    "name": "피지 탈취99 실내건조 세탁세제 쿨링에디션",
+    "maker": "LG생활건강",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "피지 실내건조",
+      "FiJi 탈취99 실내건조",
+      "피지 세탁세제"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "wool",
+        "silk",
+        "no_water_wash",
+        "neutral_only"
+      ],
+      "quote": "모, 울, 견, 실크, 손세탁 불가 의류, 중성세제 전용의류 등은 사용하지 말 것",
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/12451077708943",
+        "title": "◈피지 탈취99 실내건조 세탁세제 쿨링에디션 [사용법]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": {
+      "capsule_kg": null,
+      "text": "물 5L 기준 일반세탁기 5ml, 드럼세탁기 7.7ml",
+      "source_url": "https://lghnhhelp.zendesk.com/hc/ko/articles/12451077708943"
+    },
+    "kca": null,
+    "notes": "같은 글에 '알칼리성 세제에 의해 변색될 수 있다'는 문구가 있으나 액성 항목은 이 글에 없음. 요청 목록의 '피지 모락셀라 캡슐'과 같은 브랜드의 액체 제품."
+  },
+  {
+    "id": "tech-supercaps-hyanggimax",
+    "name": "테크 수퍼캡스 향기맥스 캡슐세제",
+    "maker": "LG생활건강",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "테크 수퍼캡스",
+      "테크 캡슐세제",
+      "테크 향기맥스"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": "울, 섬세의류, 급속(스피드워시) 코스등 물리력이 약하거나 세탁시간이 짧은 코스에 사용하지 마십시오.",
+      "ph": "중성",
+      "enzyme": true,
+      "source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14051566924815",
+        "title": "◈테크 수퍼캡스 향기맥스 캡슐세제 [사용법]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14051599224207",
+        "title": "◈테크 수퍼캡스 향기맥스 캡슐세제 [효능/효과]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": {
+      "capsule_kg": 4,
+      "text": "세탁물 4Kg이하 캡슐 1개, 4kg초과 캡슐 2개",
+      "source_url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14051566924815"
+    },
+    "kca": null,
+    "notes": "옷감이 아니라 '울, 섬세의류 코스'에 쓰지 말라는 문구라 bans는 비워 둠. 액성은 성분/재질 글의 '액성: 중성 (원액)'인데도 울 코스는 금지. 효소는 '9종 파워효소'."
+  },
+  {
+    "id": "tech-supercaps-extreme-clean",
+    "name": "테크 수퍼캡스 익스트림 클린 캡슐세제",
+    "maker": "LG생활건강",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "테크 익스트림 클린",
+      "테크 수퍼캡스 익스트림"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": "울 섬세의류, 급속(스피드워시)코스등 물리력이 약하거나 세탁시간이 짧은 코스에 사용하지 마십시오.",
+      "ph": "중성",
+      "enzyme": true,
+      "source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/18248595491087",
+        "title": "◈테크 수퍼캡스 익스트림 클린 캡슐세제 [사용법]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/18248568358671",
+        "title": "◈테크 수퍼캡스 익스트림 클린 캡슐세제 [효능/효과]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": {
+      "capsule_kg": 4,
+      "text": "세탁물 4kg 이하 캡슐 1개, 4kg 초과~7kg 이하 2개, 7kg 초과 3개",
+      "source_url": "https://lghnhhelp.zendesk.com/hc/ko/articles/18248595491087"
+    },
+    "kca": null,
+    "notes": "옷감이 아니라 울·섬세의류 코스 금지 문구라 bans는 비워 둠. 액성은 성분/재질 글의 '중성 (표준사용량)'."
+  },
+  {
+    "id": "tech-supercaps-power-deepclean",
+    "name": "테크 수퍼캡스 파워 딥클린 캡슐세제",
+    "maker": "LG생활건강",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "테크 파워 딥클린",
+      "테크 딥클린 캡슐세제"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": "중성",
+      "enzyme": true,
+      "source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14051565004047",
+        "title": "◈테크 수퍼캡스 파워 딥클린 캡슐세제 [사용법]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14051554240271",
+        "title": "◈테크 수퍼캡스 파워 딥클린 캡슐세제 [효능/효과]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": {
+      "capsule_kg": 4,
+      "text": "세탁물 4Kg 이하 캡슐 1개, 4kg초과~7Kg이하 2개, 7Kg초과 3개",
+      "source_url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14051565004047"
+    },
+    "kca": null,
+    "notes": "사용법 글에서 울·실크 금지 문구를 찾지 못함. 액성은 성분/재질 글의 '액성: 중성 (원액)'. 효소는 '8종 파워효소'."
+  },
+  {
+    "id": "tech-ultra-concentrated-capsule",
+    "name": "테크 초고농축 캡슐세제",
+    "maker": "LG생활건강",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "테크 초고농축 캡슐",
+      "테크 캡슐"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/13035016922255",
+        "title": "◈테크 초고농축 캡슐세제 [사용법]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": {
+      "capsule_kg": 4,
+      "text": "세탁물 4Kg 이하 캡슐 1개, 4kg 초과~7Kg 이하 2개, 7Kg 초과 3개. 20°C 미만에서는 잔여물이 남을 수 있음",
+      "source_url": "https://lghnhhelp.zendesk.com/hc/ko/articles/13035016922255"
+    },
+    "kca": null,
+    "notes": "사용법 글에 울·실크·중성세제 관련 문구가 없음. 액성과 효소는 이 글에 없음."
+  },
+  {
+    "id": "tech-wooldry-capsule",
+    "name": "테크 수퍼캡스 울드라이 캡슐세제",
+    "maker": "LG생활건강",
+    "role": "wool_ok",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "테크 울드라이 캡슐세제",
+      "울드라이 캡슐",
+      "Tech Wool & Delicates Pods"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": "중성",
+      "enzyme": true,
+      "source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14051552574095",
+        "title": "◈테크 수퍼캡스 울드라이 캡슐세제 [일드겸용] (캡슐) [사용법]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14051529986703",
+        "title": "◈테크 수퍼캡스 울드라이 캡슐세제 [일드겸용] (캡슐) [효능/효과]",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": {
+      "capsule_kg": 4,
+      "text": "세탁물 4Kg이하 캡슐 1개, 4kg초과 캡슐 2개",
+      "source_url": "https://lghnhhelp.zendesk.com/hc/ko/articles/14051552574095"
+    },
+    "kca": null,
+    "notes": "효능 글: '울, 캐시미어, 실크 등 민감한 소재 의류의 수축/늘어남 방지를 도와'. 액성은 성분/재질 글의 '액성: 중성 (원액)'. 효소 '7종 파워효소' 표기가 있어 단백질 섬유에 대한 효소 종류는 따로 확인이 필요함. 코스트코 쪽에는 20℃ 미만 잔여물 주의가 있음."
+  },
+  {
+    "id": "tech-wooldry",
+    "name": "테크 울드라이 (오리지널, 엑스퍼트)",
+    "maker": "LG생활건강",
+    "role": "wool_ok",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "울드라이",
+      "테크 울드라이",
+      "울드라이 오리지널",
+      "울드라이 엑스퍼트",
+      "Wool Dry"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": "중성",
+      "enzyme": null,
+      "source": {
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/5638582399503",
+        "title": "테크 중성세제 (울드라이 오리지널, 울드라이 엑스퍼트) 사용방법",
+        "publisher": "LG생활건강 고객센터",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": {
+      "capsule_kg": null,
+      "text": "패키지 뒷면 표준사용량만큼 계량컵으로 계량. 손빨래는 미지근한 물",
+      "source_url": "https://lghnhhelp.zendesk.com/hc/ko/articles/5638582399503"
+    },
+    "kca": null,
+    "notes": "'울, 실크, 100% 순면 소재 옷을 세탁할 수 있는 세탁세제입니다.' 드라이크리닝 표기 옷은 세탁소에 맡기라고 안내함."
+  },
+  {
+    "id": "aekyung-wool-shampoo",
+    "name": "울샴푸 오리지널",
+    "maker": "애경산업",
+    "role": "wool_ok",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "울샴푸",
+      "애경 울샴푸",
+      "Wool Shampoo"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": "중성",
+      "enzyme": true,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/659545",
+        "title": "울샴푸 오리지널 2L + 리필 1.8L x 5팩",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/659545",
+        "title": "울샴푸 오리지널 2L + 리필 1.8L x 5팩",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "'중성 ph로 니트, 블라우스 등의 섬세한 의류 케어'. 주의사항은 물 빨래 불가능한 의류만 언급. '덴마크산 효소 함유' 광고 문구가 있어 효소 종류는 따로 확인이 필요함."
+  },
+  {
+    "id": "beat-lavender-clean-capsule",
+    "name": "비트 라벤더 클린 캡슐세제",
+    "maker": "라이온코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "비트 캡슐세제",
+      "비트 라벤더클린 캡슐세제",
+      "비트팟 캡슐세제",
+      "비트 캡슐",
+      "Beat capsule"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "wool",
+        "silk",
+        "leather_fur",
+        "neutral_only",
+        "no_water_wash"
+      ],
+      "quote": "물세탁 할 수 없는 의류[모(울), 견(실크), 가죽 등] 및 중성세제 전용 의류, 금속 염료로 날염한 의류",
+      "ph": "약알칼리성",
+      "enzyme": null,
+      "source": {
+        "url": "https://www.kurly.com/goods/1001495113",
+        "title": "[비트] 세탁 캡슐세제 (42입) 3종 (택1) 상세 이미지의 표시사항",
+        "publisher": "컬리",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": {
+      "capsule_kg": 7,
+      "text": "캡슐세제 1개 보통 빨래량 ~7kg 까지, 7kg 이상 2개. 잔여물이 남으면 15°C 이상의 온수로 한번 더 헹굼",
+      "source_url": "https://www.kurly.com/goods/1001495113"
+    },
+    "kca": {
+      "cold8": 2,
+      "warm25": 3,
+      "capsule_kg_text": "7kg 미만",
+      "cost4kg": 807,
+      "cost7kg": 807
+    },
+    "notes": "컬리 상세 이미지 속 라벨(제품명 '비트팟 캡슐세제', 옵션에 라벤더클린 포함)을 화면으로 읽음. 인용문 뒤는 '…기타 염색상태가 불량한 의류에는 사용하지 마시오.'로 이어짐. 액성 표기는 '원액(중성, 약알칼리성)'. '손세탁용으로는 사용하지 마시오', \"찬물로 '쾌속모드' 진행 시 용해도에 영향\" 문구도 있음. 성분표에 효소 이름 없음."
+  },
+  {
+    "id": "beat-ultra-compact-indoor-dry-capsule",
+    "name": "비트 캡슐세제 울트라콤팩트 실내건조",
+    "maker": "라이온코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "비트 울트라콤팩트 캡슐세제",
+      "비트 울트라 세탁 캡슐세제",
+      "비트 콤팩트 실내건조 캡슐세제"
+    ],
+    "label": {
+      "status": "same_line",
+      "bans": [
+        "wool",
+        "silk",
+        "leather_fur",
+        "neutral_only",
+        "no_water_wash"
+      ],
+      "quote": "물세탁 할 수 없는 의류[모(울), 견(실크), 가죽 등] 및 중성세제 전용 의류, 금속 염료로 날염한 의류",
+      "ph": "약알칼리성",
+      "enzyme": null,
+      "source": {
+        "url": "https://www.kurly.com/goods/1000907610",
+        "title": "[비트] 울트라 세탁 캡슐세제 (50입) 3종 (택1) 상세 이미지의 표시사항",
+        "publisher": "컬리",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "같은 판매 쪽(옵션: 콤팩트 실내건조·추가헹굼제로·딥프레시)에 실린 라벨은 '비트 울트라콤팩트 캡슐세제 딥&프레시(허브 포레스트)' 것임. 신고번호(EA21-03-0856)와 주의사항 문구가 비트 캡슐세제와 같음. 실내건조 라벨 자체는 보지 못함."
+  },
+  {
+    "id": "actz-perfect-deepclean-capsule",
+    "name": "액츠 퍼펙트 딥클린 캡슐세제",
+    "maker": "피죤",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "액츠 퍼펙트 캡슐세제 딥클린",
+      "액츠 퍼펙트 딥클린 캡슐 세탁세제",
+      "액츠 캡슐세제",
+      "액츠 실내건조/퍼펙트 딥클린 캡슐세제"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": "중성",
+      "enzyme": null,
+      "source": {
+        "url": "https://www.kurly.com/goods/1000906440",
+        "title": "[액츠] 퍼펙트 캡슐세제 딥클린 28개입 상세 이미지의 표시사항",
+        "publisher": "컬리",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": {
+      "capsule_kg": 5,
+      "text": "세탁물 5kg 이하 캡슐 1개, 5kg 이상 캡슐 2개. 수온이 20℃ 미만이면 잔여물이 남을 수 있음",
+      "source_url": "https://www.kurly.com/goods/1000906440"
+    },
+    "kca": {
+      "cold8": 1,
+      "warm25": 3,
+      "capsule_kg_text": "5kg 이하",
+      "cost4kg": 425,
+      "cost7kg": 850
+    },
+    "notes": "라벨에 울·실크 금지 문구가 없고 '세탁 전 의류에 부착된 표기사항, 물세탁 가능 여부 확인 후 세탁하십시오'만 있음. 액성 '원액(중성)'. 성분표에 효소 이름 없음. '실내건조' 캡슐 라벨은 따로 보지 못함."
+  },
+  {
+    "id": "snuggle-capsule-huggable-cotton",
+    "name": "스너글 캡슐 세탁세제 허거블 코튼 클린 앤 케어",
+    "maker": "유니레버코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "스너글 캡슐 세탁세제",
+      "스너글 캡슐세제",
+      "스너글 허거블 코튼",
+      "Snuggle"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "no_water_wash"
+      ],
+      "quote": "물세탁이 가능한 의류에만 사용하시고 세탁 전 의류에 부착된 품질표시 및 취급사항을 반드시 확인하시오.",
+      "ph": "중성",
+      "enzyme": null,
+      "source": {
+        "url": "https://www.kurly.com/goods/1000609938",
+        "title": "[스너글] 캡슐세제 (30개입) 2종 (택1) 상세 이미지의 표시사항",
+        "publisher": "컬리",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": {
+      "capsule_kg": 7,
+      "text": "세탁량 7kg에 캡슐 1개, 7kg 초과 2개",
+      "source_url": "https://www.kurly.com/goods/1000609938"
+    },
+    "kca": {
+      "cold8": 1,
+      "warm25": 2,
+      "capsule_kg_text": "7kg 이하",
+      "cost4kg": 950,
+      "cost7kg": 950
+    },
+    "notes": "컬리 상세 이미지 속 라벨을 화면으로 읽음. 울·실크를 이름으로 금지하지 않음. 액성 '원액(중성), 표준사용량(중성)'. 라벨 사용물질과 쪽 설명에 효소 표기가 보이지 않음(없다는 확인은 아님). 제조는 전진바이오팜."
+  },
+  {
+    "id": "persil-disc-pro",
+    "name": "퍼실 디스크 프로 (파우치)",
+    "maker": "헨켈홈케어코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "퍼실 디스크 프로",
+      "Persil Discs Pro"
+    ],
+    "label": {
+      "status": "same_line",
+      "bans": [
+        "wool",
+        "silk",
+        "neutral_only"
+      ],
+      "quote": "모, 견, 울, 실크 및 중성세제 사용 의류 및 금속 염료로 나염한 의류에는 사용하지 마십시오.",
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/684863",
+        "title": "퍼실 디스크 캡슐세제 25g x 60pc",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": {
+      "cold8": 2,
+      "warm25": 3,
+      "capsule_kg_text": "7kg 이하",
+      "cost4kg": 525,
+      "cost7kg": 525
+    },
+    "notes": "금지 문구는 같은 퍼실 디스크 라인의 코스트코 판매 규격(퍼실 디스크 캡슐세제 25g x 60pc)에서 읽은 것. '프로' 라벨 자체는 보지 못함."
+  },
+  {
+    "id": "persil-disc-indoor-dry",
+    "name": "퍼실 디스크 실내건조",
+    "maker": "헨켈홈케어코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "퍼실 딥클린 디스크 실내건조"
+    ],
+    "label": {
+      "status": "same_line",
+      "bans": [
+        "wool",
+        "silk",
+        "neutral_only"
+      ],
+      "quote": "모, 견, 울, 실크 및 중성세제 사용 의류 및 금속 염료로 나염한 의류에는 사용하지 마십시오.",
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/684863",
+        "title": "퍼실 디스크 캡슐세제 25g x 60pc",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "금지 문구는 같은 퍼실 디스크 라인의 코스트코 판매 규격(퍼실 디스크 캡슐세제 25g x 60pc)에서 읽은 것. 이 제품 라벨 자체는 보지 못함."
+  },
+  {
+    "id": "persil-disc-power",
+    "name": "퍼실 디스크 파워",
+    "maker": "헨켈홈케어코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "퍼실 파워 디스크"
+    ],
+    "label": {
+      "status": "same_line",
+      "bans": [
+        "wool",
+        "silk",
+        "neutral_only"
+      ],
+      "quote": "모, 견, 울, 실크 및 중성세제 사용 의류 및 금속 염료로 나염한 의류에는 사용하지 마십시오.",
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/684863",
+        "title": "퍼실 디스크 캡슐세제 25g x 60pc",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "금지 문구는 같은 퍼실 디스크 라인의 코스트코 판매 규격(퍼실 디스크 캡슐세제 25g x 60pc)에서 읽은 것. 이 제품 라벨 자체는 보지 못함."
+  },
+  {
+    "id": "persil-micro-enzyme-disc",
+    "name": "퍼실 캡슐세제 마이크로 효소 디스크",
+    "maker": "헨켈홈케어코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "퍼실 마이크로 효소 디스크"
+    ],
+    "label": {
+      "status": "same_line",
+      "bans": [
+        "wool",
+        "silk",
+        "neutral_only"
+      ],
+      "quote": "모, 견, 울, 실크 및 중성세제 사용 의류 및 금속 염료로 나염한 의류에는 사용하지 마십시오.",
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/684863",
+        "title": "퍼실 디스크 캡슐세제 25g x 60pc",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "금지 문구는 같은 퍼실 디스크 라인의 코스트코 판매 규격(퍼실 디스크 캡슐세제 25g x 60pc)에서 읽은 것. 이 제품 라벨 자체는 보지 못함."
+  },
+  {
+    "id": "kapod-dual-core-capsule",
+    "name": "카포드 듀얼코어 4in1 캡슐세탁세제 (브라이트닝)",
+    "maker": "오우지코리아(웰스로만)",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "카포드 듀얼코어 캡슐",
+      "카포드 캡슐세제",
+      "웰스로만 카포드 듀얼코어 캡슐세제",
+      "Kapod"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [],
+      "quote": null,
+      "ph": "약알칼리성",
+      "enzyme": true,
+      "source": {
+        "url": "https://m.ssg.com/item/itemView.ssg?itemId=1000686867947",
+        "title": "카포드 듀얼코어 4in1 캡슐세탁세제 30+35개입 (브라이트닝 / 파워플러스) 상세 이미지의 표시사항",
+        "publisher": "SSG.COM",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://m.ssg.com/item/itemView.ssg?itemId=1000686867947",
+        "title": "카포드 듀얼코어 4in1 캡슐세탁세제 상세 이미지의 사용물질(서브틸리신)",
+        "publisher": "SSG.COM",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨 주의사항 11개 항목에 울·실크·중성세제 관련 문구가 없음. 액성 '원액(약알칼리성)'이고 주요물질에 단백질 분해효소 '서브틸리신'이 적혀 있음. '손세탁용으로 사용하지 마시기 바랍니다'는 있음. 표준사용량은 화면에서 확인하지 못함. 브라이트닝 라벨 기준."
+  },
+  {
+    "id": "nobrand-ssg-laundry-liquid-2l",
+    "name": "노브랜드 쓱 세탁세제 (액체) 2L",
+    "maker": "이마트(제조 라이온코리아)",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "쓱 세탁세제",
+      "노브랜드 쓱 세탁세제",
+      "노브랜드 세탁세제"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "wool",
+        "silk",
+        "leather_fur",
+        "no_water_wash",
+        "neutral_only"
+      ],
+      "quote": "물세탁 할 수 없는 의류 [모(울) / 견(실크) / 가죽]",
+      "ph": "약알칼리성",
+      "enzyme": null,
+      "source": {
+        "url": "https://m.ssg.com/item/itemView.ssg?itemId=1000704229732",
+        "title": "쓱 세탁세제 2L (겸용)",
+        "publisher": "SSG.COM(이마트)",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": {
+      "capsule_kg": null,
+      "text": "(일반) 세탁수 5 L 에 세제 5 mL / (드럼) 세탁수 5 L 에 세제 10.8 mL",
+      "source_url": "https://m.ssg.com/item/itemView.ssg?itemId=1000704229732"
+    },
+    "kca": null,
+    "notes": "'사용 불가능 의류' 목록에 인용문과 '금속 염료로 날염한 의류', '기타 염색상태가 불량한 의류', '중성세제 사용 의류'가 있음. 액성 '원액(약알칼리성)'. 사용물질에 효소 표기 없음."
+  },
+  {
+    "id": "nobrand-laundry-detergent-4l",
+    "name": "노브랜드 세탁세제 4L",
+    "maker": "이마트",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "노브랜드 세탁세제 4L",
+      "노브랜드 세탁세제 4L(일반/드럼 겸용)",
+      "No Brand 세탁세제"
+    ],
+    "label": {
+      "status": "same_line",
+      "bans": [
+        "wool",
+        "silk",
+        "leather_fur",
+        "no_water_wash",
+        "neutral_only"
+      ],
+      "quote": "물세탁 할 수 없는 의류 [모(울) / 견(실크) / 가죽]",
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://m.ssg.com/item/itemView.ssg?itemId=1000704229732",
+        "title": "쓱 세탁세제 2L (겸용)",
+        "publisher": "SSG.COM(이마트)",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "문구는 같은 노브랜드 액체세제 '쓱 세탁세제 2L' 쪽에서 읽은 것. 4L는 그 쪽의 추천 상품으로만 보였고 4L 라벨은 확인하지 못함."
+  },
+  {
+    "id": "tech-extreme-clean-liquid",
+    "name": "테크 익스트림클린 세탁세제",
+    "maker": "LG생활건강",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "테크 익스트림클린",
+      "테크 액체세제",
+      "테크 베이킹소다 세탁세제"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "wool",
+        "silk",
+        "no_water_wash",
+        "neutral_only"
+      ],
+      "quote": "(모, 울, 견, 실크, 손세탁 불가의류, 중성세제 전용의류 등은 사용하지 마십시오)",
+      "ph": "약알칼리성",
+      "enzyme": true,
+      "source": {
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000525151289&siteNo=6001&salestrNo=2037",
+        "title": "테크 익스트림클린 세탁세제 2.6L",
+        "publisher": "SSG.COM(이마트)",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": {
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000525151289&siteNo=6001&salestrNo=2037",
+        "title": "테크 익스트림클린 세탁세제 2.6L",
+        "publisher": "SSG.COM(이마트)",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      }
+    },
+    "dose": {
+      "capsule_kg": null,
+      "text": "일반-물 5 L에 5 mL, 드럼-물 5 L에 7.7 mL",
+      "source_url": "https://www.ssg.com/item/itemView.ssg?itemId=1000525151289&siteNo=6001&salestrNo=2037"
+    },
+    "kca": null,
+    "notes": "액성 '원액(약알칼리성)'. 효소는 광고 문구('테크 베이킹소다+얼룩제거효소') 기준이고 성분표에는 효소 이름이 없음."
+  },
+  {
+    "id": "tech-clean-and-refresh",
+    "name": "테크 클린앤리프레시",
+    "maker": "LG생활건강",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "테크 클린앤리프레시",
+      "테크 클린 앤 리프레시",
+      "Tech Clean & Refresh"
+    ],
+    "label": {
+      "status": "same_line",
+      "bans": [
+        "wool",
+        "silk",
+        "no_water_wash",
+        "neutral_only"
+      ],
+      "quote": "(모, 울, 견, 실크, 손세탁 불가의류, 중성세제 전용의류 등은 사용하지 마십시오)",
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000525151289&siteNo=6001&salestrNo=2037",
+        "title": "테크 익스트림클린 세탁세제 2.6L",
+        "publisher": "SSG.COM(이마트)",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "LG생활건강 고객센터에서 '클린앤리프레시' 글을 찾지 못함. 문구는 같은 테크 액체세제 '익스트림클린 세탁세제 2.6L' 것. 피지 탈취99 실내건조 액체에도 거의 같은 문구가 있음."
+  },
+  {
+    "id": "tech-indoor-dry-liquid",
+    "name": "테크 실내건조 액체 세탁세제",
+    "maker": "LG생활건강",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "테크 실내건조",
+      "테크 실내건조 세탁세제"
+    ],
+    "label": {
+      "status": "verified",
+      "bans": [
+        "no_water_wash"
+      ],
+      "quote": "드라이클리닝 전용의류에 사용하지 마시고, 견, 모, 쿠프라, 아세테이트, 마, 고급면, 화학섬유 중에서 물세탁이 가능한 옷에만 사용하십시오.",
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000380342952",
+        "title": "테크 실내건조 액체 세탁세제 2L x 4개 일반/드럼 택 1",
+        "publisher": "SSG.COM",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "같은 테크 액체인데 익스트림클린과 달리 견·모를 이름으로 금지하지 않고 '물세탁이 가능한 옷에만'이라고 적음. 액성 표기는 쪽에서 찾지 못함."
+  },
+  {
+    "id": "actz-perfect-indoor-dry",
+    "name": "액츠 퍼펙트 실내건조",
+    "maker": "피죤",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "액츠 퍼펙트 실내건조",
+      "액츠 실내건조"
+    ],
+    "label": {
+      "status": "same_line",
+      "bans": [
+        "silk",
+        "leather_fur",
+        "no_water_wash"
+      ],
+      "quote": "(가죽, 실크, 손세탁 불가의류 등은 사용하지 마시고",
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/699387",
+        "title": "액츠 퍼펙트 세탁세제 2.7L x 2 + 2L x 3",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "문구는 같은 액츠 퍼펙트 라인의 '액츠 퍼펙트 세탁세제'(코스트코) 것. 실내건조 라벨은 보지 못함."
+  },
+  {
+    "id": "liq-gel-hybrid-indoor-dry",
+    "name": "리큐 진한겔 하이브리드 실내건조",
+    "maker": "애경산업",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "리큐 진한겔 하이브리드 실내건조",
+      "리큐 실내건조"
+    ],
+    "label": {
+      "status": "same_line",
+      "bans": [
+        "no_water_wash",
+        "neutral_only"
+      ],
+      "quote": "(물 빨래 불가능한 의류, 중성세제 전용 의류 등은 사용하지 마시고, 의류에 금속이 부착되어 있는 경우 세탁에 주의하시오.)",
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.costco.co.kr/HomeKitchen/p/523034",
+        "title": "리큐 진한 겔에센스 세탁세제 4.5L",
+        "publisher": "코스트코 코리아",
+        "type": "retailer",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "문구는 같은 리큐 진한겔 라인의 '리큐 진한 겔에센스 세탁세제 4.5L'(코스트코) 것. 리큐 클린파워에도 같은 문구가 있음. 하이브리드 실내건조 라벨은 보지 못함."
+  },
+  {
+    "id": "liq-mini-power-capsule-fresh-cotton",
+    "name": "리큐 미니파워캡슐 프레시코튼",
+    "maker": "애경산업",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "리큐 미니파워캡슐",
+      "미니파워캡슐 프레시코튼",
+      "리큐 캡슐세제"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081402",
+        "title": "비교공감 제2026-13호 캡슐형 세탁세제",
+        "publisher": "한국소비자원(소비자24)",
+        "type": "government",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": {
+      "cold8": 1,
+      "warm25": 2,
+      "capsule_kg_text": "4kg 미만",
+      "cost4kg": 367,
+      "cost7kg": 734
+    },
+    "notes": "소비자원 시험값만 있음. 컬리 판매 쪽은 내용이 열리지 않았고 11번가는 가져오기가 거부되어 라벨 문구를 읽지 못함. 같은 리큐 액체(진한 겔에센스, 클린파워)는 '중성세제 전용 의류' 금지 문구가 있음."
+  },
+  {
+    "id": "tech-superball-capsule-alpha",
+    "name": "테크 수퍼볼 캡슐세제 알파",
+    "maker": "LG생활건강",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "테크 수퍼볼 캡슐세제",
+      "테크 수퍼볼",
+      "수퍼볼 캡슐세제"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081402",
+        "title": "비교공감 제2026-13호 캡슐형 세탁세제",
+        "publisher": "한국소비자원(소비자24)",
+        "type": "government",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": {
+      "cold8": 2,
+      "warm25": 3,
+      "capsule_kg_text": "7kg 이하",
+      "cost4kg": 510,
+      "cost7kg": 510
+    },
+    "notes": "소비자원 시험값만 있음. LG생활건강 고객센터에는 '수퍼볼' 글이 없고(수퍼캡스만 있음) SSG 판매 쪽 본문은 상세가 열리지 않음. 같은 테크 캡슐인 수퍼캡스 향기맥스·익스트림 클린은 '울, 섬세의류 코스에 사용하지 마십시오'라고 적음."
+  },
+  {
+    "id": "saenggong-capsule-lavender",
+    "name": "생활공작소 고농축 캡슐형 세탁세제 라벤더향",
+    "maker": "생활공작소",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "생활공작소 캡슐형 세탁세제",
+      "생활공작소 캡슐세제"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": {
+        "url": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1081402",
+        "title": "비교공감 제2026-13호 캡슐형 세탁세제",
+        "publisher": "한국소비자원(소비자24)",
+        "type": "government",
+        "checked": "2026-12-24"
+      },
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": {
+      "cold8": 1,
+      "warm25": 2,
+      "capsule_kg_text": "4kg 이하",
+      "cost4kg": 189,
+      "cost7kg": 378
+    },
+    "notes": "소비자원 시험값만 있음. 같은 보고서에서 알레르기 유발 성분 3종 표시 누락으로 표시 부적합. 라벨의 옷감 문구는 읽지 못함."
+  },
+  {
+    "id": "huggly-8in1-deep-clean-capsule",
+    "name": "허글리 8in1 딥 클린 초고농축 캡슐세제",
+    "maker": "허글리",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "허글리 캡슐세제",
+      "허글리 8in1"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "labiekit-ssokteuneo-capsule",
+    "name": "라비킷 쏙트너 캡슐세제",
+    "maker": "부스트랩(라비킷)",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "라비킷 쏙트너",
+      "라비킷 캡슐세제"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "쏙트너 라벨은 찾지 못함. 같은 브랜드의 과탄산 표백 캡슐 '쏙터블'(SSG 상세 이미지)은 '(모,견,가죽 등 물 빨래를 할 수 없는 의류, 중성 세제 전용 의류, 금속 염료로 날염한 의류 등은 세탁하지 마십시오)'라고 적음. 표백제라 세제 라벨로 옮기지 않음."
+  },
+  {
+    "id": "salimbaekseo-capsule",
+    "name": "살림백서 캡슐세제",
+    "maker": "살림백서",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "살림백서 캡슐"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "bluewash-capsule",
+    "name": "블루워시 캡슐세제",
+    "maker": "블루워시",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "블루워시 캡슐"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "washtherapy-capsule",
+    "name": "워시테라피 캡슐세제",
+    "maker": "워시테라피",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "워시테라피"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "tubble-capsule",
+    "name": "터블 캡슐세제",
+    "maker": "터블",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "터블"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "cla-5in1-capsule",
+    "name": "클라 5in1 캡슐세제",
+    "maker": "클라",
+    "role": "general",
+    "kind": "detergent",
+    "form": "capsule",
+    "aliases": [
+      "클라 5in1"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "purply-liquid",
+    "name": "퍼플리 액체세제",
+    "maker": "퍼플리",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "퍼플리"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "clova-active-gel",
+    "name": "크로바 엑티브겔",
+    "maker": "크로바",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "크로바 액티브겔",
+      "크로바 엑티브겔"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "vieuka-perfect-deep-clean",
+    "name": "뷰카 퍼펙트 딥클린",
+    "maker": "뷰카",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "뷰카"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "tamsa-power-wash",
+    "name": "탐사 파워워시",
+    "maker": "쿠팡(탐사)",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "탐사 파워워시 세탁세제"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "쿠팡 자체 브랜드라 쿠팡 판매 쪽을 열어 보지 않았음."
+  },
+  {
+    "id": "salimbaekseo-baking-soda-liquid",
+    "name": "살림백서 베이킹소다 세탁세제",
+    "maker": "살림백서",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "살림백서 세탁세제"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "beat-strong-seven",
+    "name": "비트 스트롱세븐",
+    "maker": "라이온코리아",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "비트 스트롱 세븐"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "같은 비트의 캡슐세제와 노브랜드 쓱 세탁세제(라이온코리아 제조)는 모(울)·견(실크)·가죽 금지 문구가 있으나 이 제품 라벨은 읽지 못함."
+  },
+  {
+    "id": "powerclean-well-powder",
+    "name": "파워크린웰 가루세제",
+    "maker": "미확인",
+    "role": "general",
+    "kind": "detergent",
+    "form": "powder",
+    "aliases": [
+      "파워크린웰"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "super-active-powder",
+    "name": "슈퍼액티브 가루세제",
+    "maker": "미확인",
+    "role": "general",
+    "kind": "detergent",
+    "form": "powder",
+    "aliases": [
+      "슈퍼액티브"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "sichimi-ssuk-lavender-neutral",
+    "name": "시치미 쓱 라벤더향 중성세제",
+    "maker": "시치미",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "시치미 쓱"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "이름에 중성세제라고 되어 있으나 라벨을 읽지 못해 wool_ok로 두지 않음."
+  },
+  {
+    "id": "atosafe",
+    "name": "아토세이프 세탁세제",
+    "maker": "아토세이프",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "아토세이프"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "gel-punch",
+    "name": "겔펀치",
+    "maker": "미확인",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "겔펀치"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "jiro-perfect-wash",
+    "name": "지로 퍼펙트워시",
+    "maker": "지로",
+    "role": "general",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "지로 퍼펙트워시"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "라벨·상품정보의 옷감 문구를 찾지 못함. 제조·판매사 이름도 확인하지 않음."
+  },
+  {
+    "id": "beat-wool",
+    "name": "비트 울 세제",
+    "maker": "라이온코리아",
+    "role": "wool_ok",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "비트 울"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "울·실크용이라는 라벨 문구를 직접 읽지 못함. 확인 전에는 대안으로 내보내지 말 것."
+  },
+  {
+    "id": "persil-wool",
+    "name": "퍼실 울/섬세의류용",
+    "maker": "헨켈홈케어코리아",
+    "role": "wool_ok",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "퍼실 울"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "울·실크용이라는 라벨 문구를 직접 읽지 못함. 확인 전에는 대안으로 내보내지 말 것."
+  },
+  {
+    "id": "frosch-wool",
+    "name": "프로쉬 울 세제",
+    "maker": "프로쉬",
+    "role": "wool_ok",
+    "kind": "detergent",
+    "form": "liquid",
+    "aliases": [
+      "프로쉬 울"
+    ],
+    "label": {
+      "status": "not_found",
+      "bans": [],
+      "quote": null,
+      "ph": null,
+      "enzyme": null,
+      "source": null,
+      "enzyme_source": null
+    },
+    "dose": null,
+    "kca": null,
+    "notes": "울·실크용이라는 라벨 문구를 직접 읽지 못함. 확인 전에는 대안으로 내보내지 말 것."
+  }
+]
