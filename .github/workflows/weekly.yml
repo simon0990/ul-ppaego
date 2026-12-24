@@ -1,0 +1,55 @@
+name: 답 받아서 배포
+
+# GenRank.com은 한국 시간 일요일에 측정한다. 월요일 아침에 받고, 늦은 측정을 위해 수요일에 한 번 더 받는다.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 22 * * 0" # 월요일 07:17 KST
+    - cron: "17 22 * * 2" # 수요일 07:17 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: GenRank.com 답 받기
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: npm run sync
+        continue-on-error: true # 못 받으면 저장해 둔 답으로 만든다
+      - name: 새 답을 저장소에 남기기
+        run: |
+          if [ -n "$(git status --porcelain data/genrank)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/genrank
+            git commit -m "GenRank.com 새 측정 저장 [skip ci]"
+            git push
+          fi
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

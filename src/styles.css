@@ -108,6 +108,9 @@ main { display: block; }
 .stage__det em { font-style: normal; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; background: var(--tile); padding: 1px 3px; white-space: nowrap; }
 .rope { stroke-width: 1.6px; }
 .tub-rim { fill: var(--tub-l); stroke-width: 1.6px; }
+.tub-rimfill { fill: var(--tub-l); stroke: none; }
+.tub-rimline { fill: none; stroke-width: 1.6px; }
+.tub-lip { fill: none; stroke: var(--tub-d); stroke-width: 1.4px; }
 .tub-in { fill: var(--tub-in); stroke-width: 1.2px; }
 .tub-inlite { stroke: #7a2d23; stroke-width: 2px; }
 .tub-wall { fill: var(--tub); stroke-width: 1.6px; }
@@ -138,7 +141,7 @@ main { display: block; }
 .tagg { animation: tagin 0.28s 0.22s both; }
 @keyframes tagin { from { opacity: 0; } to { opacity: 1; } }
 
-.verdict__h { font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em; margin: 2px 0 10px; }
+.verdict__h { text-wrap: balance; word-break: keep-all; font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em; margin: 2px 0 10px; }
 .det-why { font-size: 12.5px; line-height: 1.5; margin-top: 10px; }
 
 .h-sm { font-size: 16px; font-weight: 700; margin: 28px 0 8px; letter-spacing: -0.02em; }
@@ -194,6 +197,7 @@ main { display: block; }
 .quote::before { content: "\201C"; position: absolute; left: -2px; top: -2px; font-size: 20px; font-weight: 700; line-height: 1; }
 .quote figcaption { font-weight: 700; font-size: 12px; padding-left: 4px; }
 .quote blockquote { padding-left: 4px; }
+.orig { font-size: 12px; line-height: 1.45; color: #4a5055; margin: 2px 0 4px; }
 .quote .src { padding-left: 4px; }
 
 .act { background: var(--satin); border: 1.5px solid var(--ink); padding: 14px; margin-top: 10px; display: grid; gap: 8px; justify-items: start; }
@@ -249,6 +253,9 @@ main { display: block; }
 .st__c { font-size: 12px; color: var(--mute); white-space: nowrap; }
 
 .labels__cols { display: grid; gap: 26px; margin-top: 18px; }
+.labels__tricky { margin-top: 28px; border-top: 1px solid var(--ink); padding-top: 16px; }
+.labels__tricky h3 { font-size: 18px; margin-bottom: 6px; }
+.labels__tricky .quote { margin-top: 12px; }
 .labels__cols h3 { font-size: 15px; margin-bottom: 8px; }
 .minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 6px; }
 .mini { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 12px 9px 9px; text-decoration: none; font-size: 12px; line-height: 1.4; }

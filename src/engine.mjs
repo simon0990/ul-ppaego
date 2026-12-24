@@ -36,13 +36,14 @@ function groupOf(g) {
   return "color";
 }
 
+/** 옷 쪽 근거 한 줄. 고른 브랜드 안내가 그 주제를 말하면 그것을, 아니면 일반 근거를 쓴다. 맞는 문장이 없으면 null. */
 function garmentSource(g, wanted) {
-  if (g.brand) return { side: "garment", who: `${g.brand.brand} 안내`, text: g.brand.quote, source: g.brand.source };
-  const s = (g.sources || []).find(wanted) || (g.sources || []).find((x) => x.type !== "government") || (g.sources || [])[0];
-  return s ? { side: "garment", who: s.publisher, text: s.quote, source: s } : null;
+  if (g.brand && wanted(g.brand)) return { side: "garment", who: `${g.brand.brand} 안내`, text: g.brand.quote, ko: g.brand.quote_ko || null, source: g.brand.source };
+  const s = (g.sources || []).find(wanted);
+  return s ? { side: "garment", who: s.publisher, text: s.quote, ko: s.quote_ko || null, source: s } : null;
 }
 
-const neutralSource = (s) => /중성|enzyme|효소|gentle|mild/i.test(s.quote || "");
+const neutralSource = (s) => /중성\s*세제|효소|알칼리|enzyme|(?:gentle|mild|specific|technical)[^.]*detergent/i.test(s.quote || "");
 const softenerSource = (s) => /유연제|softener/i.test(s.quote || "");
 const forbidsEnzyme = (g) => /효소|enzyme/i.test(g.brand?.quote || "");
 
@@ -78,7 +79,9 @@ export function matchDetergent(g, d) {
   }
   if (protein) {
     garmentSays = true;
-    reason = "울과 실크는 울 전용 중성세제가 필요합니다.";
+    reason = d.label?.protease ? `${d.label.ph === "중성" ? "중성이라고 적혀 있지만 " : ""}울과 실크를 상하게 하는 단백질 분해 효소가 들어 있습니다.`
+      : d.label?.ph === "중성" ? "중성이라도 울에 써도 된다는 말이 뒷면에 없습니다."
+      : "울과 실크는 울 전용 중성세제가 필요합니다.";
   } else if (enzymeClash) {
     garmentSays = true;
     reason = "옷 안내가 효소 세제를 쓰지 말라고 합니다.";
@@ -87,7 +90,9 @@ export function matchDetergent(g, d) {
     reason = d.label?.ph ? `옷은 중성세제를 쓰라는데 이 세제는 ${d.label.ph}입니다.` : "옷은 중성세제를 쓰라는데 이 세제가 중성이라는 표시를 찾지 못했습니다.";
   }
   if (garmentSays) {
-    const q = garmentSource(g, neutralSource);
+    // 이유에 맞는 근거를 고른다. 효소 때문이면 효소 이야기, 액성 때문이면 알칼리 이야기.
+    const wants = protein && !g.brand ? (d.label?.protease ? /protease|효소/i : /알칼리/.test(d.label?.ph || "") ? /알칼리/ : /heavy-duty|울 전용|중성\s*세제/i) : null;
+    const q = (wants && garmentSource(g, (s) => wants.test(s.quote || ""))) || garmentSource(g, neutralSource);
     if (q) quotes.push(q);
   }
   if (detergentSays) reason = "세제 뒷면이 이 옷감에 쓰지 말라고 합니다.";
@@ -198,7 +203,7 @@ export function headline(loads, runs, pulled) {
   const out0 = pulled.map((p) => p.garment);
   for (const l of loads) if (!l.now) for (const i of l.items) if (!out0.some((g) => g.id === i.garment.id)) out0.push(i.garment);
   const names = [...new Set(out0.map(short))];
-  const out = names.length ? (names.length > 2 ? `${names.slice(0, 2).join(", ")} 외 ${names.length - 2}벌은` : `${topic(names.join(", "))}`) : "";
+  const out = names.length ? (names.length > 2 ? `${names.slice(0, 2).join(", ")} 외 ${names.length - 2}가지는` : `${topic(names.join(", "))}`) : "";
   if (!runs) return pulled.some((p) => p.match.status === "shop") && loads.length === 1 ? "세탁기에 넣지 말고 세탁소로 보내세요." : "세탁기 말고 손으로 빠세요.";
   const turn = `${COUNT[runs] || runs} 번 돌리세요.`;
   return names.length ? `${out} 빼고, ${turn}` : `이대로 ${turn}`;

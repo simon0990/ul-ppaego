@@ -3,7 +3,7 @@
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 export const shortName = (g) => g.name.replace(/^(울|실크|캐시미어) /, "");
 
-const TUB = { cx: 158, cy: 196, rx: 146, ry: 30, irx: 131, iry: 21, base: 282, brx: 110, bry: 14 };
+const TUB = { cx: 158, cy: 196, rx: 146, ry: 30, irx: 130, iry: 20, base: 264, brx: 119, bry: 15 };
 
 /** 통에 남는 옷과 줄에 거는 옷을 가른다. 규칙은 engine의 결과를 그대로 읽는다. */
 export function stageModel(result) {
@@ -59,7 +59,7 @@ function pegAndTag(p) {
 }
 
 function jug(detergent) {
-  const x = 318, y = 190;
+  const x = 318, y = 176;
   if (!detergent) return `<g class="jug jug--none"><path class="jug-o" stroke-dasharray="4 3" d="M${x + 8} ${y + 22}h44v70h-44z"/><text class="jug-t" x="${x + 30}" y="${y + 64}" text-anchor="middle">세제?</text></g>`;
   const word = esc(String(detergent.short || detergent.name).split(/[\s(]/)[0].slice(0, 4));
   let body;
@@ -83,7 +83,10 @@ const tubFront = () => {
     `<path class="tub-shade" d="M${t.cx + 30} ${t.cy + 34}L${t.cx + 44} ${t.base + 13}A${t.brx} ${t.bry} 0 0 0 ${br} ${t.base}L${r - 3} ${t.cy + 4}A${t.rx} ${t.ry} 0 0 1 ${t.cx + 30} ${t.cy + 34}Z"/>` +
     `<path class="tub-band" d="${band(0.36)}"/><path class="tub-band" d="${band(0.43)}"/>` +
     `<path class="tub-lite" d="M${l + 30} ${t.cy + 40}L${bl + 22} ${t.base - 2}"/>` +
-    `<path class="tub-rim" d="M${l} ${t.cy}A${t.rx} ${t.ry} 0 0 0 ${r} ${t.cy}L${t.cx + t.irx} ${t.cy + 2}A${t.irx} ${t.iry} 0 0 1 ${t.cx - t.irx} ${t.cy + 2}Z"/>` +
+    `<path class="tub-rimfill" d="M${l} ${t.cy}A${t.rx} ${t.ry} 0 0 0 ${r} ${t.cy}L${t.cx + t.irx} ${t.cy + 2}A${t.irx} ${t.iry} 0 0 1 ${t.cx - t.irx} ${t.cy + 2}Z"/>` +
+    `<path class="tub-rimline" d="M${l} ${t.cy}A${t.rx} ${t.ry} 0 0 0 ${r} ${t.cy}M${t.cx + t.irx} ${t.cy + 2}A${t.irx} ${t.iry} 0 0 1 ${t.cx - t.irx} ${t.cy + 2}"/>` +
+    // 말린 테두리 아래 홈
+    `<path class="tub-lip" d="M${l + 5} ${t.cy + 9}A${t.rx - 4} ${t.ry + 1} 0 0 0 ${r - 5} ${t.cy + 9}"/>` +
     `<path class="tub-rimlite" d="M${l + 16} ${t.cy + 12}A${t.rx} ${t.ry} 0 0 0 ${t.cx - 30} ${t.cy + 28}"/>`;
 };
 

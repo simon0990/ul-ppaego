@@ -1,7 +1,7 @@
 {
   "detergent": [
-    { "slug": "home-cleaning-best-laundry-detergent", "text": "캡슐 세탁세제 좋은 거 추천해 줘", "short": "캡슐세제" },
-    { "slug": "home-cleaning-transactional-laundry-detergent", "text": "대용량 가성비 세탁세제 뭐 있어?", "short": "대용량 세제" },
+    { "slug": "home-cleaning-best-laundry-detergent", "text": "캡슐 세탁세제 좋은 거 추천해 줘", "short": "캡슐세제", "form": "capsule" },
+    { "slug": "home-cleaning-transactional-laundry-detergent", "text": "대용량 가성비 세탁세제 뭐 있어?", "short": "대용량 세제", "form": "liquid" },
     { "slug": "budget-friendly-cleaning-laundry-supplies-ko", "text": "가성비 좋은 세제와 청소용품은?", "short": "세제와 청소용품" }
   ],
   "softener": [

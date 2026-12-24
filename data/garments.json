@@ -1,1005 +1,1065 @@
 [
- {
-  "id": "knit",
-  "name": "울 니트",
-  "fiber": "양모(단백질 섬유)",
-  "traits": [
-   "protein",
-   "pilling"
-  ],
-  "weight_g": 400,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "hand",
-   "max_temp": 30,
-   "detergent": "neutral",
-   "softener": "avoid",
-   "dryer": "no",
-   "dry": "물기를 수건으로 눌러 빼고 그늘에 뉘어서 말린다."
+  {
+    "id": "knit",
+    "name": "울 니트",
+    "fiber": "양모(단백질 섬유)",
+    "traits": [
+      "protein",
+      "pilling"
+    ],
+    "weight_g": 400,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "hand",
+      "max_temp": 30,
+      "detergent": "neutral",
+      "softener": "avoid",
+      "dryer": "no",
+      "dry": "물기를 수건으로 눌러 빼고 그늘에 뉘어서 말린다."
+    },
+    "why": "양모는 단백질 섬유라 Woolmark는 효소가 든 세제를, LG생활건강은 약알칼리성 세제를 쓰지 말라고 한다.",
+    "symbols": [
+      "손세탁 30℃ 중성세제",
+      "염소표백 금지",
+      "그늘에 뉘어서 건조",
+      "드라이클리닝 가능"
+    ],
+    "sources": [
+      {
+        "quote": "약알칼리성 세제로 빨 수 있는 섬유는 면, 마, 레이온, 합성섬유, 나일론 등이고 약알칼리성 세제로 빨면 안 되는 섬유는 울, 실크, 모직물 등입니다.",
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/7103451123087-%EC%84%B8%ED%83%81%EC%84%B8%EC%A0%9C%EB%B3%84-%EC%A2%85%EB%A5%98%EC%99%80-%EC%9A%A9%EB%8F%84%EA%B0%80-%EA%B6%81%EA%B8%88%ED%95%A9%EB%8B%88%EB%8B%A4",
+        "title": "세탁세제별 종류와 용도가 궁금합니다. – LG생활건강 고객센터",
+        "publisher": "LG생활건강",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.woolmark.com/ko/care/best-detergent-when-washing-wool/",
+        "title": "Best detergent to use when washing wool | Woolmark",
+        "publisher": "The Woolmark Company",
+        "type": "standard_body",
+        "quote": "Avoid using heavy-duty detergents, “bio” detergents containing enzymes",
+        "checked": "2026-12-24",
+        "quote_ko": "강력 세제와 효소가 든 세제는 쓰지 마세요"
+      },
+      {
+        "url": "https://www.woolmark.com/care/how-to-wash-wool/",
+        "title": "How to wash wool | Woolmark",
+        "publisher": "The Woolmark Company",
+        "type": "standard_body",
+        "quote": "It is recommended that garments are flat dried after washing.",
+        "checked": "2026-12-24",
+        "quote_ko": "빤 뒤에는 뉘어서 말리기를 권합니다."
+      },
+      {
+        "url": "https://www.woolmark.com/ko/care/best-detergent-when-washing-wool/",
+        "title": "Best detergent to use when washing wool | Woolmark",
+        "publisher": "The Woolmark Company",
+        "type": "standard_body",
+        "quote": "Excessive amount of softener can lead to the formation of pills",
+        "checked": "2026-12-24",
+        "quote_ko": "유연제를 너무 많이 쓰면 보풀이 생길 수 있습니다"
+      },
+      {
+        "url": "https://www.uniqlo.com/kr/ko/products/E450535-000/00",
+        "title": "메리노크루넥스웨터",
+        "publisher": "유니클로",
+        "type": "maker",
+        "quote": "중성세제를 사용하십시오.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-knitwear",
+        "title": "쉽고 유용한 생활팁 Ep.05 – 니트웨어",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "세면대나 큰 대야에 30도 이하의 미온수를 채워주세요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      },
+      {
+        "quote": "From this results, it was found that protease damaged protein-fiber. The damage of silk was the largest of all, and wool was less damaged than silk, because it has the scale (cuticle) on the outside.",
+        "url": "https://koreascience.or.kr/article/JAKO199811920237091.page?lang=ko",
+        "title": "Protease가 섬유의 손상에 미치는 영향 -한국의류학회지 | Korea Science",
+        "publisher": "한국의류학회지 제22권 2호 (1998)",
+        "type": "academic",
+        "checked": "2026-12-24",
+        "quote_ko": "단백질 분해 효소는 단백질 섬유를 상하게 했다. 실크의 손상이 가장 컸고, 겉에 비늘층이 있는 울은 실크보다 덜 상했다."
+      }
+    ]
   },
-  "why": "효소나 표백 성분이 든 일반 세제는 양모 섬유를 상하게 해 Woolmark가 피하라고 한다.",
-  "symbols": [
-   "손세탁 30℃ 중성세제",
-   "염소표백 금지",
-   "그늘에 뉘어서 건조",
-   "드라이클리닝 가능"
-  ],
-  "sources": [
-   {
-    "url": "https://www.woolmark.com/ko/care/best-detergent-when-washing-wool/",
-    "title": "Best detergent to use when washing wool | Woolmark",
-    "publisher": "The Woolmark Company",
-    "type": "standard_body",
-    "quote": "Avoid using heavy-duty detergents, “bio” detergents containing enzymes",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.woolmark.com/care/how-to-wash-wool/",
-    "title": "How to wash wool | Woolmark",
-    "publisher": "The Woolmark Company",
-    "type": "standard_body",
-    "quote": "It is recommended that garments are flat dried after washing.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.woolmark.com/ko/care/best-detergent-when-washing-wool/",
-    "title": "Best detergent to use when washing wool | Woolmark",
-    "publisher": "The Woolmark Company",
-    "type": "standard_body",
-    "quote": "Excessive amount of softener can lead to the formation of pills",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.whitegoodshelp.co.uk/biological-detergents-damage-laundry/",
-    "title": "Biological detergents damage woollens & silks (cause holes)",
-    "publisher": "Whitegoods Help",
-    "type": "press",
-    "quote": "The enzymes cannot distinguish between a food stain and the fabric itself",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.uniqlo.com/kr/ko/products/E450535-000/00",
-    "title": "메리노크루넥스웨터",
-    "publisher": "유니클로",
-    "type": "maker",
-    "quote": "중성세제를 사용하십시오.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-knitwear",
-    "title": "쉽고 유용한 생활팁 Ep.05 – 니트웨어",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "세면대나 큰 대야에 30도 이하의 미온수를 채워주세요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "cashmere",
-  "name": "캐시미어 머플러",
-  "fiber": "캐시미어(단백질 섬유)",
-  "traits": [
-   "protein",
-   "pilling"
-  ],
-  "weight_g": 150,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "hand",
-   "max_temp": 30,
-   "detergent": "neutral",
-   "softener": "avoid",
-   "dryer": "no",
-   "dry": "비틀지 말고 수건으로 눌러 물기를 뺀 뒤 그늘에 뉘어서 말린다."
+  {
+    "id": "cashmere",
+    "name": "캐시미어 머플러",
+    "fiber": "캐시미어(단백질 섬유)",
+    "traits": [
+      "protein",
+      "pilling"
+    ],
+    "weight_g": 150,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "hand",
+      "max_temp": 30,
+      "detergent": "neutral",
+      "softener": "avoid",
+      "dryer": "no",
+      "dry": "비틀지 말고 수건으로 눌러 물기를 뺀 뒤 그늘에 뉘어서 말린다."
+    },
+    "why": "캐시미어도 양모와 같은 단백질 섬유라 울 전용 중성세제로 빤다.",
+    "symbols": [
+      "손세탁 30℃ 중성세제",
+      "염소표백 금지",
+      "그늘에 뉘어서 건조",
+      "드라이클리닝 가능"
+    ],
+    "sources": [
+      {
+        "quote": "약알칼리성 세제로 빨 수 있는 섬유는 면, 마, 레이온, 합성섬유, 나일론 등이고 약알칼리성 세제로 빨면 안 되는 섬유는 울, 실크, 모직물 등입니다.",
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/7103451123087-%EC%84%B8%ED%83%81%EC%84%B8%EC%A0%9C%EB%B3%84-%EC%A2%85%EB%A5%98%EC%99%80-%EC%9A%A9%EB%8F%84%EA%B0%80-%EA%B6%81%EA%B8%88%ED%95%A9%EB%8B%88%EB%8B%A4",
+        "title": "세탁세제별 종류와 용도가 궁금합니다. – LG생활건강 고객센터",
+        "publisher": "LG생활건강",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.uniqlo.com/kr/ko/products/E465736-000/00",
+        "title": "캐시미어V넥스웨터",
+        "publisher": "유니클로",
+        "type": "maker",
+        "quote": "손세탁만 가능, 드라이클리닝 가능, 건조기 사용 불가능",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.kolonmall.com/AfterSales/HowToWash",
+        "title": "제품 세탁 및 관리법",
+        "publisher": "코오롱몰 (코오롱인더스트리 FnC부문)",
+        "type": "maker",
+        "quote": "울, 캐시미어, 실크 소재는 수축의 우려가 있으니 반드시 전문가에 드라이클리닝을 맡겨주세요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.woolmark.com/ko/care/best-detergent-when-washing-wool/",
+        "title": "Best detergent to use when washing wool | Woolmark",
+        "publisher": "The Woolmark Company",
+        "type": "standard_body",
+        "quote": "Avoid using heavy-duty detergents, “bio” detergents containing enzymes",
+        "checked": "2026-12-24",
+        "quote_ko": "강력 세제와 효소가 든 세제는 쓰지 마세요"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      },
+      {
+        "quote": "From this results, it was found that protease damaged protein-fiber. The damage of silk was the largest of all, and wool was less damaged than silk, because it has the scale (cuticle) on the outside.",
+        "url": "https://koreascience.or.kr/article/JAKO199811920237091.page?lang=ko",
+        "title": "Protease가 섬유의 손상에 미치는 영향 -한국의류학회지 | Korea Science",
+        "publisher": "한국의류학회지 제22권 2호 (1998)",
+        "type": "academic",
+        "checked": "2026-12-24",
+        "quote_ko": "단백질 분해 효소는 단백질 섬유를 상하게 했다. 실크의 손상이 가장 컸고, 겉에 비늘층이 있는 울은 실크보다 덜 상했다."
+      }
+    ]
   },
-  "why": "캐시미어도 단백질 섬유라 단백질 분해 효소가 든 세제에 닿으면 섬유가 상한다.",
-  "symbols": [
-   "손세탁 30℃ 중성세제",
-   "염소표백 금지",
-   "그늘에 뉘어서 건조",
-   "드라이클리닝 가능"
-  ],
-  "sources": [
-   {
-    "url": "https://www.uniqlo.com/kr/ko/products/E465736-000/00",
-    "title": "캐시미어V넥스웨터",
-    "publisher": "유니클로",
-    "type": "maker",
-    "quote": "손세탁만 가능, 드라이클리닝 가능, 건조기 사용 불가능",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.kolonmall.com/AfterSales/HowToWash",
-    "title": "제품 세탁 및 관리법",
-    "publisher": "코오롱몰 (코오롱인더스트리 FnC부문)",
-    "type": "maker",
-    "quote": "울, 캐시미어, 실크 소재는 수축의 우려가 있으니 반드시 전문가에 드라이클리닝을 맡겨주세요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.woolmark.com/ko/care/best-detergent-when-washing-wool/",
-    "title": "Best detergent to use when washing wool | Woolmark",
-    "publisher": "The Woolmark Company",
-    "type": "standard_body",
-    "quote": "Avoid using heavy-duty detergents, “bio” detergents containing enzymes",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.whitegoodshelp.co.uk/biological-detergents-damage-laundry/",
-    "title": "Biological detergents damage woollens & silks (cause holes)",
-    "publisher": "Whitegoods Help",
-    "type": "press",
-    "quote": "Wool and silk are protein-based fibres.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "silk",
-  "name": "실크 블라우스",
-  "fiber": "견(단백질 섬유)",
-  "traits": [
-   "protein",
-   "color"
-  ],
-  "weight_g": 120,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "no_water",
-   "max_temp": 30,
-   "detergent": "neutral",
-   "softener": "avoid",
-   "dryer": "no",
-   "dry": "라벨이 물세탁을 허용하면 중성세제로 손세탁하고 그늘에서 말린다."
+  {
+    "id": "silk",
+    "name": "실크 블라우스",
+    "fiber": "견(단백질 섬유)",
+    "traits": [
+      "protein",
+      "color"
+    ],
+    "weight_g": 120,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "no_water",
+      "max_temp": 30,
+      "detergent": "neutral",
+      "softener": "avoid",
+      "dryer": "no",
+      "dry": "라벨이 물세탁을 허용하면 중성세제로 손세탁하고 그늘에서 말린다."
+    },
+    "why": "실크는 단백질 섬유다. 한국의류학회지 실험에서 단백질 분해 효소에 울보다 더 크게 상했다.",
+    "symbols": [
+      "드라이클리닝",
+      "손세탁 30℃ 중성세제",
+      "염소표백 금지",
+      "그늘에 옷걸이 건조"
+    ],
+    "sources": [
+      {
+        "quote": "약알칼리성 세제로 빨 수 있는 섬유는 면, 마, 레이온, 합성섬유, 나일론 등이고 약알칼리성 세제로 빨면 안 되는 섬유는 울, 실크, 모직물 등입니다.",
+        "url": "https://lghnhhelp.zendesk.com/hc/ko/articles/7103451123087-%EC%84%B8%ED%83%81%EC%84%B8%EC%A0%9C%EB%B3%84-%EC%A2%85%EB%A5%98%EC%99%80-%EC%9A%A9%EB%8F%84%EA%B0%80-%EA%B6%81%EA%B8%88%ED%95%A9%EB%8B%88%EB%8B%A4",
+        "title": "세탁세제별 종류와 용도가 궁금합니다. – LG생활건강 고객센터",
+        "publisher": "LG생활건강",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.kolonmall.com/AfterSales/HowToWash",
+        "title": "제품 세탁 및 관리법",
+        "publisher": "코오롱몰 (코오롱인더스트리 FnC부문)",
+        "type": "maker",
+        "quote": "울, 캐시미어, 실크 소재는 수축의 우려가 있으니 반드시 전문가에 드라이클리닝을 맡겨주세요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.korea.kr/news/policyNewsView.do?newsId=156530036",
+        "title": "'의류용 중성세제' 비교정보 생산 결과",
+        "publisher": "한국소비자원 (대한민국 정책브리핑)",
+        "type": "government",
+        "quote": "가정에서 실크나 울 소재의 의류를 세탁할 때 흔히 사용하는 중성세제에 대한 소비자의 관심이 많습니다.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      },
+      {
+        "quote": "From this results, it was found that protease damaged protein-fiber. The damage of silk was the largest of all, and wool was less damaged than silk, because it has the scale (cuticle) on the outside.",
+        "url": "https://koreascience.or.kr/article/JAKO199811920237091.page?lang=ko",
+        "title": "Protease가 섬유의 손상에 미치는 영향 -한국의류학회지 | Korea Science",
+        "publisher": "한국의류학회지 제22권 2호 (1998)",
+        "type": "academic",
+        "checked": "2026-12-24",
+        "quote_ko": "단백질 분해 효소는 단백질 섬유를 상하게 했다. 실크의 손상이 가장 컸고, 겉에 비늘층이 있는 울은 실크보다 덜 상했다."
+      }
+    ]
   },
-  "why": "실크는 단백질 섬유라 단백질 분해 효소가 얼룩과 옷감을 구별하지 못하고 함께 분해한다.",
-  "symbols": [
-   "드라이클리닝",
-   "손세탁 30℃ 중성세제",
-   "염소표백 금지",
-   "그늘에 옷걸이 건조"
-  ],
-  "sources": [
-   {
-    "url": "https://www.kolonmall.com/AfterSales/HowToWash",
-    "title": "제품 세탁 및 관리법",
-    "publisher": "코오롱몰 (코오롱인더스트리 FnC부문)",
-    "type": "maker",
-    "quote": "울, 캐시미어, 실크 소재는 수축의 우려가 있으니 반드시 전문가에 드라이클리닝을 맡겨주세요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=156530036",
-    "title": "'의류용 중성세제' 비교정보 생산 결과",
-    "publisher": "한국소비자원 (대한민국 정책브리핑)",
-    "type": "government",
-    "quote": "가정에서 실크나 울 소재의 의류를 세탁할 때 흔히 사용하는 중성세제에 대한 소비자의 관심이 많습니다.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.whitegoodshelp.co.uk/biological-detergents-damage-laundry/",
-    "title": "Biological detergents damage woollens & silks (cause holes)",
-    "publisher": "Whitegoods Help",
-    "type": "press",
-    "quote": "The enzymes cannot distinguish between a food stain and the fabric itself",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.whitegoodshelp.co.uk/biological-detergents-damage-laundry/",
-    "title": "Biological detergents damage woollens & silks (cause holes)",
-    "publisher": "Whitegoods Help",
-    "type": "press",
-    "quote": "Wool and silk are protein-based fibres.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "coat",
-  "name": "울코트",
-  "fiber": "양모(단백질 섬유), 안감·심지 있음",
-  "traits": [
-   "protein"
-  ],
-  "weight_g": 1300,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "no_water",
-   "max_temp": null,
-   "detergent": "neutral",
-   "softener": "no",
-   "dryer": "no",
-   "dry": "물세탁하지 않는다. 입은 뒤 옷걸이에 걸어 통풍시킨다."
+  {
+    "id": "coat",
+    "name": "울코트",
+    "fiber": "양모(단백질 섬유), 안감·심지 있음",
+    "traits": [
+      "protein"
+    ],
+    "weight_g": 1300,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "no_water",
+      "max_temp": null,
+      "detergent": "neutral",
+      "softener": "no",
+      "dryer": "no",
+      "dry": "물세탁하지 않는다. 입은 뒤 옷걸이에 걸어 통풍시킨다."
+    },
+    "why": "울코트는 물에 줄어들 수 있어 제조사가 드라이클리닝을 맡기라고 안내한다.",
+    "symbols": [
+      "물세탁 금지",
+      "드라이클리닝",
+      "염소표백 금지"
+    ],
+    "sources": [
+      {
+        "url": "https://www.kolonmall.com/AfterSales/HowToWash",
+        "title": "제품 세탁 및 관리법",
+        "publisher": "코오롱몰 (코오롱인더스트리 FnC부문)",
+        "type": "maker",
+        "quote": "울, 캐시미어, 실크 소재는 수축의 우려가 있으니 반드시 전문가에 드라이클리닝을 맡겨주세요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.woolmark.com/ko/care/best-detergent-when-washing-wool/",
+        "title": "Best detergent to use when washing wool | Woolmark",
+        "publisher": "The Woolmark Company",
+        "type": "standard_body",
+        "quote": "Avoid using heavy-duty detergents, “bio” detergents containing enzymes",
+        "checked": "2026-12-24",
+        "quote_ko": "강력 세제와 효소가 든 세제는 쓰지 마세요"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "why": "울코트는 물에 줄어들 수 있어 제조사가 드라이클리닝을 맡기라고 안내한다.",
-  "symbols": [
-   "물세탁 금지",
-   "드라이클리닝",
-   "염소표백 금지"
-  ],
-  "sources": [
-   {
-    "url": "https://www.kolonmall.com/AfterSales/HowToWash",
-    "title": "제품 세탁 및 관리법",
-    "publisher": "코오롱몰 (코오롱인더스트리 FnC부문)",
-    "type": "maker",
-    "quote": "울, 캐시미어, 실크 소재는 수축의 우려가 있으니 반드시 전문가에 드라이클리닝을 맡겨주세요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.woolmark.com/ko/care/best-detergent-when-washing-wool/",
-    "title": "Best detergent to use when washing wool | Woolmark",
-    "publisher": "The Woolmark Company",
-    "type": "standard_body",
-    "quote": "Avoid using heavy-duty detergents, “bio” detergents containing enzymes",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "down",
-  "name": "경량패딩",
-  "fiber": "겉감 나일론·폴리에스터, 충전재 오리·거위 솜털",
-  "traits": [
-   "down"
-  ],
-  "weight_g": 250,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "hand",
-   "max_temp": 30,
-   "detergent": "neutral",
-   "softener": "no",
-   "dryer": "no",
-   "dry": "옷걸이에 걸어 통풍되는 그늘에서 말리고, 마르면 두드려 솜털을 편다."
+  {
+    "id": "down",
+    "name": "경량패딩",
+    "fiber": "겉감 나일론·폴리에스터, 충전재 오리·거위 솜털",
+    "traits": [
+      "down"
+    ],
+    "weight_g": 250,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "hand",
+      "max_temp": 30,
+      "detergent": "neutral",
+      "softener": "no",
+      "dryer": "no",
+      "dry": "옷걸이에 걸어 통풍되는 그늘에서 말리고, 마르면 두드려 솜털을 편다."
+    },
+    "why": "드라이클리닝 용제는 솜털의 기름 성분을 빼 보온성을 떨어뜨리므로 중성세제로 물세탁한다.",
+    "symbols": [
+      "손세탁 30℃ 중성세제",
+      "염소표백 금지",
+      "드라이클리닝 금지",
+      "그늘에 옷걸이 건조"
+    ],
+    "sources": [
+      {
+        "url": "https://www.lge.co.kr/story/life/thinq-discover-clothing-010",
+        "title": "패딩, 드라이클리닝 하시나요?",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "드라이클리닝 용제가 패딩 속 충전재인 거위 털과 오리 털에 함유된 기름 성분을 제거하여 보온성이 떨어지게 돼요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life/thinq-discover-clothing-010",
+        "title": "패딩, 드라이클리닝 하시나요?",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "지퍼를 모두 잠근 후 미온수에 중성세제를 넣어 손세탁하거나 세탁기 '란제리/울' 코스에 맞춰 섬세하게 세탁해야 해요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-lightdownjacket",
+        "title": "쉽고 유용한 생활팁 Ep.02 – 경량패딩",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "다운 전용 세제 혹은 중성 세제를 사용해 미지근한 물로 손세탁해 주세요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://eu.patagonia.com/es_ES/product-care-101.html",
+        "title": "Patagonia Product Care, Washing Instructions and Repair",
+        "publisher": "Patagonia",
+        "type": "maker",
+        "quote": "DO NOT bleach, iron or use fabric softener.",
+        "checked": "2026-12-24",
+        "quote_ko": "표백, 다림질, 섬유유연제를 하지 마세요."
+      },
+      {
+        "url": "https://www.kolonmall.com/AfterSales/HowToWash",
+        "title": "제품 세탁 및 관리법",
+        "publisher": "코오롱몰 (코오롱인더스트리 FnC부문)",
+        "type": "maker",
+        "quote": "드라이클리닝 시 유분기가 빠져 다운의 볼륨감이 떨어질 수 있습니다.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "why": "드라이클리닝 용제는 솜털의 기름 성분을 빼 보온성을 떨어뜨리므로 중성세제로 물세탁한다.",
-  "symbols": [
-   "손세탁 30℃ 중성세제",
-   "염소표백 금지",
-   "드라이클리닝 금지",
-   "그늘에 옷걸이 건조"
-  ],
-  "sources": [
-   {
-    "url": "https://www.lge.co.kr/story/life/thinq-discover-clothing-010",
-    "title": "패딩, 드라이클리닝 하시나요?",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "드라이클리닝 용제가 패딩 속 충전재인 거위 털과 오리 털에 함유된 기름 성분을 제거하여 보온성이 떨어지게 돼요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life/thinq-discover-clothing-010",
-    "title": "패딩, 드라이클리닝 하시나요?",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "지퍼를 모두 잠근 후 미온수에 중성세제를 넣어 손세탁하거나 세탁기 '란제리/울' 코스에 맞춰 섬세하게 세탁해야 해요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-lightdownjacket",
-    "title": "쉽고 유용한 생활팁 Ep.02 – 경량패딩",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "다운 전용 세제 혹은 중성 세제를 사용해 미지근한 물로 손세탁해 주세요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://eu.patagonia.com/es_ES/product-care-101.html",
-    "title": "Patagonia Product Care, Washing Instructions and Repair",
-    "publisher": "Patagonia",
-    "type": "maker",
-    "quote": "DO NOT bleach, iron or use fabric softener.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.kolonmall.com/AfterSales/HowToWash",
-    "title": "제품 세탁 및 관리법",
-    "publisher": "코오롱몰 (코오롱인더스트리 FnC부문)",
-    "type": "maker",
-    "quote": "드라이클리닝 시 유분기가 빠져 다운의 볼륨감이 떨어질 수 있습니다.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "puffer",
-  "name": "헤비 패딩",
-  "fiber": "겉감 폴리에스터·나일론(발수 가공), 충전재 오리·거위 솜털",
-  "traits": [
-   "down",
-   "waterproof"
-  ],
-  "weight_g": 1100,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "delicate",
-   "max_temp": 30,
-   "detergent": "neutral",
-   "softener": "no",
-   "dryer": "low",
-   "dry": "그늘에서 말리거나 저온 건조기에 테니스공과 함께 돌려 솜털을 살린다."
+  {
+    "id": "puffer",
+    "name": "헤비 패딩",
+    "fiber": "겉감 폴리에스터·나일론(발수 가공), 충전재 오리·거위 솜털",
+    "traits": [
+      "down",
+      "waterproof"
+    ],
+    "weight_g": 1100,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "delicate",
+      "max_temp": 30,
+      "detergent": "neutral",
+      "softener": "no",
+      "dryer": "low",
+      "dry": "그늘에서 말리거나 저온 건조기에 테니스공과 함께 돌려 솜털을 살린다."
+    },
+    "why": "다운 전용이 아닌 세제는 솜털의 천연 단백질과 기름을 상하게 한다고 Arc'teryx가 안내한다.",
+    "symbols": [
+      "약 30℃ 중성세제 약하게 세탁",
+      "염소표백 금지",
+      "드라이클리닝 금지",
+      "그늘에 옷걸이 건조"
+    ],
+    "sources": [
+      {
+        "url": "https://arcteryx.com/us/en/help/product-care/wash-dry-down",
+        "title": "Down home wash guide",
+        "publisher": "Arc'teryx",
+        "type": "maker",
+        "quote": "Always use a down specific detergent for cleaning down products.",
+        "checked": "2026-12-24",
+        "quote_ko": "다운 제품은 언제나 다운 전용 세제로 빠세요."
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life/thinq-discover-clothing-010",
+        "title": "패딩, 드라이클리닝 하시나요?",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "드라이클리닝 용제가 패딩 속 충전재인 거위 털과 오리 털에 함유된 기름 성분을 제거하여 보온성이 떨어지게 돼요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://eu.patagonia.com/es_ES/product-care-101.html",
+        "title": "Patagonia Product Care, Washing Instructions and Repair",
+        "publisher": "Patagonia",
+        "type": "maker",
+        "quote": "DO NOT bleach, iron or use fabric softener.",
+        "checked": "2026-12-24",
+        "quote_ko": "표백, 다림질, 섬유유연제를 하지 마세요."
+      },
+      {
+        "url": "https://www.kolonmall.com/AfterSales/HowToWash",
+        "title": "제품 세탁 및 관리법",
+        "publisher": "코오롱몰 (코오롱인더스트리 FnC부문)",
+        "type": "maker",
+        "quote": "드라이클리닝 시 유분기가 빠져 다운의 볼륨감이 떨어질 수 있습니다.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "why": "다운 전용이 아닌 세제는 솜털의 천연 단백질과 기름을 상하게 한다고 Arc'teryx가 안내한다.",
-  "symbols": [
-   "약 30℃ 중성세제 약하게 세탁",
-   "염소표백 금지",
-   "드라이클리닝 금지",
-   "그늘에 옷걸이 건조"
-  ],
-  "sources": [
-   {
-    "url": "https://arcteryx.com/us/en/help/product-care/wash-dry-down",
-    "title": "Down home wash guide",
-    "publisher": "Arc'teryx",
-    "type": "maker",
-    "quote": "Always use a down specific detergent for cleaning down products.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life/thinq-discover-clothing-010",
-    "title": "패딩, 드라이클리닝 하시나요?",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "드라이클리닝 용제가 패딩 속 충전재인 거위 털과 오리 털에 함유된 기름 성분을 제거하여 보온성이 떨어지게 돼요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://eu.patagonia.com/es_ES/product-care-101.html",
-    "title": "Patagonia Product Care, Washing Instructions and Repair",
-    "publisher": "Patagonia",
-    "type": "maker",
-    "quote": "DO NOT bleach, iron or use fabric softener.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.kolonmall.com/AfterSales/HowToWash",
-    "title": "제품 세탁 및 관리법",
-    "publisher": "코오롱몰 (코오롱인더스트리 FnC부문)",
-    "type": "maker",
-    "quote": "드라이클리닝 시 유분기가 빠져 다운의 볼륨감이 떨어질 수 있습니다.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "fleece",
-  "name": "플리스",
-  "fiber": "폴리에스터 기모",
-  "traits": [
-   "pilling",
-   "lint"
-  ],
-  "weight_g": 400,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "delicate",
-   "max_temp": 30,
-   "detergent": "any",
-   "softener": "avoid",
-   "dryer": "no",
-   "dry": "형태를 잡아 그늘에서 자연 건조한다."
+  {
+    "id": "fleece",
+    "name": "플리스",
+    "fiber": "폴리에스터 기모",
+    "traits": [
+      "pilling",
+      "lint"
+    ],
+    "weight_g": 400,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "delicate",
+      "max_temp": 30,
+      "detergent": "any",
+      "softener": "avoid",
+      "dryer": "no",
+      "dry": "형태를 잡아 그늘에서 자연 건조한다."
+    },
+    "why": "노스페이스는 플리스를 찬물에 순한 세제로 빨고, 섬유 보호를 위해 건조기 대신 자연 건조하라고 한다.",
+    "symbols": [
+      "약 30℃ 약하게 세탁",
+      "염소표백 금지",
+      "기계건조 금지",
+      "그늘에 옷걸이 건조"
+    ],
+    "sources": [
+      {
+        "url": "https://www.thenorthface.com/en-gr/help-section/faq/products/how-to-take-care-of-the-north-face-jacket",
+        "title": "How to take care of a North Face jacket",
+        "publisher": "The North Face",
+        "type": "maker",
+        "quote": "Air dry rather than tumble dry to protect the fibres.",
+        "checked": "2026-12-24",
+        "quote_ko": "섬유를 지키려면 건조기 대신 자연 건조하세요."
+      },
+      {
+        "url": "https://www.uniqlo.com/kr/ko/products/E491268-000/00",
+        "title": "후리스조거팬츠",
+        "publisher": "유니클로",
+        "type": "maker",
+        "quote": "세탁기 가능, 드라이클리닝 불가능, 건조기 사용 불가능",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "why": "노스페이스는 플리스를 찬물에 순한 세제로 빨고, 섬유 보호를 위해 건조기 대신 자연 건조하라고 한다.",
-  "symbols": [
-   "약 30℃ 약하게 세탁",
-   "염소표백 금지",
-   "기계건조 금지",
-   "그늘에 옷걸이 건조"
-  ],
-  "sources": [
-   {
-    "url": "https://www.thenorthface.com/en-gr/help-section/faq/products/how-to-take-care-of-the-north-face-jacket",
-    "title": "How to take care of a North Face jacket",
-    "publisher": "The North Face",
-    "type": "maker",
-    "quote": "Air dry rather than tumble dry to protect the fibres.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.uniqlo.com/kr/ko/products/E491268-000/00",
-    "title": "후리스조거팬츠",
-    "publisher": "유니클로",
-    "type": "maker",
-    "quote": "세탁기 가능, 드라이클리닝 불가능, 건조기 사용 불가능",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "shell",
-  "name": "바람막이",
-  "fiber": "나일론·폴리에스터, 방수·발수 가공",
-  "traits": [
-   "waterproof"
-  ],
-  "weight_g": 300,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "delicate",
-   "max_temp": 40,
-   "detergent": "neutral",
-   "softener": "no",
-   "dryer": "low",
-   "dry": "옷걸이에 걸어 그늘에서 말린다. 라벨이 허용하면 저온 건조로 발수를 되살린다."
+  {
+    "id": "shell",
+    "name": "바람막이",
+    "fiber": "나일론·폴리에스터, 방수·발수 가공",
+    "traits": [
+      "waterproof"
+    ],
+    "weight_g": 300,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "delicate",
+      "max_temp": 40,
+      "detergent": "any",
+      "softener": "no",
+      "dryer": "low",
+      "dry": "옷걸이에 걸어 그늘에서 말린다. 라벨이 허용하면 저온 건조로 발수를 되살린다."
+    },
+    "why": "유연제와 표백제는 방수·발수 성능을 떨어뜨린다. 액체와 가루 중 무엇을 쓰라는지는 제조사마다 반대라서 내 옷의 안내를 봐야 한다.",
+    "symbols": [
+      "약 40℃ 세탁",
+      "염소표백 금지",
+      "드라이클리닝 금지",
+      "그늘에 옷걸이 건조"
+    ],
+    "sources": [
+      {
+        "url": "https://gore-tex.com/support/care/outerwear",
+        "title": "GORE-TEX® Outerwear Care Instructions",
+        "publisher": "W. L. Gore & Associates",
+        "type": "maker",
+        "quote": "Don't use powder detergents, fabric softeners, stain removers, or bleach.",
+        "checked": "2026-12-24",
+        "quote_ko": "가루 세제, 섬유유연제, 얼룩 제거제, 표백제를 쓰지 마세요."
+      },
+      {
+        "url": "https://www.samsungsvc.co.kr/solution/28676",
+        "title": "[삼성 에어드레서] 에어드레서 아웃도어 의류 관리 방법을 알려주세요",
+        "publisher": "삼성전자서비스",
+        "type": "maker",
+        "quote": "드라이클리닝은 방수 및 발수 기능을 떨어뜨릴 수 있으므로 권장하지 않습니다.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://eu.patagonia.com/es_ES/product-care-101.html",
+        "title": "Patagonia Product Care, Washing Instructions and Repair",
+        "publisher": "Patagonia",
+        "type": "maker",
+        "quote": "Don’t use a fabric softener.",
+        "checked": "2026-12-24",
+        "quote_ko": "섬유유연제를 쓰지 마세요."
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "why": "섬유유연제와 표백제는 방수·발수 원단의 성능을 떨어뜨려 GORE-TEX가 쓰지 말라고 한다.",
-  "symbols": [
-   "약 40℃ 세탁",
-   "염소표백 금지",
-   "드라이클리닝 금지",
-   "그늘에 옷걸이 건조"
-  ],
-  "sources": [
-   {
-    "url": "https://gore-tex.com/support/care/outerwear",
-    "title": "GORE-TEX® Outerwear Care Instructions",
-    "publisher": "W. L. Gore & Associates",
-    "type": "maker",
-    "quote": "Don't use powder detergents, fabric softeners, stain removers, or bleach.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.samsungsvc.co.kr/solution/28676",
-    "title": "[삼성 에어드레서] 에어드레서 아웃도어 의류 관리 방법을 알려주세요",
-    "publisher": "삼성전자서비스",
-    "type": "maker",
-    "quote": "드라이클리닝은 방수 및 발수 기능을 떨어뜨릴 수 있으므로 권장하지 않습니다.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://eu.patagonia.com/es_ES/product-care-101.html",
-    "title": "Patagonia Product Care, Washing Instructions and Repair",
-    "publisher": "Patagonia",
-    "type": "maker",
-    "quote": "Don’t use a fabric softener.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "leggings",
-  "name": "레깅스",
-  "fiber": "나일론·폴리우레탄(스판덱스)",
-  "traits": [
-   "elastane"
-  ],
-  "weight_g": 200,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "hand",
-   "max_temp": 30,
-   "detergent": "neutral",
-   "softener": "no",
-   "dryer": "no",
-   "dry": "물기를 뺀 뒤 그늘에서 자연 건조한다."
+  {
+    "id": "leggings",
+    "name": "레깅스",
+    "fiber": "나일론·폴리우레탄(스판덱스)",
+    "traits": [
+      "elastane"
+    ],
+    "weight_g": 200,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "hand",
+      "max_temp": 30,
+      "detergent": "neutral",
+      "softener": "no",
+      "dryer": "no",
+      "dry": "물기를 뺀 뒤 그늘에서 자연 건조한다."
+    },
+    "why": "섬유유연제는 섬유 표면에 막을 만들어 기능성 소재의 흡수성과 탄력성을 떨어뜨린다.",
+    "symbols": [
+      "손세탁 30℃ 중성세제",
+      "염소표백 금지",
+      "기계건조 금지",
+      "그늘에 뉘어서 건조"
+    ],
+    "sources": [
+      {
+        "quote": "텐션 있는 옷을 세탁하는 날에는 중성세제 꺼내고, 섬유 유연제는 넣어두시길 바래요.",
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-athleisure",
+        "title": "쉽고 유용한 생활팁 Ep.54 – 에슬레저 | 스토리 | LG전자",
+        "publisher": "LG전자",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-athleisure",
+        "title": "쉽고 유용한 생활팁 Ep.54 – 에슬레저",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "참, 운동복에 섬유 유연제는 금물인 점 알고 있죠?",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-athleisure",
+        "title": "쉽고 유용한 생활팁 Ep.54 – 에슬레저",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "섬유 표면에 막을 형성해 정전기를 방지해 주고 옷감을 유연하게 해주지만 이 때문에 기능성 소재의 흡수성과 탄력성을 저해해요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-athleisure",
+        "title": "쉽고 유용한 생활팁 Ep.54 – 에슬레저",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "건조기를 사용할 경우 섬유 구조에 손상이 생겨 형태 변형뿐만 아니라 신축성도 약해지니 금물.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lululemon.co.nz/en-nz/c/community/fabric-and-technology/product-care",
+        "title": "Product Care | lululemon NZ",
+        "publisher": "lululemon",
+        "type": "maker",
+        "quote": "Avoid using fabric softener because it coats the technical fabric",
+        "checked": "2026-12-24",
+        "quote_ko": "섬유유연제는 기능성 원단에 막을 입히므로 쓰지 마세요"
+      },
+      {
+        "url": "https://www.lululemon.co.nz/en-nz/c/community/fabric-and-technology/product-care",
+        "title": "Product Care | lululemon NZ",
+        "publisher": "lululemon",
+        "type": "maker",
+        "quote": "Cotton fluff (especially from towels) gets attached to Luon.",
+        "checked": "2026-12-24",
+        "quote_ko": "면 보풀, 특히 수건 보풀이 Luon 원단에 달라붙습니다."
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "why": "섬유유연제는 섬유 표면에 막을 만들어 기능성 소재의 흡수성과 탄력성을 떨어뜨린다.",
-  "symbols": [
-   "손세탁 30℃ 중성세제",
-   "염소표백 금지",
-   "기계건조 금지",
-   "그늘에 뉘어서 건조"
-  ],
-  "sources": [
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-athleisure",
-    "title": "쉽고 유용한 생활팁 Ep.54 – 에슬레저",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "참, 운동복에 섬유 유연제는 금물인 점 알고 있죠?",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-athleisure",
-    "title": "쉽고 유용한 생활팁 Ep.54 – 에슬레저",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "섬유 표면에 막을 형성해 정전기를 방지해 주고 옷감을 유연하게 해주지만 이 때문에 기능성 소재의 흡수성과 탄력성을 저해해요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-athleisure",
-    "title": "쉽고 유용한 생활팁 Ep.54 – 에슬레저",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "건조기를 사용할 경우 섬유 구조에 손상이 생겨 형태 변형뿐만 아니라 신축성도 약해지니 금물.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lululemon.co.nz/en-nz/c/community/fabric-and-technology/product-care",
-    "title": "Product Care | lululemon NZ",
-    "publisher": "lululemon",
-    "type": "maker",
-    "quote": "Avoid using fabric softener because it coats the technical fabric",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lululemon.co.nz/en-nz/c/community/fabric-and-technology/product-care",
-    "title": "Product Care | lululemon NZ",
-    "publisher": "lululemon",
-    "type": "maker",
-    "quote": "Cotton fluff (especially from towels) gets attached to Luon.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "sportstee",
-  "name": "운동 티셔츠",
-  "fiber": "폴리에스터(흡습속건 가공)",
-  "traits": [],
-  "weight_g": 150,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "delicate",
-   "max_temp": 30,
-   "detergent": "neutral",
-   "softener": "no",
-   "dryer": "low",
-   "dry": "옷걸이에 걸어 그늘에서 말린다."
+  {
+    "id": "sportstee",
+    "name": "운동 티셔츠",
+    "fiber": "폴리에스터(흡습속건 가공)",
+    "traits": [],
+    "weight_g": 150,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "delicate",
+      "max_temp": 30,
+      "detergent": "neutral",
+      "softener": "no",
+      "dryer": "low",
+      "dry": "옷걸이에 걸어 그늘에서 말린다."
+    },
+    "why": "섬유유연제가 기능성 원단을 코팅해 땀을 빨아들여 내보내는 기능을 막는다.",
+    "symbols": [
+      "약 30℃ 약하게 세탁",
+      "염소표백 금지",
+      "그늘에 옷걸이 건조"
+    ],
+    "sources": [
+      {
+        "quote": "텐션 있는 옷을 세탁하는 날에는 중성세제 꺼내고, 섬유 유연제는 넣어두시길 바래요.",
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-athleisure",
+        "title": "쉽고 유용한 생활팁 Ep.54 – 에슬레저 | 스토리 | LG전자",
+        "publisher": "LG전자",
+        "type": "maker",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lululemon.co.nz/en-nz/c/community/fabric-and-technology/product-care",
+        "title": "Product Care | lululemon NZ",
+        "publisher": "lululemon",
+        "type": "maker",
+        "quote": "Avoid using fabric softener because it coats the technical fabric",
+        "checked": "2026-12-24",
+        "quote_ko": "섬유유연제는 기능성 원단에 막을 입히므로 쓰지 마세요"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-athleisure",
+        "title": "쉽고 유용한 생활팁 Ep.54 – 에슬레저",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "참, 운동복에 섬유 유연제는 금물인 점 알고 있죠?",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://eu.patagonia.com/es_ES/product-care-101.html",
+        "title": "Patagonia Product Care, Washing Instructions and Repair",
+        "publisher": "Patagonia",
+        "type": "maker",
+        "quote": "We don’t recommending using fabric softener or dryer sheets on Capilene",
+        "checked": "2026-12-24",
+        "quote_ko": "Capilene에는 섬유유연제나 건조기 시트를 권하지 않습니다"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "why": "섬유유연제가 기능성 원단을 코팅해 땀을 빨아들여 내보내는 기능을 막는다.",
-  "symbols": [
-   "약 30℃ 약하게 세탁",
-   "염소표백 금지",
-   "그늘에 옷걸이 건조"
-  ],
-  "sources": [
-   {
-    "url": "https://www.lululemon.co.nz/en-nz/c/community/fabric-and-technology/product-care",
-    "title": "Product Care | lululemon NZ",
-    "publisher": "lululemon",
-    "type": "maker",
-    "quote": "Avoid using fabric softener because it coats the technical fabric",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-athleisure",
-    "title": "쉽고 유용한 생활팁 Ep.54 – 에슬레저",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "참, 운동복에 섬유 유연제는 금물인 점 알고 있죠?",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://eu.patagonia.com/es_ES/product-care-101.html",
-    "title": "Patagonia Product Care, Washing Instructions and Repair",
-    "publisher": "Patagonia",
-    "type": "maker",
-    "quote": "We don’t recommending using fabric softener or dryer sheets on Capilene",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "towel",
-  "name": "수건",
-  "fiber": "면(셀룰로스 섬유) 파일직",
-  "traits": [
-   "absorbent",
-   "lint",
-   "cellulose"
-  ],
-  "weight_g": 150,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "normal",
-   "max_temp": 40,
-   "detergent": "any",
-   "softener": "no",
-   "dryer": "ok",
-   "dry": "털어서 올을 세운 뒤 통풍되는 곳에서 말리거나 건조기에 말린다."
+  {
+    "id": "towel",
+    "name": "수건",
+    "fiber": "면(셀룰로스 섬유) 파일직",
+    "traits": [
+      "absorbent",
+      "lint",
+      "cellulose"
+    ],
+    "weight_g": 150,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "normal",
+      "max_temp": 40,
+      "detergent": "any",
+      "softener": "no",
+      "dryer": "ok",
+      "dry": "털어서 올을 세운 뒤 통풍되는 곳에서 말리거나 건조기에 말린다."
+    },
+    "why": "섬유유연제는 수건의 흡수력을 떨어뜨리고, 수건의 면 보풀은 레깅스 같은 합성 원단에 붙는다.",
+    "symbols": [
+      "약 40℃ 세탁",
+      "염소표백 가능",
+      "기계건조 가능"
+    ],
+    "sources": [
+      {
+        "quote": "부드러움을 위해 유연제로 처리한 세탁물은 땀이나 물 등의 흡수성능이 저하되는 경향이 있어.",
+        "url": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?cntntsId=00000566&searchGbn=REGIST_DT&infoId=A0001429",
+        "title": "[비교공감 제2017-15호] 섬유유연제 | 비교공감 | 상품비교정보 | 소비자정보 | 소비자24",
+        "publisher": "한국소비자원 (소비자24, 공정거래위원회)",
+        "type": "government",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lg.com/my/lg-experience/helpful-hints/hotel-towel-feel",
+        "title": "How to Wash Towels In A Washing Machine | LG Malaysia",
+        "publisher": "LG Electronics",
+        "type": "maker",
+        "quote": "Avoid using fabric softener on towels as it can make them less absorbent.",
+        "checked": "2026-12-24",
+        "quote_ko": "수건은 흡수력이 떨어질 수 있으니 섬유유연제를 쓰지 마세요."
+      },
+      {
+        "url": "https://www.lululemon.co.nz/en-nz/c/community/fabric-and-technology/product-care",
+        "title": "Product Care | lululemon NZ",
+        "publisher": "lululemon",
+        "type": "maker",
+        "quote": "Cotton fluff (especially from towels) gets attached to Luon.",
+        "checked": "2026-12-24",
+        "quote_ko": "면 보풀, 특히 수건 보풀이 Luon 원단에 달라붙습니다."
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "why": "섬유유연제는 수건의 흡수력을 떨어뜨리고, 수건의 면 보풀은 레깅스 같은 합성 원단에 붙는다.",
-  "symbols": [
-   "약 40℃ 세탁",
-   "염소표백 가능",
-   "기계건조 가능"
-  ],
-  "sources": [
-   {
-    "url": "https://www.lg.com/my/lg-experience/helpful-hints/hotel-towel-feel",
-    "title": "How to Wash Towels In A Washing Machine | LG Malaysia",
-    "publisher": "LG Electronics",
-    "type": "maker",
-    "quote": "Avoid using fabric softener on towels as it can make them less absorbent.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lululemon.co.nz/en-nz/c/community/fabric-and-technology/product-care",
-    "title": "Product Care | lululemon NZ",
-    "publisher": "lululemon",
-    "type": "maker",
-    "quote": "Cotton fluff (especially from towels) gets attached to Luon.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "shirt",
-  "name": "흰 셔츠",
-  "fiber": "면 또는 면·폴리에스터 혼방",
-  "traits": [
-   "white",
-   "cellulose"
-  ],
-  "weight_g": 230,
-  "weight_source": {
-   "url": "https://www.samsung.com/us/support/answer/ANS10004802/",
-   "title": "The best laundry load size for your Samsung washing machine and dryer",
-   "publisher": "Samsung Electronics America"
+  {
+    "id": "shirt",
+    "name": "흰 셔츠",
+    "fiber": "면 또는 면·폴리에스터 혼방",
+    "traits": [
+      "white",
+      "cellulose"
+    ],
+    "weight_g": 230,
+    "weight_source": {
+      "url": "https://www.samsung.com/us/support/answer/ANS10004802/",
+      "title": "The best laundry load size for your Samsung washing machine and dryer",
+      "publisher": "Samsung Electronics America"
+    },
+    "weight_estimated": false,
+    "care": {
+      "wash": "normal",
+      "max_temp": 40,
+      "detergent": "any",
+      "softener": "ok",
+      "dryer": "low",
+      "dry": "옷걸이에 걸어 형태를 잡아 말린다."
+    },
+    "why": "흰 면 옷은 색 빠짐 걱정 없이 표백할 수 있어 색 옷과 다른 방법으로 빨 수 있다.",
+    "symbols": [
+      "약 40℃ 세탁",
+      "산소표백 가능",
+      "옷걸이 건조"
+    ],
+    "sources": [
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-whitelook",
+        "title": "쉽고 유용한 생활팁 Ep.59 – 화이트룩",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "면으로 된 흰옷은 쉽게 얼룩지는 대신, 색 빠짐 걱정 없이 표백할 수 있어 좋아요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "weight_estimated": false,
-  "care": {
-   "wash": "normal",
-   "max_temp": 40,
-   "detergent": "any",
-   "softener": "ok",
-   "dryer": "low",
-   "dry": "옷걸이에 걸어 형태를 잡아 말린다."
+  {
+    "id": "linen",
+    "name": "린넨 셔츠",
+    "fiber": "아마(셀룰로스 섬유)",
+    "traits": [
+      "cellulose"
+    ],
+    "weight_g": 200,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "hand",
+      "max_temp": 30,
+      "detergent": "neutral",
+      "softener": "avoid",
+      "dryer": "no",
+      "dry": "약하게 탈수하고 빛이 없는 그늘에서 자연 건조한다."
+    },
+    "why": "린넨은 강한 탈수에 흰 선과 구김이 생겨 LG전자가 30도 미만 물에 중성세제 손세탁을 권한다.",
+    "symbols": [
+      "손세탁 30℃ 중성세제",
+      "염소표백 금지",
+      "그늘에 옷걸이 건조"
+    ],
+    "sources": [
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-summershirt",
+        "title": "쉽고 유용한 생활팁 Ep.53 – 여름셔츠",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "30도 미만의 물과 중성세제로 손세탁을 권장해요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-linen",
+        "title": "쉽고 유용한 생활팁 Ep.58 – 리넨",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "섬유 유연제는 패스하는 게 좋아요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-summershirt",
+        "title": "쉽고 유용한 생활팁 Ep.53 – 여름셔츠",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "빛이 없는 그늘에서 자연 건조해 주세요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "why": "흰 면 옷은 색 빠짐 걱정 없이 표백할 수 있어 색 옷과 다른 방법으로 빨 수 있다.",
-  "symbols": [
-   "약 40℃ 세탁",
-   "산소표백 가능",
-   "옷걸이 건조"
-  ],
-  "sources": [
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-whitelook",
-    "title": "쉽고 유용한 생활팁 Ep.59 – 화이트룩",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "면으로 된 흰옷은 쉽게 얼룩지는 대신, 색 빠짐 걱정 없이 표백할 수 있어 좋아요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "linen",
-  "name": "린넨 셔츠",
-  "fiber": "아마(셀룰로스 섬유)",
-  "traits": [
-   "cellulose"
-  ],
-  "weight_g": 200,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "hand",
-   "max_temp": 30,
-   "detergent": "neutral",
-   "softener": "avoid",
-   "dryer": "no",
-   "dry": "약하게 탈수하고 빛이 없는 그늘에서 자연 건조한다."
+  {
+    "id": "sweat",
+    "name": "맨투맨",
+    "fiber": "면 또는 면·폴리에스터 혼방(기모·테리)",
+    "traits": [
+      "cellulose",
+      "lint",
+      "pilling"
+    ],
+    "weight_g": 450,
+    "weight_source": {
+      "url": "https://www.samsung.com/us/support/answer/ANS10004802/",
+      "title": "The best laundry load size for your Samsung washing machine and dryer",
+      "publisher": "Samsung Electronics America"
+    },
+    "weight_estimated": false,
+    "care": {
+      "wash": "normal",
+      "max_temp": 40,
+      "detergent": "any",
+      "softener": "ok",
+      "dryer": "no",
+      "dry": "뒤집어서 형태를 잡아 그늘에 말린다."
+    },
+    "why": "유니클로 면 스웨트 표시는 세탁기 가능, 건조기 사용 불가능이고 형광성분 없는 세제를 쓰라고 한다.",
+    "symbols": [
+      "약 40℃ 세탁",
+      "염소표백 금지",
+      "기계건조 금지"
+    ],
+    "sources": [
+      {
+        "url": "https://www.uniqlo.com/kr/ko/products/E475378-000/00",
+        "title": "스웨트풀파카",
+        "publisher": "유니클로",
+        "type": "maker",
+        "quote": "세탁기 가능, 드라이클리닝 불가능, 건조기 사용 불가능",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.uniqlo.com/kr/ko/products/E475378-000/00",
+        "title": "스웨트풀파카",
+        "publisher": "유니클로",
+        "type": "maker",
+        "quote": "형광성분이 없는 세제를 사용하십시오.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "why": "린넨은 강한 탈수에 흰 선과 구김이 생겨 LG전자가 30도 미만 물에 중성세제 손세탁을 권한다.",
-  "symbols": [
-   "손세탁 30℃ 중성세제",
-   "염소표백 금지",
-   "그늘에 옷걸이 건조"
-  ],
-  "sources": [
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-summershirt",
-    "title": "쉽고 유용한 생활팁 Ep.53 – 여름셔츠",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "30도 미만의 물과 중성세제로 손세탁을 권장해요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-linen",
-    "title": "쉽고 유용한 생활팁 Ep.58 – 리넨",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "섬유 유연제는 패스하는 게 좋아요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-summershirt",
-    "title": "쉽고 유용한 생활팁 Ep.53 – 여름셔츠",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "빛이 없는 그늘에서 자연 건조해 주세요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "sweat",
-  "name": "맨투맨",
-  "fiber": "면 또는 면·폴리에스터 혼방(기모·테리)",
-  "traits": [
-   "cellulose",
-   "lint",
-   "pilling"
-  ],
-  "weight_g": 450,
-  "weight_source": {
-   "url": "https://www.samsung.com/us/support/answer/ANS10004802/",
-   "title": "The best laundry load size for your Samsung washing machine and dryer",
-   "publisher": "Samsung Electronics America"
+  {
+    "id": "jeans",
+    "name": "청바지",
+    "fiber": "면 데님(인디고 염색), 일부 폴리우레탄",
+    "traits": [
+      "cellulose",
+      "color"
+    ],
+    "weight_g": 700,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "normal",
+      "max_temp": 30,
+      "detergent": "any",
+      "softener": "ok",
+      "dryer": "no",
+      "dry": "뒤집은 채로 그늘에 걸어 말린다."
+    },
+    "why": "데님은 세탁 중 마찰로 염료가 떨어져 나가므로 뒤집고 지퍼와 단추를 잠가 빤다.",
+    "symbols": [
+      "약 30℃ 세탁",
+      "염소표백 금지",
+      "기계건조 금지",
+      "그늘에 옷걸이 건조"
+    ],
+    "sources": [
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-denim",
+        "title": "쉽고 유용한 생활팁 Ep.01 – 데님",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "잊지 말고 바지도 아우터도 모두 뒤집은 뒤 버튼과 지퍼까지 모두 잠가 세탁을 해주세요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-denim",
+        "title": "쉽고 유용한 생활팁 Ep.01 – 데님",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "세탁 중 강한 마찰로 염료가 떨어져 나가기 때문에 뒤집지 않으면 우리 모두 디테일을 잃어!",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.uniqlo.com/kr/ko/products/E486468-000/00",
+        "title": "스트레치이지앵클팬츠(데님)",
+        "publisher": "유니클로",
+        "type": "maker",
+        "quote": "세탁기 가능, 드라이클리닝 불가능, 건조기 사용 불가능",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
   },
-  "weight_estimated": false,
-  "care": {
-   "wash": "normal",
-   "max_temp": 40,
-   "detergent": "any",
-   "softener": "ok",
-   "dryer": "no",
-   "dry": "뒤집어서 형태를 잡아 그늘에 말린다."
-  },
-  "why": "유니클로 면 스웨트 표시는 세탁기 가능, 건조기 사용 불가능이고 형광성분 없는 세제를 쓰라고 한다.",
-  "symbols": [
-   "약 40℃ 세탁",
-   "염소표백 금지",
-   "기계건조 금지"
-  ],
-  "sources": [
-   {
-    "url": "https://www.uniqlo.com/kr/ko/products/E475378-000/00",
-    "title": "스웨트풀파카",
-    "publisher": "유니클로",
-    "type": "maker",
-    "quote": "세탁기 가능, 드라이클리닝 불가능, 건조기 사용 불가능",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.uniqlo.com/kr/ko/products/E475378-000/00",
-    "title": "스웨트풀파카",
-    "publisher": "유니클로",
-    "type": "maker",
-    "quote": "형광성분이 없는 세제를 사용하십시오.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "jeans",
-  "name": "청바지",
-  "fiber": "면 데님(인디고 염색), 일부 폴리우레탄",
-  "traits": [
-   "cellulose",
-   "color"
-  ],
-  "weight_g": 700,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "normal",
-   "max_temp": 30,
-   "detergent": "any",
-   "softener": "ok",
-   "dryer": "no",
-   "dry": "뒤집은 채로 그늘에 걸어 말린다."
-  },
-  "why": "데님은 세탁 중 마찰로 염료가 떨어져 나가므로 뒤집고 지퍼와 단추를 잠가 빤다.",
-  "symbols": [
-   "약 30℃ 세탁",
-   "염소표백 금지",
-   "기계건조 금지",
-   "그늘에 옷걸이 건조"
-  ],
-  "sources": [
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-denim",
-    "title": "쉽고 유용한 생활팁 Ep.01 – 데님",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "잊지 말고 바지도 아우터도 모두 뒤집은 뒤 버튼과 지퍼까지 모두 잠가 세탁을 해주세요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-denim",
-    "title": "쉽고 유용한 생활팁 Ep.01 – 데님",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "세탁 중 강한 마찰로 염료가 떨어져 나가기 때문에 뒤집지 않으면 우리 모두 디테일을 잃어!",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.uniqlo.com/kr/ko/products/E486468-000/00",
-    "title": "스트레치이지앵클팬츠(데님)",
-    "publisher": "유니클로",
-    "type": "maker",
-    "quote": "세탁기 가능, 드라이클리닝 불가능, 건조기 사용 불가능",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "underwear",
-  "name": "속옷",
-  "fiber": "면·모달, 폴리우레탄 혼방",
-  "traits": [
-   "cellulose",
-   "elastane"
-  ],
-  "weight_g": 60,
-  "weight_source": null,
-  "weight_estimated": true,
-  "care": {
-   "wash": "delicate",
-   "max_temp": 40,
-   "detergent": "any",
-   "softener": "ok",
-   "dryer": "no",
-   "dry": "그늘진 곳에서 자연 건조한다."
-  },
-  "why": "속옷은 강한 햇볕에 신축성이 줄어 속옷끼리 모아 빨고 그늘에서 말린다.",
-  "symbols": [
-   "약 40℃ 약하게 세탁",
-   "염소표백 금지",
-   "그늘에 옷걸이 건조"
-  ],
-  "sources": [
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-underwear",
-    "title": "쉽고 유용한 생활팁 Ep.46 – 언더웨어",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "속옷은 속옷끼리 모아서 세탁해 주세요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-underwear",
-    "title": "쉽고 유용한 생활팁 Ep.46 – 언더웨어",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "속옷은 세탁 후 그늘진 곳에서 자연 건조를 추천해요.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.lge.co.kr/story/life-tips/staaack-underwear",
-    "title": "쉽고 유용한 생활팁 Ep.46 – 언더웨어",
-    "publisher": "LG전자",
-    "type": "maker",
-    "quote": "강한 햇볕에 노출되면 신축성이 감소하고 섬유질이 약해집니다.",
-    "checked": "2026-12-24"
-   },
-   {
-    "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
-    "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
-    "publisher": "국가기술표준원",
-    "type": "government",
-    "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
-    "checked": "2026-12-24"
-   }
-  ]
- }
+  {
+    "id": "underwear",
+    "name": "속옷",
+    "fiber": "면·모달, 폴리우레탄 혼방",
+    "traits": [
+      "cellulose",
+      "elastane"
+    ],
+    "weight_g": 60,
+    "weight_source": null,
+    "weight_estimated": true,
+    "care": {
+      "wash": "delicate",
+      "max_temp": 40,
+      "detergent": "any",
+      "softener": "ok",
+      "dryer": "no",
+      "dry": "그늘진 곳에서 자연 건조한다."
+    },
+    "why": "속옷은 강한 햇볕에 신축성이 줄어 속옷끼리 모아 빨고 그늘에서 말린다.",
+    "symbols": [
+      "약 40℃ 약하게 세탁",
+      "염소표백 금지",
+      "그늘에 옷걸이 건조"
+    ],
+    "sources": [
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-underwear",
+        "title": "쉽고 유용한 생활팁 Ep.46 – 언더웨어",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "속옷은 속옷끼리 모아서 세탁해 주세요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-underwear",
+        "title": "쉽고 유용한 생활팁 Ep.46 – 언더웨어",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "속옷은 세탁 후 그늘진 곳에서 자연 건조를 추천해요.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.lge.co.kr/story/life-tips/staaack-underwear",
+        "title": "쉽고 유용한 생활팁 Ep.46 – 언더웨어",
+        "publisher": "LG전자",
+        "type": "maker",
+        "quote": "강한 햇볕에 노출되면 신축성이 감소하고 섬유질이 약해집니다.",
+        "checked": "2026-12-24"
+      },
+      {
+        "url": "https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSK0021",
+        "title": "KS K 0021 섬유 제품의 취급에 관한 표시 기호 및 그 표시 방법",
+        "publisher": "국가기술표준원",
+        "type": "government",
+        "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
+        "checked": "2026-12-24"
+      }
+    ]
+  }
 ]

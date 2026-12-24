@@ -20,16 +20,19 @@ export function creditHtml({ sample, week, links = [] }) {
   return `<p class="credit">${head}, ${weekText(week)}${sample ? " 형식" : ""}${links.length ? `<span class="credit__links">${links.map((l) => `<a href="${esc(l.href)}" rel="noopener" target="_blank">${esc(l.text)}</a>`).join(" ")}</span>` : ""}</p>`;
 }
 
-const KIND = { retailer: "판매처", maker: "제조사", government: "정부 자료", standard_body: "표준 기관", press: "언론·전문 매체" };
+const KIND = { retailer: "판매처", maker: "제조사", government: "정부 자료", standard_body: "표준 기관", press: "언론·전문 매체", academic: "학술지" };
 export function sourceLink(source, label) {
   if (!source?.url) return "";
   const kind = KIND[source.type] ? `${KIND[source.type]} ` : "";
   return `<a class="src" href="${esc(source.url)}" rel="noopener nofollow" target="_blank">${esc(label || `${kind}${source.publisher || "출처"}`)}${source.checked ? `, ${dayText(source.checked)} 확인` : ""}</a>`;
 }
 
+/** 외국어 원문은 우리말로 옮겨 먼저 보여 주고 원문을 작게 붙인다. */
+export const original = (q) => (q.ko ? `<p class="orig" lang="en">원문: ${esc(q.text)}</p>` : "");
+
 /** 인용 하나: 누가 한 말인지와 원문 주소가 늘 붙는다. */
 export function quoteHtml(q, { mark = false } = {}) {
-  return `<figure class="quote"><figcaption>${esc(q.who)}</figcaption><blockquote${q.source?.url ? ` cite="${esc(q.source.url)}"` : ""}>${mark ? `<mark>${esc(q.text)}</mark>` : esc(q.text)}</blockquote>${sourceLink(q.source)}</figure>`;
+  return `<figure class="quote"><figcaption>${esc(q.who)}</figcaption><blockquote${q.source?.url ? ` cite="${esc(q.source.url)}"` : ""}>${mark ? `<mark>${esc(q.ko || q.text)}</mark>` : esc(q.ko || q.text)}</blockquote>${original(q)}${sourceLink(q.source)}</figure>`;
 }
 
 const flat = (id, size, title = "") => `<svg class="flat" width="${size}" height="${size}" viewBox="0 0 120 120" ${title ? `role="img" aria-label="${esc(title)}"` : 'aria-hidden="true"'}><use href="#g-${id}"/></svg>`;
@@ -54,7 +57,7 @@ export function reasonHtml(result, detergent) {
   if (pulled.length) {
     const own = detergent.own ? "직접 읽은 뒷면에는 막는 말이 없다고 하셨습니다." : known ? "뒷면에는 울이나 실크를 빼라는 말이 없습니다." : "뒷면 문구를 아직 확인하지 못했습니다.";
     const q = gq[0];
-    return `<div class="tag-label tag-label--stop">${head}<p class="tag-label__silent">${own}</p>${known && !detergent.own ? `<p class="tag-label__s">${sourceLink(detergent.label.source)}</p>` : ""}<p class="tag-label__so">막는 쪽은 옷입니다. ${esc(names)}: ${esc(pulled[0].match.reason)}</p>${q ? `<blockquote class="tag-label__gq" cite="${esc(q.source?.url || "")}">${esc(q.who)}: <mark>${esc(q.text)}</mark></blockquote><p class="tag-label__s">${sourceLink(q.source)}</p>` : ""}</div>`;
+    return `<div class="tag-label tag-label--stop">${head}<p class="tag-label__silent">${own}</p>${known && !detergent.own ? `<p class="tag-label__s">${sourceLink(detergent.label.source)}</p>` : ""}<p class="tag-label__so">막는 쪽은 옷입니다. ${esc(names)}: ${esc(pulled[0].match.reason)}</p>${q ? `<blockquote class="tag-label__gq" cite="${esc(q.source?.url || "")}">${esc(q.who)}: <mark>${esc(q.ko || q.text)}</mark></blockquote>${original(q)}<p class="tag-label__s">${sourceLink(q.source)}</p>` : ""}</div>`;
   }
   if (!known) return `<div class="tag-label">${head}<p class="tag-label__silent">뒷면 문구를 아직 확인하지 못했습니다.</p><p>돌리기 전에 뒷면의 "사용할 수 없는 것" 칸을 읽어 보세요. 아래 라벨 돋보기가 작은 글씨를 키워 줍니다.</p></div>`;
   return `<div class="tag-label">${head}<p class="tag-label__silent">이 바구니의 옷을 막는 말이 없습니다.</p><p>옷 쪽 안내에도 이 세제를 피하라는 말이 없습니다.${detergent.label?.source?.url ? ` ${sourceLink(detergent.label.source)}` : ""}</p></div>`;

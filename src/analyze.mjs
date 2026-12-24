@@ -37,17 +37,24 @@ export function readAnswer(answer) {
 
 const norm = (s) => String(s || "").toLowerCase().replace(/[\s·・\-_,.()[\]'"’“”&+/]/g, "");
 
-/** 이름을 우리 라벨 목록과 잇는다. 정확히 같은 이름을 먼저, 그다음 가장 긴 포함 관계. */
-export function matchProduct(name, products) {
+/**
+ * 이름을 우리 라벨 목록과 잇는다. 똑같은 이름이 먼저, 그다음은 가장 긴 포함 관계.
+ * 이름만으로 캡슐인지 액체인지 알 수 없으면 (예: "커클랜드 울트라 클린") 질문이 물은 형태를 따른다.
+ */
+export function matchProduct(name, products, { kind = null, form = null } = {}) {
   const n = norm(name);
   if (!n) return null;
+  const wantForm = /캡슐|팩세제|디스크|\bdiscs?\b|\bpacs?\b/i.test(name) ? "capsule" : /가루|분말|powder/i.test(name) ? "powder" : /액체|액상|리퀴드|젤|겔|liquid/i.test(name) ? "liquid" : form;
   let best = null;
   for (const p of products) {
+    if (kind && p.kind !== kind) continue;
     for (const key of [p.name, ...(p.aliases || [])]) {
       const k = norm(key);
       if (!k) continue;
-      if (k === n) return p;
-      if (k.length >= 5 && n.includes(k) && (!best || k.length > best.len)) best = { p, len: k.length };
+      const exact = k === n;
+      if (!exact && !(k.length >= 5 && n.includes(k))) continue;
+      const score = (exact ? 1000 : 0) + k.length * 2 + (wantForm && p.form === wantForm ? 7 : 0) - (wantForm && p.form !== wantForm ? 7 : 0);
+      if (!best || score > best.score) best = { p, score };
     }
   }
   return best?.p || null;
@@ -95,13 +102,13 @@ export function analyze(store, { questions, products, brandCare }) {
     return [...map.values()].map((r) => ({ ...r, models: [...r.models], questions: [...r.questions] })).sort((a, b) => b.mentions - a.mentions || b.latest - a.latest || a.key.localeCompare(b.key));
   };
   const cleaning = /세제|캡슐|디스크|젤|겔|세탁|파워|클린|워시|비트|퍼실|액츠|리큐|테크|커클랜드|persil|kirkland/i;
-  const productRow = (e) => {
-    const p = matchProduct(e.name, products);
+  const productRow = (e, q) => {
+    const p = matchProduct(e.name, products, { kind: "detergent", form: q.form });
     if (p) return { key: p.id, id: p.id, name: p.name, matched: true };
     return cleaning.test(e.name) ? { key: `name:${norm(e.name)}`, id: null, name: e.name, matched: false } : null;
   };
-  const detergents = count(groups.detergent, productRow).filter((r) => !r.id || products.find((p) => p.id === r.id).kind === "detergent");
-  const softeners = count(groups.softener, (e) => { const p = matchProduct(e.name, products); return p ? { key: p.id, id: p.id, name: p.name, matched: true } : { key: `name:${norm(e.name)}`, id: null, name: e.name, matched: false }; });
+  const detergents = count(groups.detergent, productRow);
+  const softeners = count(groups.softener, (e) => { const p = matchProduct(e.name, products, { kind: "softener" }); return p ? { key: p.id, id: p.id, name: p.name, matched: true } : { key: `name:${norm(e.name)}`, id: null, name: e.name, matched: false }; });
   const brands = {};
   for (const q of groups.clothes) brands[q.garment] = count([q], (e) => ({ key: norm(e.name), name: e.name, care: matchBrand(e.name, brandCare).filter((b) => b.garment === q.garment).map((b) => b.id) }));
 
@@ -110,6 +117,8 @@ export function analyze(store, { questions, products, brandCare }) {
   const byId = new Map(products.map((p) => [p.id, p]));
   const found = detergents.filter((r) => r.id).map((r) => ({ ...r, label: byId.get(r.id).label }));
   const read = found.filter((r) => r.label.status !== "not_found");
+  // "중성"이라고 적혔는데 단백질 분해 효소 이름이 성분에 있는 것
+  const neutralProtease = read.filter((r) => /중성/.test(r.label.ph || "") && r.label.protease);
   const woolBan = (l) => l.bans.includes("wool") || l.bans.includes("silk") || l.bans.includes("neutral_only");
 
   return {
@@ -129,6 +138,7 @@ export function analyze(store, { questions, products, brandCare }) {
       productsNamed: detergents.length,
       labelsRead: read.length,
       labelsBanWool: read.filter((r) => woolBan(r.label)).length,
+      labelsNeutralProtease: neutralProtease.length,
       labelsSilent: read.filter((r) => !woolBan(r.label)).length,
     },
   };

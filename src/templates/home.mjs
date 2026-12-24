@@ -1,7 +1,7 @@
 // 첫 화면: 바구니 도구, 결과, 이어서 할 일, AI 답을 뒤집어 본 벽, 쪽 목록.
 import { sortBasket, encodeBasket } from "../engine.mjs";
 import { stageInner, stageAlt } from "../client/stage.js";
-import { reasonHtml, loadsHtml } from "../client/render.js";
+import { reasonHtml, loadsHtml, quoteHtml } from "../client/render.js";
 import { esc, flat, credit, grQ, weekText, topDetergent, DEFAULT_BASKET, categoryOf, josa } from "./parts.mjs";
 
 const pct = (a, b) => (b ? a / b : 0);
@@ -102,6 +102,8 @@ function labelsHtml(ctx) {
   const li = (r, on) => `<li><a class="mini${on ? " mini--on" : ""}" href="${base}/detergent/${r.id}/"><b>${esc(r.name)}</b><span>${on ? `<mark>${esc((r.p.label.quote || "").slice(0, 40))}${(r.p.label.quote || "").length > 40 ? "…" : ""}</mark>` : "울, 실크 이야기 없음"}</span><small>답 ${r.mentions}개에 나옴</small></a></li>`;
   const t = labelLine(s);
   const banned = read.filter((r) => ban(r.p)), silent = read.filter((r) => !ban(r.p));
+  const tricky = read.filter((r) => /중성/.test(r.p.label.ph || "") && r.p.label.protease);
+  const study = ctx.garments.find((g) => g.id === "silk").sources.find((x) => x.type === "academic");
   return `<section class="labels" id="labels" aria-labelledby="labels-h">
 <h2 id="labels-h">${t.h}</h2><p class="lede">${t.p}</p>
 <div class="labels__cols">
@@ -109,6 +111,7 @@ function labelsHtml(ctx) {
 ${banned.length > 6 ? `<details class="more"><summary>나머지 ${banned.length - 6}가지 뒷면도 보기</summary><ul class="minis">${banned.slice(6).map((r) => li(r, true)).join("")}</ul></details>` : ""}</div>
 <div><h3>그 말이 없는 뒷면 ${s.labelsSilent}가지</h3><p class="fine">뒷면에 없을 뿐입니다. 울 니트와 실크는 어느 세제든 울 전용 중성세제로 따로 빱니다.</p><ul class="blank">${silent.map((r) => `<li><a href="${base}/detergent/${r.id}/">${esc(r.name)}</a><small>답 ${r.mentions}개</small></li>`).join("") || `<li class="none">없습니다.</li>`}</ul></div>
 </div>
+${tricky.length ? `<div class="labels__tricky"><h3>중성이라고 적혔는데 단백질 분해 효소가 든 세제 ${tricky.length}가지</h3><p>울과 실크는 단백질 섬유입니다. 뒷면의 "중성"만 보고 니트를 넣으면 안 되는 까닭입니다. 성분 칸에 프로테아제나 서브틸리신이라는 이름이 적혀 있습니다.</p><ul class="blank">${tricky.map((r) => `<li><a href="${base}/detergent/${r.id}/">${esc(r.name)}</a><small>답 ${r.mentions}개</small></li>`).join("")}</ul>${quoteHtml({ who: study.publisher, text: study.quote, ko: study.quote_ko, source: study })}</div>` : ""}
 ${credit(ctx, { q: ctx.questions.detergent.map((q) => q.slug), category: categoryOf(ctx, "detergent") })}
 <p class="fine">뒷면 문구는 제조사, 판매처, 정부 자료의 표시사항에서 옮겼고 세제 쪽마다 원문 주소와 확인일을 적었습니다.</p>
 </section>`;

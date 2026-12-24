@@ -6,9 +6,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const BASE = "https://www.genrank.com/api/v2";
+const BASE = process.env.GENRANK_API_BASE || "https://www.genrank.com/api/v2"; // 시험할 때만 바꾼다
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DIR = path.join(ROOT, "data", "genrank");
+const DIR = process.env.SYNC_DIR || path.join(ROOT, "data", "genrank");
+const PAUSE = Number(process.env.SYNC_PAUSE_MS || 2100); // 분당 30건 한도 안에서 천천히
 const WEEKS = Number(process.env.SYNC_WEEKS || 4);
 const KEY = process.env.GENRANK_API_KEY;
 
@@ -64,7 +65,7 @@ async function main() {
         if (have.has(w)) continue;
         try { answers.push(...slim((await call(`/questions/${q.slug}/results?language=ko&week=${w}`)).body)); }
         catch (e) { if (e.code !== "WEEK_NOT_MEASURED") throw e; }
-        await sleep(2100);
+        await sleep(PAUSE);
       }
       answers = answers.sort((a, b) => b.week_start.localeCompare(a.week_start) || a.model_id.localeCompare(b.model_id));
       const keep = new Set([...new Set(answers.map((a) => a.week_start))].slice(0, 26));
@@ -76,7 +77,7 @@ async function main() {
       console.error(`${q.slug}: 받지 못함 (${e.code || e.message}). 저장해 둔 답을 그대로 씁니다.`);
       if (e.status === 401 || e.status === 403 || e.code === "QUOTA_EXCEEDED") break;
     }
-    await sleep(2100);
+    await sleep(PAUSE);
   }
   const prev = JSON.parse(await fs.readFile(path.join(DIR, "meta.json"), "utf8").catch(() => "{}"));
   await fs.writeFile(path.join(DIR, "meta.json"), JSON.stringify({ source: "live", week: latest || prev.week || null, synced_at: latest ? new Date().toISOString() : prev.synced_at || null, failed }, null, 1) + "\n");
