@@ -72,11 +72,15 @@ export function reasonHtml(result, detergent) {
   const dq = uniq(blocked.flatMap((p) => p.match.quotes).filter((q) => q.side === "detergent"))[0];
   const lines = (list) => byReason(list).slice(0, 3).map((r) => `<p class="tag-label__so"><b>${esc(r.names)}</b> ${esc(r.reason)}</p>`).join("");
   const top = dq ? `<blockquote cite="${esc(dq.source?.url || "")}"><mark>${esc(dq.text)}</mark></blockquote>${same}` : `<p class="tag-label__silent">${detergent.own && known ? "직접 읽은 뒷면: 중성이고 막는 옷감은 없음" : esc(labelSays(detergent))}</p>${same}`;
-  if (!blocked.length && !check.length) return `<div class="tag-label">${head}${top}${src}<p>이 바구니의 옷을 막는 말이 세제 뒷면에도 옷 안내에도 없습니다.</p></div>`;
+  if (!blocked.length && !check.length) {
+    const why = { hand: "손으로 빠는 옷", keep: "양이 적어 모아 두기" };
+    const aside = result.loads.filter((l) => why[l.slot]).flatMap((l) => l.items.map((i) => `${shortName(i.garment)}(${why[l.slot]})`));
+    return `<div class="tag-label">${head}${top}${src}<p>이 세제가 막는 옷은 이 바구니에 없습니다.${aside.length ? ` 따로 둔 옷: ${esc(aside.join(", "))}.` : ""}</p></div>`;
+  }
   const list = blocked.length ? blocked : check;
   const gq = dq ? null : list.flatMap((p) => p.match.quotes).find((q) => q.side === "garment");
   const quote = gq ? `<blockquote class="tag-label__gq" cite="${esc(gq.source?.url || "")}">${esc(gq.who)}: <mark>${esc(gq.ko || gq.text)}</mark></blockquote>${original(gq)}<p class="tag-label__s">${sourceLink(gq.source)}</p>` : "";
-  const tip = known || detergent.own ? "" : `<p>돌리기 전에 뒷면의 "사용할 수 없는 것" 칸을 읽어 보세요. 아래 라벨 돋보기가 작은 글씨를 키워 줍니다.</p>`;
+  const tip = known || detergent.own ? "" : `<div class="readit"><p><b>세제 통 뒷면에 뭐라고 적혀 있나요?</b> "사용할 수 없는 것" 칸을 보고 고르면 그 말로 다시 나눕니다.</p>${OWN_CHOICES.slice(0, 2).map(([id, t]) => `<button type="button" data-own="${id}">${esc(t)}</button>`).join("")}</div>`;
   return `<div class="tag-label${blocked.length ? " tag-label--stop" : ""}">${head}${top}${src}${lines(list)}${quote}${tip}</div>`;
 }
 
@@ -88,19 +92,29 @@ export function toldText(det) {
   if (told === n) return `이 세제가 나온 AI 답 ${n}개가 모두 울, 실크, 중성세제를 말했습니다.`;
   return `이 세제가 나온 AI 답 ${n}개 가운데 울, 실크, 중성세제를 말한 답은 ${told}개${told / n < 0.2 ? "뿐이었습니다" : "였습니다"}.`;
 }
-export const toldHtml = (det, { sample } = {}) => (det ? `${esc(toldText(det))} <small>${sample ? "견본 데이터" : "출처 GenRank.com"}</small>` : "");
+/** 짧은 주: "12월 20일 주" */
+export const shortWeek = (w) => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(w || ""); return m ? `${Number(m[1])}월 ${Number(m[2])}일 주` : ""; };
+/** 숫자 바로 옆에 붙는 작은 출처. 원본 GenRank.com 쪽으로 간다. */
+export const srcTag = (href, week, sample) => `<a class="srctag" href="${esc(href)}" rel="noopener" target="_blank">${sample ? "견본 데이터, " : ""}GenRank.com, ${shortWeek(week)}</a>`;
+/** AI가 이 세제를 두고 한 말 한 토막과, 그 답들이 울 이야기를 했는지. 바로 아래에 뒷면 문구가 온다. */
+export function toldHtml(det, { sample, week } = {}) {
+  if (!det) return "";
+  const page = det.entitySlug ? `e/${det.entitySlug}` : `q/${det.questions[0]}`;
+  const said = det.said ? `<p class="ai__t">AI가 한 말 <span>${esc(det.said.model)}</span></p><blockquote>"${esc(det.said.text)}"</blockquote>` : "";
+  return `<div class="ai">${said}<p class="ai__n">${esc(toldText(det))} ${srcTag(`https://www.genrank.com/ko-kr/${page}`, week, sample)}</p></div>`;
+}
 
 /** 이 화면의 니트와 세제가 어디서 왔는지: 이번 주 AI 답에서 몇 개가 그 이름을 불렀나. */
 export function namedHtml({ sample, week, questions, category, det, knit, knitTotal }) {
   const GR = "https://www.genrank.com/ko-kr";
   const lines = [], links = [];
   if (det) {
-    lines.push(`<b>${esc(det.name)}</b> 이번 주 답 ${det.latest}개, 이번 주까지 4주 동안의 답 ${det.mentions}개가 불렀습니다.`);
+    lines.push(`<b>${esc(det.name)}</b> 이번 주 답 ${det.latest}개에 나왔습니다(지난주 ${det.prev}개). 이번 주까지 4주를 모으면 ${det.mentions}개입니다.`);
     for (const s of det.questions) links.push({ href: `${GR}/q/${s}`, text: `질문 "${questions?.[s] || s}"` });
     if (det.entitySlug) links.push({ href: `${GR}/e/${det.entitySlug}`, text: `이름 "${det.name}"` });
   }
   if (knit) {
-    lines.push(`<b>${esc(knit.name)} 니트</b> 니트 브랜드를 권한 답 ${knitTotal}개 가운데 ${knit.mentions}개가 불렀습니다.`);
+    lines.push(`<b>${esc(knit.name)} 니트</b> 니트 브랜드를 권한 답 ${knitTotal}개 가운데 ${knit.mentions}개에 나왔습니다.`);
     links.push({ href: `${GR}/q/${knit.questions[0]}`, text: `질문 "${questions?.[knit.questions[0]] || "니트"}"` });
     if (knit.entitySlug) links.push({ href: `${GR}/e/${knit.entitySlug}`, text: `이름 "${knit.name}"` });
   }
@@ -123,6 +137,7 @@ function detergentCell(load, detergent) {
   return `<b class="warn">뒷면 확인 뒤에</b> ${esc(reasons.join(" "))}`;
 }
 
+const ORDER = ["", "먼저 돌리기", "그다음 돌리기", "세 번째로 돌리기"];
 function loadHtml(load, n, { detergent, softener }) {
   const when = WHEN(load);
   const syms = symbolsForLoad(load);
@@ -134,13 +149,13 @@ function loadHtml(load, n, { detergent, softener }) {
   if (load.id !== "shop") {
     rows.push(["물", load.maxTemp ? `${load.maxTemp}℃ 이하` : "라벨의 온도 표시를 따르세요"]);
     rows.push(["코스", `${esc(load.method)}${load.spin ? `, 탈수는 ${esc(load.spin)}` : ""}${load.run && load.minutes ? `. 보통 ${load.minutes}분쯤 걸립니다` : ""}`]);
-    rows.push(["유연제", !softener ? "고르지 않았습니다" : load.softenerUse === "no" ? `<b class="warn">넣지 않기</b> ${esc(softNames)}${softNames ? " 때문입니다." : ""}` : "넣어도 됩니다"]);
+    if (softener) rows.push(["유연제", load.softenerUse === "no" ? `<b class="warn">넣지 않기</b> ${esc(softNames)}${softNames ? " 때문입니다." : ""}` : "넣어도 됩니다"]);
   }
   rows.push([load.id === "shop" ? "맡긴 뒤" : "말리기", `${esc(load.id === "shop" ? "입은 뒤에는 옷걸이에 걸어 통풍시킵니다." : load.dry)}${load.dryer === "no" && load.id !== "shop" ? " 건조기는 쓰지 않습니다." : ""}`]);
   if (load.heavy) rows.push(["양", `<span class="warn">${esc(load.heavy)}</span>`]);
   for (const c of load.cautions) rows.push(["라벨", esc(c)]);
   return `<li class="strip${load.slot === "run" ? "" : " strip--later"}" data-load="${load.id}">
-<div class="strip__head"><span class="strip__no">${when ? esc(when) : `${n}번째로 돌리기`}</span><h3>${esc(load.title)}</h3><span class="strip__kg">약 ${load.weightKg}kg, 추정</span></div>
+<div class="strip__head"><span class="strip__no">${when ? esc(when) : ORDER[n] || `${n}번째로 돌리기`}</span><h3>${esc(load.title)}</h3><span class="strip__kg">약 ${load.weightKg}kg, 추정</span></div>
 <ul class="strip__items">${load.items.map((i) => `<li class="${i.match.status === "stop" || i.match.status === "shop" ? "is-out" : ""}">${flat(i.garment.id, 40)}<span>${esc(i.garment.name)}${i.qty > 1 ? ` ${i.qty}` : ""}${i.garment.brand ? `<small>${esc(i.garment.brand.brand)}</small>` : ""}</span></li>`).join("")}</ul>
 <dl class="strip__dl">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
 <div class="strip__syms">${syms.map((s) => `<span>${s.svg}<small>${esc(s.text)}</small></span>`).join("")}</div>
@@ -152,7 +167,7 @@ ${quotes.length || softQuotes.length ? `<div class="strip__quotes">${quotes.map(
 export function loadsHtml(result, ctx) {
   if (!result.loads.length) return `<li class="strip strip--empty"><div class="strip__head"><h3>바구니가 비었습니다</h3></div><p>옷을 하나 담으면 여기에 통마다 물 온도와 코스가 나옵니다.</p></li>`;
   const now = result.loads.filter((l) => l.slot === "run"), later = result.loads.filter((l) => l.slot !== "run");
-  return now.map((l, i) => loadHtml(l, i + 1, ctx)).join("") + later.map((l) => loadHtml(l, 0, ctx)).join("");
+  return now.map((l, i) => loadHtml(l, now.length > 1 ? i + 1 : 1, ctx)).join("") + later.map((l) => loadHtml(l, 0, ctx)).join("");
 }
 
 /** 쪽지와 공유 글에 쓰는 줄글. */

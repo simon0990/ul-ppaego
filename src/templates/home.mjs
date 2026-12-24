@@ -1,8 +1,8 @@
 // 첫 화면: 바구니 도구, 결과, 이어서 할 일, AI 답을 뒤집어 본 벽, 쪽 목록.
 import { sortBasket, encodeBasket } from "../engine.mjs";
 import { stageInner, stageAlt } from "../client/stage.js";
-import { reasonHtml, loadsHtml, quoteHtml, namedHtml, toldHtml } from "../client/render.js";
-import { esc, flat, credit, grQ, weekText, topDetergent, topBrand, DEFAULT_BASKET, categoryOf, josa } from "./parts.mjs";
+import { reasonHtml, loadsHtml, quoteHtml, namedHtml, toldHtml, srcTag } from "../client/render.js";
+import { esc, flat, countLink, credit, grQ, grE, grC, weekText, topDetergent, topBrand, DEFAULT_BASKET, categoryOf, josa } from "./parts.mjs";
 
 const pct = (a, b) => (b ? a / b : 0);
 
@@ -37,12 +37,12 @@ export function labelLine(s) {
 }
 
 /** 첫 화면 둘째 줄: AI 답에서 센 숫자. 어떤 값이 나와도 말이 맞아야 한다. */
-export function gapLine(s) {
+export function gapLine(s, tag = "") {
   const total = s.detergentAnswers, n = s.detergentCare;
-  if (!total) return "AI가 권한 니트와 AI가 권한 세제, 같이 돌려도 되는지는 세제 뒷면과 옷 라벨에 적혀 있습니다.";
-  if (n === 0) return `AI는 니트도 권하고 세제도 권합니다. 그런데 세제를 권한 답 ${total}개 가운데 <b>울, 실크, 중성세제를 말한 답은 없습니다.</b> 그 말은 세제 뒷면에 있습니다.`;
-  if (n / total <= 0.5) return `AI는 니트도 권하고 세제도 권합니다. 그런데 세제를 권한 답 ${total}개 가운데 <b>${total - n}개는 울, 실크, 중성세제를 말하지 않았습니다.</b> 그 말은 세제 뒷면에 있습니다.`;
-  return `AI는 니트도 권하고 세제도 권합니다. 세제를 권한 답 ${total}개 가운데 <b>${n}개가 울, 실크, 중성세제를 말했습니다.</b> 어떤 세제가 어떤 옷을 막는지는 뒷면에 있습니다.`;
+  if (!total) return "AI가 권한 세제를 이 옷에 써도 되는지, 세제 뒷면과 옷 라벨을 맞대 봅니다.";
+  if (n === 0) return `세제를 권한 AI 답 ${total}개 가운데 <b>울, 실크, 중성세제를 말한 답은 없습니다.</b> ${tag}`;
+  if (n / total <= 0.5) return `세제를 권한 AI 답 ${total}개 가운데 <b>${total - n}개는 울, 실크, 중성세제를 말하지 않았습니다.</b> ${tag}`;
+  return `세제를 권한 AI 답 ${total}개 가운데 ${n}개가 울, 실크, 중성세제를 말했습니다. <b>어느 세제가 어느 옷을 막는지는 뒷면에 있습니다.</b> ${tag}`;
 }
 
 function freshHtml(ctx) {
@@ -50,7 +50,7 @@ function freshHtml(ctx) {
   const names = f.slice(0, 3).map((x) => `<a href="${ctx.site.base}/detergent/${x.id}/">${esc(x.name)}</a>`).join(", ");
   const ban = f.filter((x) => x.bans).length;
   const line = f.length ? `<b>이번 주 처음 불린 세제 ${f.length}가지.</b> ${names}${f.length > 3 ? ` 외 ${f.length - 3}가지` : ""}. ${ban ? `그중 ${ban}가지는 뒷면이 울이나 실크, 중성세제 전용 옷을 막습니다.` : "뒷면이 울을 막은 것은 없습니다."}` : "<b>이번 주 처음 불린 세제는 없습니다.</b>";
-  return `<p class="fresh">${line} AI 답은 매주 새로 받습니다. 우리 집 세제와 지난 바구니는 이 기기에 남아 있어서, 다음 빨래 날 열면 바로 이어집니다.</p>`;
+  return `<p class="fresh">${line} AI 답은 매주 새로 받습니다.</p>`;
 }
 
 export function defaultBasket(ctx) {
@@ -98,7 +98,7 @@ function wallHtml(ctx) {
   const clothes = ctx.insights.groups.clothes;
   const rows = clothes.map((q) => {
     const w = q.answers.filter((a) => a.washing).length;
-    return `<li><a href="${ctx.site.base}/ask/${q.slug}/">${flat(q.garment, { size: 36 })}<span class="st__n">${esc(q.short)}</span><span class="st__bar" aria-hidden="true">${q.answers.map((a) => `<i${a.washing ? ' class="on"' : ""}></i>`).join("")}</span><span class="st__c">${q.total}개 중 ${w}개</span></a></li>`;
+    return `<li><a href="${ctx.site.base}/ask/${q.slug}/">${flat(q.garment, { size: 36 })}<span class="st__n">${esc(q.short)}</span><span class="st__bar" aria-hidden="true">${q.answers.map((a) => `<i${a.washing ? ' class="on"' : ""}></i>`).join("")}</span><span class="st__c">${q.total}개 중 ${w}개</span></a><a class="src" href="${grQ(q.slug)}" rel="noopener" target="_blank">GenRank 질문 쪽</a></li>`;
   }).join("");
   return `<section class="wall" id="answers" aria-labelledby="wall-h">
 <div class="wall__head"><h2 id="wall-h">${head.h}</h2><p class="lede">${head.p}</p>
@@ -121,7 +121,7 @@ function labelsHtml(ctx) {
   const ban = (p) => ["wool", "silk", "neutral_only"].some((b) => p.label.bans.includes(b));
   const li = (r, on) => `<li><a class="mini${on ? " mini--on" : ""}" href="${base}/detergent/${r.id}/"><b>${esc(r.name)}</b><span>${on ? `<mark>${esc((r.p.label.quote || "").slice(0, 40))}${(r.p.label.quote || "").length > 40 ? "…" : ""}</mark>` : "울, 실크 이야기 없음"}</span><small>답 ${r.mentions}개에 나옴</small></a>${gr(r)}</li>`;
   const gr = (r) => `<a class="src mini__g" href="https://www.genrank.com/ko-kr/${r.entitySlug ? `e/${r.entitySlug}` : `q/${r.questions[0]}`}" rel="noopener" target="_blank">GenRank.com에서 보기</a>`;
-  const quiet = (r) => `<li><a href="${base}/detergent/${r.id}/">${esc(r.name)}</a><small>답 ${r.mentions}개</small></li>`;
+  const quiet = (r) => `<li><a href="${base}/detergent/${r.id}/">${esc(r.name)}</a>${countLink(r)}</li>`;
   const t = labelLine(s);
   const banned = read.filter((r) => ban(r.p)), silent = read.filter((r) => !ban(r.p));
   const tricky = read.filter((r) => /중성/.test(r.p.label.ph || "") && r.p.label.protease);
@@ -133,7 +133,7 @@ function labelsHtml(ctx) {
 <div><h3>그 말이 없는 뒷면 ${s.labelsSilent}가지</h3><p class="fine">뒷면에 없을 뿐입니다. 울 니트와 실크는 어느 세제든 울 전용 중성세제로 따로 빱니다.</p><ul class="blank">${silent.slice(0, 5).map(quiet).join("") || `<li class="none">없습니다.</li>`}</ul></div>
 </div>
 <p><a class="btn btn--plain" href="${base}/detergent/">세제 뒷면 모두 보기</a></p>
-${tricky.length ? `<div class="labels__tricky"><h3>중성이라고 적혔는데 단백질 분해 효소가 든 세제 ${tricky.length}가지</h3><p>울과 실크는 단백질 섬유입니다. 뒷면의 "중성"만 보고 니트를 넣으면 안 되는 까닭입니다. 성분 칸에 프로테아제나 서브틸리신이라는 이름이 적혀 있습니다.</p><ul class="blank">${tricky.map((r) => `<li><a href="${base}/detergent/${r.id}/">${esc(r.name)}</a><small>답 ${r.mentions}개</small></li>`).join("")}</ul>${quoteHtml({ who: study.publisher, text: study.quote, ko: study.quote_ko, source: study })}</div>` : ""}
+${tricky.length ? `<div class="labels__tricky"><h3>중성이라고 적혔는데 단백질 분해 효소가 든 세제 ${tricky.length}가지</h3><p>울과 실크는 단백질 섬유입니다. 뒷면의 "중성"만 보고 니트를 넣으면 안 되는 까닭입니다. 성분 칸에 프로테아제나 서브틸리신이라는 이름이 적혀 있습니다.</p><ul class="blank">${tricky.map(quiet).join("")}</ul>${quoteHtml({ who: study.publisher, text: study.quote, ko: study.quote_ko, source: study })}</div>` : ""}
 ${credit(ctx, { q: ctx.questions.detergent.map((q) => q.slug), category: categoryOf(ctx, "detergent") })}
 <p class="fine">뒷면 문구는 제조사, 판매처, 정부 자료의 표시사항에서 옮겼고 세제 쪽마다 원문 주소와 확인일을 적었습니다.</p>
 </section>`;
@@ -145,7 +145,7 @@ function linksHtml(ctx) {
   const asked = ctx.questions.detergent.length + ctx.questions.softener.length + ctx.questions.clothes.length;
   return `<section class="dir" aria-labelledby="dir-h"><h2 id="dir-h">옷 하나, 세제 하나씩 찾아보기</h2>
 <div class="dir__block" id="clothes"><h3>옷별 세탁법</h3><ul class="dir__g">${ctx.garments.map((g) => `<li><a href="${base}/wash/${g.id}/">${flat(g.id, { size: 64 })}<span>${esc(g.name)}</span></a></li>`).join("")}</ul></div>
-<div class="dir__block" id="detergents"><h3>AI 답에 많이 나온 세제 <small>답에 나온 횟수 순서. 품질이나 판매 순위가 아닙니다.</small></h3><ol class="dir__t">${named.slice(0, 6).map((d) => `<li><a href="${base}/detergent/${d.id}/">${esc(d.name)}</a><span>${d.mentions}</span></li>`).join("")}</ol></div>
+<div class="dir__block" id="detergents"><h3>AI 답에 많이 나온 세제 <small>답에 나온 횟수 순서. 품질이나 판매 순위가 아닙니다.</small></h3><ol class="dir__t">${named.slice(0, 6).map((d) => `<li><a href="${base}/detergent/${d.id}/">${esc(d.name)}</a>${countLink(d)}</li>`).join("")}</ol></div>
 <div class="dir__block"><h3>모아 보기</h3><ul class="dir__t dir__t--plain"><li><a href="${base}/detergent/">세제 뒷면 ${ctx.products.filter((p) => p.kind === "detergent").length}가지</a></li><li><a href="${base}/softener/">섬유유연제 ${softs}가지</a></li><li><a href="${base}/care/">옷 브랜드의 공식 세탁 안내 ${ctx.brandCare.length}개</a></li><li><a href="${base}/ask/">AI에게 물은 질문 ${asked}개</a></li></ul></div>
 ${credit(ctx, { category: categoryOf(ctx, "detergent") })}
 </section>`;
@@ -154,6 +154,7 @@ ${credit(ctx, { category: categoryOf(ctx, "detergent") })}
 export function renderHome(ctx) {
   const { basket, product, row, result, knit } = defaultBasket(ctx);
   const base = ctx.site.base, week = ctx.insights.week;
+  const firstRun = result.loads.find((l) => l.now)?.minutes || 60;
   const topSoft = ctx.insights.softeners.filter((s) => s.id)[0];
   const qmap = Object.fromEntries([...ctx.questions.detergent, ...ctx.questions.softener, ...ctx.questions.clothes].map((q) => [q.slug, q.text]));
   const boot = { base, data: ctx.assets.data, week, sample: ctx.sample, basket, detergent: product?.id || null, questions: qmap, category: ctx.questions.category.detergent };
@@ -162,21 +163,21 @@ export function renderHome(ctx) {
   const body = `
 <section class="tool" aria-labelledby="pitch">
 <div class="pitch"><h1 id="pitch"><span>세탁기 돌리기 전에,</span> <span>빼야 할 옷을 골라 드립니다</span></h1>
-<p class="gap">${gapLine(ctx.insights.stats)}</p></div>
+<p class="gap">${gapLine(ctx.insights.stats, srcTag(grC(categoryOf(ctx, "detergent")), week, ctx.sample))}</p></div>
 <div class="stage" id="stage"><svg class="stage__svg" viewBox="0 -8 390 304" role="img" aria-labelledby="stage-alt"><title id="stage-alt">${esc(stageAlt(result, product))}</title><g id="stage-inner">${stageInner(result, product)}</g></svg>
 <button type="button" class="stage__det" data-open="detergent" aria-haspopup="dialog"><span class="vh" id="det-short">${esc(product ? product.name : "세제 고르지 않음")}.</span><em>세제 바꾸기</em></button></div>
-<div class="rackwrap"><h2 class="rack__h" id="rack-h">옷을 눌러 담으세요 <small>대야나 줄의 옷을 누르면 빠집니다</small></h2>
+<div class="rackwrap"><p class="notice" id="net" role="status" hidden></p><h2 class="rack__h" id="rack-h">옷을 눌러 담으세요 <small>대야나 줄의 옷을 누르면 빠집니다</small></h2>
 <ul class="rack" id="rack" aria-labelledby="rack-h" tabindex="-1">${rackHtml(ctx, basket)}</ul>
 <p class="fine rack__note"><button type="button" class="link" id="empty">비우기</button> <button type="button" class="link" id="reset">처음대로</button> <label class="check"><input type="checkbox" id="compact"> 수건도 색깔 옷과 함께</label></p></div>
 <div class="verdict" id="verdict"><p class="verdict__h" id="headline" role="status" aria-live="polite">${esc(result.headline)}</p>
-<p class="told" id="told">${toldHtml(row, { sample: ctx.sample })}</p>
+<div id="told">${toldHtml(row, { sample: ctx.sample, week })}</div>
 <div id="reason">${reasonHtml(result, product)}</div>
-<div class="quick" role="group" aria-label="이 결과로 이어서 할 일"><button type="button" data-quick="note">쪽지로 저장</button><button type="button" data-quick="share">돌리는 사람에게</button><button type="button" data-quick="ics">꺼낼 시간 알림</button></div>
-<p class="quick__msg" id="quick-msg" role="status"></p><input class="act__url" id="share-url" readonly hidden aria-label="바구니 주소">
+<div class="quick" role="group" aria-label="이 결과로 이어서 할 일"><button type="button" data-quick="note">쪽지로 저장</button><button type="button" data-quick="share">돌리는 사람에게</button><button type="button" data-quick="ics"><span id="quick-min">${firstRun}분</span> 뒤 꺼내기 알림</button></div>
+<p class="fine keep">고른 세제와 옷은 이 기기에 남습니다. 다음 빨래 날에는 옷만 누르면 됩니다.</p><p class="quick__msg" id="quick-msg" role="status"></p><input class="act__url" id="share-url" readonly hidden aria-label="바구니 주소">
 <noscript><p class="noscript">이 브라우저는 자바스크립트가 꺼져 있어 옷을 바꿔 담을 수 없습니다. 위 결과는 처음 바구니 기준입니다. 아래 옷별, 세제별 쪽은 그대로 볼 수 있습니다.</p></noscript>
 <div id="det-credit">${namedHtml({ sample: ctx.sample, week, questions: qmap, category: ctx.questions.category.detergent, det: row, knit: knit?.row, knitTotal: ctx.insights.stats.knitAnswers })}</div>
 ${stale}
-<p class="notice" id="net" hidden></p><p class="notice" id="memo" hidden></p></div>
+<p class="notice" id="memo" hidden></p></div>
 <div class="controls">
 <h2 class="h-sm">옷 브랜드를 알면 골라 주세요</h2>
 <p class="fine">브랜드의 공식 안내가 일반 규칙보다 먼저입니다. 같은 레깅스라도 안다르는 강력효소를 쓰지 말라고 적었습니다.</p>
@@ -192,8 +193,8 @@ ${freshHtml(ctx)}
 <p class="fine">옷 무게는 한 벌 평균으로 잡은 추정값입니다. 코스 시간은 세탁기마다 다릅니다. 취급표시 기호는 KS K 0021 방식으로 그렸습니다.</p></div>
 <section class="acts" aria-labelledby="acts-h"><h2 id="acts-h">세탁기 앞에서 쓰는 두 가지</h2>
 <div class="act"><h3>꺼낼 시간 알림</h3><p>세탁기 표시창에 남은 시간을 고르면 달력 알림 파일을 만듭니다.</p>
-<div class="mins" role="group" aria-label="남은 시간">${[30, 50, 70, 90].map((m) => `<button type="button" class="chip" data-min="${m}" aria-pressed="${m === 70}">${m}분</button>`).join("")}
-<span class="step"><button type="button" data-step="-5" aria-label="5분 줄이기">−</button><output id="min-out" aria-live="polite">70분</output><button type="button" data-step="5" aria-label="5분 늘리기">+</button></span></div>
+<div class="mins" role="group" aria-label="남은 시간">${[30, 45, 60, 90].map((m) => `<button type="button" class="chip" data-min="${m}" aria-pressed="${m === firstRun}">${m}분</button>`).join("")}
+<span class="step"><button type="button" data-step="-5" aria-label="5분 줄이기">−</button><output id="min-out" aria-live="polite">${firstRun}분</output><button type="button" data-step="5" aria-label="5분 늘리기">+</button></span></div>
 <button type="button" class="btn" id="ics">알림 파일 받기</button><span class="act__msg" id="ics-msg" role="status"></span></div>
 <div class="act"><h3>라벨 돋보기</h3><p>깨알 같은 뒷면 글씨를 카메라로 키워 봅니다. 화면은 이 휴대폰 안에서만 처리하고 어디로도 보내지 않습니다.</p><button type="button" class="btn" id="loupe-open" aria-haspopup="dialog">돋보기 열기</button></div>
 </section>

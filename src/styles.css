@@ -165,10 +165,22 @@ main { display: block; }
 .g__sub { position: absolute; left: -4px; top: -4px; width: 44px; height: 44px; background: none; border: 0; padding: 0; display: grid; place-items: center; }
 .g__sub span { width: 24px; height: 24px; border-radius: 12px; border: 1.5px solid var(--ink); background: var(--satin); font-weight: 700; line-height: 20px; font-size: 1rem; }
 .rack__note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
-.stage .pc { cursor: pointer; }
-.told { font-size: 0.875rem; line-height: 1.5; margin: 0 0 10px; }
-.told:empty { display: none; }
-.told small { color: var(--mute); white-space: nowrap; }
+.stage .pc, .stage .tagg { cursor: pointer; }
+/* AI가 한 말 위에 세제 뒷면 라벨을 덧댄다 */
+.ai { background: var(--tile-d); padding: 12px 14px 20px; font-size: 0.8438rem; line-height: 1.55; }
+.ai__t { font-weight: 700; font-size: 0.7812rem; }
+.ai__t span { font-weight: 400; margin-left: 4px; }
+.ai blockquote { font-size: 0.9375rem; margin: 3px 0 6px; }
+.ai__n { font-weight: 700; }
+.ai + *, #told:not(:empty) + #reason { margin-top: -10px; padding: 0 8px; position: relative; }
+.srctag { font-weight: 400; font-size: 0.75rem; color: var(--mute); white-space: nowrap; }
+.cnt { font-weight: 700; font-size: 0.8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dir__t li > a.cnt { flex: 0 0 auto; text-decoration: underline; text-underline-offset: 3px; }
+.readit { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--ink); display: grid; gap: 8px; }
+.readit button { min-height: 44px; padding: 8px 12px; text-align: left; background: #fff; border: 1.5px solid var(--ink); border-radius: 2px; font-weight: 700; font-size: 0.8438rem; }
+.keep { margin-top: 8px; }
+.rackwrap .notice { margin: 6px 0 8px; }
+.no-data .rack, .no-data .rack__note { opacity: 0.4; pointer-events: none; }
 .pitch h1 span { display: inline-block; }
 .brands { display: grid; gap: 6px; }
 .brands li { display: grid; grid-template-columns: 5.5em 1fr; align-items: center; gap: 8px; }
@@ -255,7 +267,7 @@ main { display: block; }
 .wall__second h3 { font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; margin-bottom: 6px; max-width: 26em; }
 .wall__second > p { font-size: 0.8438rem; max-width: 44em; }
 .stitch { margin-top: 12px; display: grid; }
-.stitch a { display: grid; grid-template-columns: 36px 5.2em 1fr auto; align-items: center; gap: 8px; min-height: 46px; text-decoration: none; border-bottom: 1px solid rgba(0, 0, 0, 0.16); font-size: 0.8125rem; --s-w: 0; --d-w: 0.7px; --o-w: 1.3px; }
+.stitch li > a:first-child { display: grid; grid-template-columns: 36px 5.2em 1fr auto; align-items: center; gap: 8px; min-height: 46px; text-decoration: none; border-bottom: 1px solid rgba(0, 0, 0, 0.16); font-size: 0.8125rem; --s-w: 0; --d-w: 0.7px; --o-w: 1.3px; }
 .stitch a:hover .st__n { text-decoration: underline; }
 .st__n { font-weight: 700; }
 .st__bar { display: flex; gap: 2px; min-width: 0; }
@@ -411,7 +423,8 @@ main { display: block; }
   .stage { grid-area: stage; margin: 0; }
   .verdict { grid-area: verdict; padding-top: 30px; }
   .verdict__h { font-size: 2.875rem; line-height: 1.18; margin-bottom: 20px; max-width: 12em; }
-  .told { font-size: 1rem; max-width: 560px; }
+  .ai { font-size: 0.9375rem; max-width: 576px; }
+  .ai blockquote { font-size: 1.0625rem; }
   .verdict .tag-label { max-width: 560px; padding: 24px 18px 26px; }
   .verdict .tag-label blockquote, .verdict .tag-label__silent { font-size: 1.125rem; }
   .rackwrap { grid-area: rack; }

@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
-import { readAnswer, matchProduct, matchBrand, sentenceWith, RULES } from "../src/analyze.mjs";
+import { sentenceAbout, readAnswer, matchProduct, matchBrand, sentenceWith, RULES } from "../src/analyze.mjs";
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}`, import.meta.url)));
 const products = [...read("labels-detergent.json"), ...read("labels-softener.json")];
 test("다른 말 속의 '울'은 세지 않는다", () => {
@@ -29,4 +29,12 @@ test("AI가 부르는 이름을 라벨과 잇는다", () => {
   assert.equal(det("퍼실 디스크 울", "capsule"), null); assert.equal(det("액츠 퍼펙트 캡슐"), "actz-perfect-deepclean-capsule");
   const brands = read("brand-care.json"); assert.equal(matchBrand("코스메틱 브랜드", brands).length, 0); assert.equal(matchBrand("안다르크", brands).length, 0); assert.ok(matchBrand("유니클로 울트라라이트다운", brands).length); assert.ok(matchBrand("COS", brands).length);
   for (const n of ["다이소", "Costco", "퐁퐁", "홈스타 락스와세제", "수세미"]) assert.equal(det(n), null, n);
+});
+
+test("이름을 두고 한 말 한 토막을 마크다운에서 뽑는다", () => {
+  const t = "캡슐세제 추천드려요!\n\n1. **퍼실 디스크 캡슐세제**\n   - 찬물에도 잘 녹고 세척력이 좋습니다.[1]\n2. **액츠 퍼펙트**: 실내건조에 [좋아요](https://example.com/a).";
+  assert.equal(sentenceAbout(t, "퍼실 디스크 캡슐세제"), "퍼실 디스크 캡슐세제: 찬물에도 잘 녹고 세척력이 좋습니다.");
+  assert.equal(sentenceAbout(t, "액츠 퍼펙트"), "액츠 퍼펙트: 실내건조에 좋아요.");
+  assert.equal(sentenceAbout(t, "비트"), null);
+  assert.ok(sentenceAbout("가".repeat(20) + " 비트 " + "나".repeat(300), "비트").length <= 100);
 });

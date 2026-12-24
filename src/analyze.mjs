@@ -15,12 +15,26 @@ const DETERGENT = /세제|세탁\s*(?:법|방법|시|할|하[는면고지]|은|�
 
 export const RULES = { WOOL, SILK, NEUTRAL, LABEL, ENZYME, SOFTENER_AVOID, DETERGENT };
 
+/** 답 원문을 문장으로 나눈다. 마크다운 기호, 각주 번호, 주소는 지운다. */
+const sentences = (text) => String(text).replace(/\[([^\]]*)\]\(https?:[^)]*\)/g, "$1").replace(/\[\d+\]|https?:\/\/\S+/g, "")
+  .split(/(?<=[.!?。])\s+|\n+/).map((s) => s.replace(/[*#`>|]/g, "").replace(/\s+/g, " ").trim()).filter(Boolean);
+
 /** 규칙에 걸린 첫 문장을 짧게 잘라 돌려준다. mask로 이름을 가리고 찾되, 돌려주는 것은 원문이다. */
 export function sentenceWith(text, rule, max = 110, mask = (s) => s) {
-  const parts = String(text).split(/(?<=[.!?。])\s+|\n+/).map((s) => s.replace(/[*#`>|]/g, "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  const parts = sentences(text);
   const hit = parts.find((s) => rule.test(mask(s)));
   if (!hit) return null;
   return hit.length > max ? hit.slice(0, max - 1).trimEnd() + "…" : hit;
+}
+
+/** 답이 이 이름을 두고 한 말 한 토막. 이름만 있는 제목 줄이면 바로 다음 문장까지 잇는다. */
+export function sentenceAbout(text, name, max = 100) {
+  const parts = sentences(text).map((s) => s.replace(/^(?:\d+[.)]|[-•·])\s*/, "")), key = norm(name);
+  const i = key ? parts.findIndex((s) => norm(s).includes(key)) : -1;
+  if (i < 0) return null;
+  let s = parts[i];
+  if (norm(s).length < key.length + 8 && parts[i + 1]) s = `${s.replace(/[:：]\s*$/, "")}: ${parts[i + 1]}`;
+  return s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s;
 }
 
 /** 제품 이름 속의 "중성 세제", "울드라이" 같은 말은 답이 한 이야기가 아니므로 이름을 지우고 센다. */
@@ -43,7 +57,7 @@ export function readAnswer(answer) {
   };
 }
 
-const norm = (s) => String(s || "").toLowerCase().replace(/[\s·・\-_,.()[\]'"’“”&+/]/g, "");
+function norm(s) { return String(s || "").toLowerCase().replace(/[\s·・\-_,.()[\]'"’“”&+/]/g, ""); }
 
 /**
  * 이름을 우리 라벨 목록과 잇는다. 똑같은 이름이 먼저, 그다음은 가장 긴 포함 관계.
@@ -86,11 +100,11 @@ export function matchBrand(name, brandCare) {
 export function analyze(store, { questions, products, brandCare }) {
   const allWeeks = [...new Set(Object.values(store).flatMap((q) => q.answers.map((a) => a.week_start)))].filter(Boolean).sort();
   const week = allWeeks.at(-1) || null;
-  const recent = new Set(allWeeks.slice(-4));
+  const recent = new Set(allWeeks.slice(-4)), before = allWeeks.at(-2) || null;
 
   const readQuestion = (q, group) => {
     const answers = (store[q.slug]?.answers || []).filter((a) => recent.has(a.week_start)).map((a) => ({
-      model: a.model_id, name: a.model_name || a.model_id, week: a.week_start, entities: a.entities || [], ...readAnswer(a),
+      model: a.model_id, name: a.model_name || a.model_id, week: a.week_start, entities: a.entities || [], text: a.text || "", ...readAnswer(a),
     }));
     return { ...q, group, answers, total: answers.length };
   };
@@ -106,9 +120,13 @@ export function analyze(store, { questions, products, brandCare }) {
         const r = resolve(e, q);
         if (!r || seen.has(r.key)) continue;
         seen.add(r.key);
-        const row = map.get(r.key) || { ...r, mentions: 0, latest: 0, told: 0, models: new Set(), questions: new Set(), entitySlug: e.slug || null };
+        const row = map.get(r.key) || { ...r, mentions: 0, latest: 0, prev: 0, told: 0, said: null, models: new Set(), questions: new Set(), entitySlug: e.slug || null };
         row.mentions += 1;
         if (a.week === week) row.latest += 1;
+        if (a.week === before) row.prev += 1;
+        // 화면에 옮겨 보일 답 한 토막: 가장 최근 주에서, 이름을 두고 가장 길게 말한 답
+        const about = sentenceAbout(a.text, e.name), old = row.said;
+        if (about && (!old || a.week > old.week || (a.week === old.week && about.length > old.text.length))) row.said = { model: a.name, week: a.week, q: q.slug, text: about };
         if (a.wool || a.neutral) row.told += 1; // 이 이름을 부르면서 울이나 중성세제 이야기도 한 답
         row.models.add(a.model); row.questions.add(q.slug);
         map.set(r.key, row);

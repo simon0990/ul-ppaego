@@ -30,7 +30,7 @@ const productOf = (id) => (id ? maps.products.get(id) || OWN[id] || null : null)
 /* ---------- 목록 받기: 느릴 때, 실패했을 때 ---------- */
 let tries = 0;
 async function load() {
-  const slow = setTimeout(() => notice("#net", "세제와 옷 목록을 받는 데 시간이 걸리고 있습니다. 위 결과는 처음 바구니 기준입니다."), 4000);
+  const slow = setTimeout(() => notice("#net", "세제와 옷 목록을 받는 데 시간이 걸리고 있습니다. 지금 결과는 처음 바구니 기준이고, 누른 옷은 받는 대로 담깁니다."), 4000);
   const ctl = new AbortController();
   const stop = setTimeout(() => ctl.abort(), 20000);
   try {
@@ -45,7 +45,7 @@ async function load() {
     start();
   } catch {
     document.body.classList.add("no-data");
-    notice("#net", `세제와 옷 목록을 받지 못했습니다. 위 결과는 처음 바구니 기준이고, 지금은 옷을 바꿔 담을 수 없습니다. <button type="button" class="btn btn--plain" id="retry">다시 받기</button>`);
+    notice("#net", `세제와 옷 목록을 받지 못했습니다. 지금 결과는 처음 바구니 기준이고, 옷을 바꿔 담을 수 없습니다. <button type="button" class="btn btn--plain" id="retry">다시 받기</button>`);
     $("#retry")?.addEventListener("click", () => { notice("#net", "목록을 다시 받는 중입니다."); load(); });
   } finally { clearTimeout(slow); clearTimeout(stop); }
 }
@@ -71,7 +71,7 @@ function start() {
   } else if (saved?.basket?.length) {
     const d = decodeBasket("?" + encodeBasket({ garments: saved.basket, detergent: saved.detergent, softener: saved.softener, compact: saved.compact }), valid);
     state.basket = d.garments; state.detergent = d.detergent; state.softener = d.softener; state.compact = d.compact;
-    memo.push(`지난번 바구니를 다시 담았습니다.${d.detergent ? (OWN[d.detergent] ? " 세제는 직접 읽어 주신 뒷면 기준입니다." : ` 우리 집 세제는 ${esc(productOf(d.detergent).name)}.`) : ""}`);
+    memo.push(`지난번 바구니를 다시 담았습니다.${d.detergent ? (OWN[d.detergent] ? " 세제는 직접 읽어 주신 뒷면 기준입니다." : ` 우리 집 세제 ${esc(productOf(d.detergent).name)}: ${maps.dets.has(d.detergent) ? `이번 주 AI 답 ${maps.dets.get(d.detergent).latest}개에 나왔습니다(지난주 ${maps.dets.get(d.detergent).prev}개).` : "최근 4주 AI 답에는 나오지 않았습니다."}`) : ""}`);
   }
   if (saved?.week && app.meta.week && app.meta.week > saved.week) {
     const seen = new Set(saved.seen || []);
@@ -85,6 +85,8 @@ function start() {
   if ((app.meta.failed || []).length || age > 10) $("#stale").hidden = false;
   $("#compact").checked = state.compact;
   render({ first: true });
+  for (const [id, delta] of waiting.splice(0)) change(id, delta);
+  if (picker?.open) drawPicker();
 }
 
 /* ---------- 계산과 그리기 ---------- */
@@ -112,7 +114,7 @@ function render({ first = false, from = null } = {}) {
     }
   }
   say($("#headline"), result.headline);
-  $("#told").innerHTML = toldHtml(maps.dets.get(state.detergent), { sample: app.meta.sample });
+  $("#told").innerHTML = toldHtml(maps.dets.get(state.detergent), { sample: app.meta.sample, week: app.meta.week });
   $("#reason").innerHTML = reasonHtml(result, det);
   $("#strips").innerHTML = loadsHtml(result, { detergent: det, softener: soft });
   say($("#det-short"), det ? `${det.name}.` : "세제 고르지 않음.");
@@ -170,8 +172,9 @@ function flightFrom(id) {
 }
 
 /* ---------- 바구니 조작 ---------- */
+const waiting = [];  // 목록이 오기 전에 누른 옷
 function change(id, delta) {
-  if (!maps) return;
+  if (!maps) { waiting.push([id, delta]); if (!document.body.classList.contains("no-data")) notice("#net", "목록을 받는 중입니다. 누른 옷은 받는 대로 담깁니다."); return; }
   const i = state.basket.findIndex((b) => b.id === id);
   if (i < 0 && delta > 0) state.basket.push({ id, qty: 1, brand: null });
   else if (i >= 0) { const n = Math.min(9, state.basket[i].qty + delta); if (n < 1) state.basket.splice(i, 1); else state.basket[i].qty = n; }
@@ -183,7 +186,7 @@ $("#rack")?.addEventListener("click", (e) => {
   else if (sub) { change(sub.dataset.sub, -1); if (sub.hidden) $(".g__add", sub.parentElement).focus(); }
 });
 // 대야와 빨랫줄의 옷을 누르면 하나 뺀다. 같은 일을 글쇠로는 아래 옷 단추의 빼기로 한다.
-$("#stage-inner")?.addEventListener("click", (e) => { const pc = e.target.closest(".pc"); if (pc) change(pc.dataset.key, -1); });
+$("#stage-inner")?.addEventListener("click", (e) => { const el = e.target.closest(".pc, .tagg"); if (el) change(el.dataset.key || el.dataset.for, -1); });
 $("#brands")?.addEventListener("change", (e) => {
   const id = e.target.dataset.brand; if (!id || !maps) return;
   const b = state.basket.find((x) => x.id === id); if (b) { b.brand = e.target.value || null; render(); }
@@ -227,7 +230,7 @@ function openPicker(kind, from) {
   pickKind = kind; opener = from;
   say($("#picker-h"), kind === "detergent" ? "우리 집 세제" : "우리 집 유연제");
   $("#picker-q").value = "";
-  if (maps) drawPicker(); else $("#picker-list").innerHTML = `<p class="notice">목록을 아직 받지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>`;
+  if (maps) drawPicker(); else $("#picker-list").innerHTML = `<p class="notice">목록을 받는 중입니다. 오는 대로 여기에 나옵니다.</p>`;
   picker.showModal();
 }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openPicker(b.dataset.open, b); });
@@ -316,7 +319,7 @@ async function shareBasket(msg) {
 /* ---------- 꺼낼 시간 알림 ---------- */
 function syncMinutes(first) {
   if (first && result) { const l = result.loads.find((x) => x.now); if (l?.minutes) minutes = l.minutes; }
-  say($("#min-out"), `${minutes}분`);
+  say($("#min-out"), `${minutes}분`); say($("#quick-min"), `${minutes}분`);
   for (const b of $$("[data-min]")) b.setAttribute("aria-pressed", String(Number(b.dataset.min) === minutes));
 }
 document.addEventListener("click", (e) => {
@@ -333,6 +336,7 @@ function savePickup(msg) {
   say(msg, `${at.getHours()}시 ${String(at.getMinutes()).padStart(2, "0")}분 알림 파일을 받았습니다. 파일을 열어 달력에 넣으세요.`);
 }
 $("#ics")?.addEventListener("click", () => savePickup($("#ics-msg")));
+$("#reason")?.addEventListener("click", (e) => { const b = e.target.closest("[data-own]"); if (b && maps) { state.detergent = b.dataset.own; render(); $("#headline").scrollIntoView({ block: "nearest" }); } });
 const QUICK = { note: saveNote, share: shareBasket, ics: savePickup };
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-quick]"); if (b) QUICK[b.dataset.quick]($("#quick-msg")); });
 

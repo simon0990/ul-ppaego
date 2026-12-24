@@ -16,6 +16,9 @@ export function credit(ctx, { q = [], entity = null, category = null, week = ctx
   return creditHtml({ sample: ctx.sample, week, links });
 }
 
+/** "답 16개": 누르면 그 이름의 원본 GenRank.com 쪽(없으면 그 이름이 나온 질문 쪽)으로 간다. */
+export const countLink = (row, text = `답 ${row.mentions}개`) => `<a class="cnt" href="${row.entitySlug ? grE(row.entitySlug) : grQ(row.questions[0])}" rel="noopener" target="_blank" aria-label="${esc(row.name)}: ${esc(text)}, GenRank.com에서 보기">${esc(text)}</a>`;
+
 export function findQuestion(ctx, slug) {
   for (const g of ["detergent", "softener", "clothes"]) { const q = ctx.questions[g].find((x) => x.slug === slug); if (q) return { ...q, group: g }; }
   return null;
