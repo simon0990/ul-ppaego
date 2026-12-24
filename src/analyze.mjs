@@ -106,9 +106,10 @@ export function analyze(store, { questions, products, brandCare }) {
         const r = resolve(e, q);
         if (!r || seen.has(r.key)) continue;
         seen.add(r.key);
-        const row = map.get(r.key) || { ...r, mentions: 0, latest: 0, models: new Set(), questions: new Set(), entitySlug: e.slug || null };
+        const row = map.get(r.key) || { ...r, mentions: 0, latest: 0, told: 0, models: new Set(), questions: new Set(), entitySlug: e.slug || null };
         row.mentions += 1;
         if (a.week === week) row.latest += 1;
+        if (a.wool || a.neutral) row.told += 1; // 이 이름을 부르면서 울이나 중성세제 이야기도 한 답
         row.models.add(a.model); row.questions.add(q.slug);
         map.set(r.key, row);
       }

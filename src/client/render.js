@@ -80,12 +80,22 @@ export function reasonHtml(result, detergent) {
   return `<div class="tag-label${blocked.length ? " tag-label--stop" : ""}">${head}${top}${src}${lines(list)}${quote}${tip}</div>`;
 }
 
+/** 이 세제를 부른 AI 답이 울 이야기도 했는지. 바로 아래에 뒷면 문구가 온다. */
+export function toldText(det) {
+  if (!det) return "";
+  const { mentions: n, told } = det;
+  if (told === 0) return `이 세제가 나온 AI 답 ${n}개 가운데 울, 실크, 중성세제를 말한 답은 없었습니다.`;
+  if (told === n) return `이 세제가 나온 AI 답 ${n}개가 모두 울, 실크, 중성세제를 말했습니다.`;
+  return `이 세제가 나온 AI 답 ${n}개 가운데 울, 실크, 중성세제를 말한 답은 ${told}개${told / n < 0.2 ? "뿐이었습니다" : "였습니다"}.`;
+}
+export const toldHtml = (det, { sample } = {}) => (det ? `${esc(toldText(det))} <small>${sample ? "견본 데이터" : "출처 GenRank.com"}</small>` : "");
+
 /** 이 화면의 니트와 세제가 어디서 왔는지: 이번 주 AI 답에서 몇 개가 그 이름을 불렀나. */
 export function namedHtml({ sample, week, questions, category, det, knit, knitTotal }) {
   const GR = "https://www.genrank.com/ko-kr";
   const lines = [], links = [];
   if (det) {
-    lines.push(`<b>${esc(det.name)}</b> 이번 주 답 ${det.latest}개, 지난 4주 답 ${det.mentions}개가 불렀습니다.`);
+    lines.push(`<b>${esc(det.name)}</b> 이번 주 답 ${det.latest}개, 이번 주까지 4주 동안의 답 ${det.mentions}개가 불렀습니다.`);
     for (const s of det.questions) links.push({ href: `${GR}/q/${s}`, text: `질문 "${questions?.[s] || s}"` });
     if (det.entitySlug) links.push({ href: `${GR}/e/${det.entitySlug}`, text: `이름 "${det.name}"` });
   }

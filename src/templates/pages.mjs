@@ -16,8 +16,8 @@ function verdictRows(ctx, rows) {
 
 function mentionHtml(ctx, row, group) {
   const s = ctx.insights.stats, total = group === "softener" ? s.softenerAnswers : s.detergentAnswers;
-  if (!row) return `<p>지난 4주 동안 받은 ${group === "softener" ? "유연제" : "세제"} 질문의 AI 답 ${total}개에는 이 이름이 나오지 않았습니다. 뒷면 문구는 따로 찾아 읽었습니다.</p>${credit(ctx, { category: categoryOf(ctx, "detergent") })}`;
-  return `<p>지난 4주 AI 답 ${total}개 가운데 ${row.mentions}개가 이 이름을 불렀습니다. 이번 주 답에서는 ${row.latest}개입니다. 답을 한 AI는 ${row.models.length}가지입니다.</p>
+  if (!row) return `<p>이번 주까지 4주 동안 받은 ${group === "softener" ? "유연제" : "세제"} 질문의 AI 답 ${total}개에는 이 이름이 나오지 않았습니다. 뒷면 문구는 따로 찾아 읽었습니다.</p>${credit(ctx, { category: categoryOf(ctx, "detergent") })}`;
+  return `<p>이번 주까지 4주 동안의 AI 답 ${total}개 가운데 ${row.mentions}개가 이 이름을 불렀습니다. 이번 주 답에서는 ${row.latest}개입니다. 답을 한 AI는 ${row.models.length}가지입니다.</p>
 <p class="fine">많이 불렸다는 것은 품질이나 판매 순위가 아닙니다.</p>
 ${credit(ctx, { q: row.questions, entity: row.entitySlug ? { slug: row.entitySlug, name: row.name } : null, category: categoryOf(ctx, "detergent") })}`;
 }
@@ -33,7 +33,7 @@ export function detergentPage(ctx, p) {
     : m.status === "check" ? `${m.reason} 니트는 빼 두고 옷 안쪽 라벨부터 보세요.`
     : dq ? `${labelSays(p)} 니트는 빼고 돌리세요.`
     : `${labelSays(p)} 그래도 니트는 빼세요. ${m.reason}`;
-  const c = crumbs(ctx, [["세제", `${base}/#detergents`], [p.name, `${base}/${path.replace("index.html", "")}`]]);
+  const c = crumbs(ctx, [["세제", `${base}/detergent/`], [p.name, `${base}/${path.replace("index.html", "")}`]]);
   const row = mentionRow(ctx, ctx.insights.detergents, p.id);
   const rows = ctx.garments.map((g) => ({ g, m: matchDetergent(g, p), href: `${base}/wash/${g.id}/` }));
   const out = rows.filter((r) => r.m.status === "stop").length, shop = rows.filter((r) => r.m.status === "shop").length;
@@ -62,7 +62,7 @@ export function softenerPage(ctx, p) {
   const known = p.label.status !== "not_found";
   const title = `${p.name}, 수건에 넣어도 되나요?`;
   const answer = `${tm.status === "stop" ? `수건에는 ${tm.reason}` : "수건에 넣어도 됩니다."} 이 유연제 뒷면에는 ${known ? (p.label.quote ? "옷감을 가리는 말 대신 다른 주의가 적혀 있습니다" : "옷감을 가리는 말이 없습니다") : "무슨 말이 있는지 아직 확인하지 못했습니다"}. 막는 쪽은 옷입니다.`;
-  const c = crumbs(ctx, [["유연제", `${base}/#detergents`], [p.name, `${base}/${path.replace("index.html", "")}`]]);
+  const c = crumbs(ctx, [["유연제", `${base}/softener/`], [p.name, `${base}/${path.replace("index.html", "")}`]]);
   const row = mentionRow(ctx, ctx.insights.softeners, p.id);
   const rows = ctx.garments.filter((g) => g.care.wash !== "no_water").map((g) => { const m = matchSoftener(g, p); return { g, m: { status: m.status === "stop" ? "stop" : "ok", reason: m.reason }, href: `${base}/wash/${g.id}/` }; });
   const body = `${c.html}
@@ -77,7 +77,7 @@ ${tm.quotes.map((q) => quoteHtml(q)).join("")}
 <section><h2>AI 답에 얼마나 나왔나</h2>${mentionHtml(ctx, row, "softener")}</section>
 </article>`;
   const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: title, acceptedAnswer: { "@type": "Answer", text: answer } }] };
-  return { path, title, description: answer.slice(0, 155), body, jsonLd: [c.ld, faq], og: { kicker: "유연제 뒷면", title: p.name, lines: [answer], garments: ["towel"] } };
+  return { path, title, description: `${p.name}: ${tm.status === "stop" ? "수건에는 넣지 않습니다" : "수건에 넣어도 됩니다"}. ${known && p.label.quote ? `뒷면 문구: ${p.label.quote}` : known ? "뒷면에는 옷감을 가리는 말이 없습니다." : "뒷면은 아직 확인하지 못했습니다."} 옷 ${rows.length}가지에 넣어도 되는지 정리했습니다.`.replace(/\s+/g, " ").slice(0, 155), body, jsonLd: [c.ld, faq], og: { kicker: "유연제 뒷면", title: p.name, lines: [answer], garments: ["towel"] } };
 }
 
 function careFacts(care) {
@@ -86,7 +86,7 @@ function careFacts(care) {
 
 export function washPage(ctx, g) {
   const base = ctx.site.base, path = `wash/${g.id}/index.html`;
-  const c = crumbs(ctx, [["옷별 세탁", `${base}/#clothes`], [g.name, `${base}/${path.replace("index.html", "")}`]]);
+  const c = crumbs(ctx, [["옷별 세탁", `${base}/wash/`], [g.name, `${base}/${path.replace("index.html", "")}`]]);
   const byId = new Map(ctx.products.map((p) => [p.id, p]));
   const named = ctx.insights.detergents.filter((d) => d.id).map((d) => ({ d, p: byId.get(d.id), m: matchDetergent(g, byId.get(d.id)) }));
   const group = (st) => named.filter((x) => x.m.status === st);
@@ -114,7 +114,7 @@ ${noWater ? `<p>물에 넣지 않는 옷이라 어느 세제도 해당하지 않
 ${g.care.detergent === "neutral" ? `<h3>울과 섬세한 옷에 쓰라고 만든 세제</h3><ul class="plain">${woolOk.map((p) => `<li><a href="${base}/detergent/${p.id}/">${esc(p.name)}</a> <small>${LABEL_STATUS[p.label.status]}</small></li>`).join("")}</ul>` : ""}`}
 ${credit(ctx, { q: ctx.questions.detergent.map((x) => x.slug), category: categoryOf(ctx, "detergent") })}</section>
 ${brands.length ? `<section><h2>브랜드의 공식 안내</h2><ul class="plain">${brands.map((b) => `<li><a href="${base}/care/${b.id}/">${esc(b.brand)} ${esc(b.product)}</a> <small>"${esc(b.quote.slice(0, 60))}${b.quote.length > 60 ? "…" : ""}"</small></li>`).join("")}</ul></section>` : ""}
-${q ? `<section><h2>AI가 권한 ${esc(q.short)} 브랜드</h2><p>"${esc(q.text)}"라는 질문의 지난 4주 답 ${ctx.insights.groups.clothes.find((x) => x.slug === q.slug)?.total || 0}개에 나온 이름입니다. 세탁 이야기를 한 답은 ${ctx.insights.groups.clothes.find((x) => x.slug === q.slug)?.answers.filter((a) => a.washing).length || 0}개입니다.</p>
+${q ? `<section><h2>AI가 권한 ${esc(q.short)} 브랜드</h2><p>"${esc(q.text)}"라는 질문에 이번 주까지 4주 동안 나온 답 ${ctx.insights.groups.clothes.find((x) => x.slug === q.slug)?.total || 0}개에 나온 이름입니다. 세탁 이야기를 한 답은 ${ctx.insights.groups.clothes.find((x) => x.slug === q.slug)?.answers.filter((a) => a.washing).length || 0}개입니다.</p>
 <ol class="dir__t">${aiBrands.slice(0, 12).map((b) => `<li>${b.care.length ? `<a href="${base}/care/${b.care[0]}/">${esc(b.name)}</a>` : `<span>${esc(b.name)}</span>`}<span>${b.mentions}</span></li>`).join("")}</ol>
 <p class="fine">이름을 누르면 GenRank.com의 원본 쪽으로 갑니다. 숫자는 그 이름을 부른 답의 수입니다. 품질이나 판매 순위가 아닙니다. <a href="${base}/ask/${q.slug}/">답 하나씩 보기</a></p>
 ${credit(ctx, { q: [q.slug], category: categoryOf(ctx, "clothes") })}</section>` : ""}
@@ -129,7 +129,7 @@ export function carePage(ctx, b) {
   const base = ctx.site.base, path = `care/${b.id}/index.html`;
   const g0 = ctx.garments.find((x) => x.id === b.garment);
   const g = applyBrand(g0, b);
-  const c = crumbs(ctx, [[g0.name, `${base}/wash/${g0.id}/`], [`${b.brand} ${b.product}`, `${base}/${path.replace("index.html", "")}`]]);
+  const c = crumbs(ctx, [["브랜드 안내", `${base}/care/`], [`${b.brand} ${b.product}`, `${base}/${path.replace("index.html", "")}`]]);
   const byId = new Map(ctx.products.map((p) => [p.id, p]));
   const named = ctx.insights.detergents.filter((d) => d.id).map((d) => ({ d, p: byId.get(d.id), m: matchDetergent(g, byId.get(d.id)) }));
   const cnt = (s) => named.filter((x) => x.m.status === s).length;
@@ -156,11 +156,11 @@ ${credit(ctx, { q: ctx.questions.detergent.map((x) => x.slug), category: categor
 export function askPage(ctx, q) {
   const base = ctx.site.base, path = `ask/${q.slug}/index.html`;
   const data = ctx.insights.groups[q.group].find((x) => x.slug === q.slug) || { answers: [], total: 0 };
-  const c = crumbs(ctx, [["AI에게 물은 질문", `${base}/#answers`], [q.text, `${base}/${path.replace("index.html", "")}`]]);
+  const c = crumbs(ctx, [["AI에게 물은 질문", `${base}/ask/`], [q.text, `${base}/${path.replace("index.html", "")}`]]);
   const isDet = q.group !== "clothes";
   const said = data.answers.filter((a) => (isDet ? a.wool || a.neutral : a.washing)).length;
   const title = `AI에게 물었습니다: ${q.text}`;
-  const lead = !data.total ? "이 질문의 답은 이번에 받지 못했습니다." : isDet ? `지난 4주 답 ${data.total}개 가운데 울, 실크, 중성세제를 말한 답은 ${said}개입니다.` : `지난 4주 답 ${data.total}개 가운데 세탁을 말한 답은 ${said}개입니다.`;
+  const lead = !data.total ? "이 질문의 답은 이번에 받지 못했습니다." : isDet ? `이번 주까지 4주 동안의 답 ${data.total}개 가운데 울, 실크, 중성세제를 말한 답은 ${said}개입니다.` : `이번 주까지 4주 동안의 답 ${data.total}개 가운데 세탁을 말한 답은 ${said}개입니다.`;
   const names = new Map(), slugs = new Map();
   for (const a of data.answers) { for (const e of new Set(a.entities.map((x) => x.name))) names.set(e, (names.get(e) || 0) + 1); for (const e of a.entities) if (e.slug) slugs.set(e.name, e.slug); }
   const nameLink = (n) => `<a href="https://www.genrank.com/ko-kr/${slugs.has(n) ? `e/${encodeURIComponent(slugs.get(n))}` : `q/${q.slug}`}" rel="noopener" target="_blank">${esc(n)}</a>`;
@@ -176,7 +176,66 @@ ${weeks.map((w) => `<h3>${weekText(w, { measured: false })}</h3><ul class="answe
 <p class="fine">답 전문은 GenRank.com의 질문 쪽에 있습니다. <a href="${grQ(q.slug)}" rel="noopener" target="_blank">GenRank.com에서 이 질문 보기</a></p></section>
 <p>${open(ctx, { garments: DEFAULT_BASKET }, "바구니 나눠 보기")}</p>
 </article>`;
-  return { path, title, description: `${lead} 답마다 부른 이름과 세탁 이야기를 했는지 정리했습니다.`.slice(0, 155), body, jsonLd: [c.ld], og: { kicker: "AI에게 물은 질문", title: `"${q.text}"`, lines: [lead], garments: q.garment ? [q.garment] : ["towel"] } };
+  return { path, title, description: `"${q.text}"에 AI가 한 답. ${lead}${top.length ? ` 많이 나온 이름은 ${top.slice(0, 3).map(([n]) => n).join(", ")}.` : ""}`.slice(0, 155), body, jsonLd: [c.ld], og: { kicker: "AI에게 물은 질문", title: `"${q.text}"`, lines: [lead], garments: q.garment ? [q.garment] : ["towel"] } };
+}
+
+/* ---------- 모아 보는 쪽 ---------- */
+const listPage = (ctx, { dir, title, lead, description, body, garments, crumb }) => {
+  const c = crumbs(ctx, [[crumb, `${ctx.site.base}/${dir}/`]]);
+  return { path: `${dir}/index.html`, title, description, jsonLd: [c.ld], og: { kicker: "울 빼고", title, lines: [lead], garments },
+    body: `${c.html}<article class="page"><header class="page__head"><h1>${esc(title)}</h1><p class="answer">${esc(lead)}</p></header>${body}</article>` };
+};
+
+export function detergentIndex(ctx) {
+  const base = ctx.site.base, rows = new Map(ctx.insights.detergents.filter((r) => r.id).map((r) => [r.id, r]));
+  const all = ctx.products.filter((p) => p.kind === "detergent").sort((a, b) => (rows.get(b.id)?.mentions || 0) - (rows.get(a.id)?.mentions || 0) || a.name.localeCompare(b.name, "ko"));
+  const known = (p) => p.label.status !== "not_found", ban = (p) => ["wool", "silk", "neutral_only"].some((b) => p.label.bans.includes(b));
+  const li = (p) => `<li><a href="${base}/detergent/${p.id}/">${esc(p.name)}</a>${known(p) && ban(p) && p.label.quote ? `<q>${esc(p.label.quote)}</q>` : ""}${rows.has(p.id) ? `<small>AI 답 ${rows.get(p.id).mentions}개에 나옴</small>` : ""}</li>`;
+  const sect = (h, note, list) => (list.length ? `<section><h2>${h} ${list.length}가지</h2><p>${note}</p><ul class="plain plain--q">${list.map(li).join("")}</ul></section>` : "");
+  const read = all.filter(known), wool = read.filter((p) => p.role === "wool_ok"), rest = read.filter((p) => p.role !== "wool_ok");
+  const banned = rest.filter(ban), silent = rest.filter((p) => !ban(p)), unread = all.filter((p) => !known(p));
+  const odd = ctx.insights.detergents.filter((r) => !r.id);
+  return listPage(ctx, { dir: "detergent", crumb: "세제", title: `세제 ${all.length}가지의 뒷면`, garments: ["knit"],
+    lead: `뒷면을 읽은 세제 ${read.length}가지 가운데 ${banned.length}가지가 울, 실크, 중성세제 전용 옷을 막습니다.`,
+    description: `세탁세제 ${all.length}가지의 뒷면 문구를 옮겼습니다. 울과 실크를 막은 세제 ${banned.length}가지, 그런 말이 없는 세제 ${silent.length}가지, 울 전용 세제 ${wool.length}가지.`,
+    body: `${sect("울, 실크, 중성세제 전용 옷을 막은 세제", "뒷면에 적힌 말을 그대로 옮겼습니다. AI 답에 많이 나온 순서이고 품질 순위가 아닙니다.", banned)}${sect("그런 말이 없는 세제", "적혀 있지 않을 뿐, 울과 실크에 써도 된다는 뜻은 아닙니다.", silent)}${sect("울과 섬세한 옷에 쓰라고 만든 세제", "뒷면까지 읽은 것만 실었습니다.", wool)}${sect("뒷면을 아직 확인하지 못한 세제", "지어내지 않고 비워 둡니다.", unread)}${odd.length ? `<section><h2>AI 답에는 있지만 아직 찾아보지 못한 이름 ${odd.length}가지</h2><ul class="plain">${odd.map((r) => `<li>${esc(r.name)} <small>AI 답 ${r.mentions}개에 나옴</small></li>`).join("")}</ul></section>` : ""}${credit(ctx, { q: ctx.questions.detergent.map((x) => x.slug), category: categoryOf(ctx, "detergent") })}` });
+}
+
+export function softenerIndex(ctx) {
+  const base = ctx.site.base, rows = new Map(ctx.insights.softeners.filter((r) => r.id).map((r) => [r.id, r]));
+  const all = ctx.products.filter((p) => p.kind === "softener").sort((a, b) => (rows.get(b.id)?.mentions || 0) - (rows.get(a.id)?.mentions || 0));
+  const no = ctx.garments.filter((g) => matchSoftener(g, all[0]).status === "stop" && g.care.wash !== "no_water");
+  return listPage(ctx, { dir: "softener", crumb: "유연제", title: `섬유유연제 ${all.length}가지의 뒷면`, garments: ["towel", "leggings"],
+    lead: `유연제 뒷면은 대부분 옷감을 가리지 않습니다. 넣지 말라고 하는 쪽은 옷입니다.`,
+    description: `섬유유연제 ${all.length}가지의 뒷면 문구와, 유연제를 넣지 않는 옷 ${no.length}가지(${no.slice(0, 4).map((g) => g.name).join(", ")} 등)를 정리했습니다.`,
+    body: `<section><h2>유연제를 넣지 않는 옷 ${no.length}가지</h2><ul class="dir__g">${no.map((g) => `<li><a href="${base}/wash/${g.id}/">${flat(g.id, { size: 64 })}<span>${esc(g.name)}</span></a></li>`).join("")}</ul></section><section><h2>제품마다 뒷면 보기</h2><ul class="plain plain--q">${all.map((p) => `<li><a href="${base}/softener/${p.id}/">${esc(p.name)}</a>${p.label.quote ? `<q>${esc(p.label.quote)}</q>` : ""}${rows.has(p.id) ? `<small>AI 답 ${rows.get(p.id).mentions}개에 나옴</small>` : ""}</li>`).join("")}</ul></section>${credit(ctx, { q: ctx.questions.softener.map((x) => x.slug), category: categoryOf(ctx, "softener") })}` });
+}
+
+export function washIndex(ctx) {
+  const base = ctx.site.base;
+  return listPage(ctx, { dir: "wash", crumb: "옷별 세탁", title: `옷 ${ctx.garments.length}가지 세탁법`, garments: ["knit", "towel", "leggings", "sweat"],
+    lead: "빠는 법, 물 온도, 세제, 유연제, 건조기를 옷마다 한 줄로 적었습니다.",
+    description: `울 니트, 패딩, 레깅스, 수건까지 옷 ${ctx.garments.length}가지의 빠는 법과 물 온도, 세제, 유연제, 건조기 사용 여부를 한 표로 봅니다.`,
+    body: `<section><div class="tablewrap" tabindex="0" role="region" aria-label="옷별 세탁 표"><table class="care"><thead><tr><th scope="col">옷</th><th scope="col">빠는 법</th><th scope="col">물</th><th scope="col">세제</th><th scope="col">유연제</th><th scope="col">건조기</th></tr></thead><tbody>${ctx.garments.map((g) => `<tr><th scope="row"><a href="${base}/wash/${g.id}/">${flat(g.id, { size: 40 })}<span>${esc(g.name)}</span></a></th>${g.care.wash === "no_water" ? `<td colspan="5">물에 넣지 않고 세탁소에 맡깁니다</td>` : `<td>${WASH[g.care.wash]}</td><td>${g.care.max_temp ? `${g.care.max_temp}℃ 이하` : ""}</td><td>${DET[g.care.detergent]}</td><td>${SOFT[g.care.softener]}</td><td>${DRYER[g.care.dryer]}</td>`}</tr>`).join("")}</tbody></table></div><p class="fine">내 옷 안쪽 라벨이 다르면 라벨이 먼저입니다. 근거 문구와 원문 주소는 옷마다 있습니다.</p></section>` });
+}
+
+export function careIndex(ctx) {
+  const base = ctx.site.base, by = ctx.garments.map((g) => ({ g, list: ctx.brandCare.filter((b) => b.garment === g.id) })).filter((x) => x.list.length);
+  const brands = [...new Set(ctx.brandCare.map((b) => b.brand))];
+  return listPage(ctx, { dir: "care", crumb: "브랜드 안내", title: `옷 브랜드의 공식 세탁 안내 ${ctx.brandCare.length}개`, garments: by.slice(0, 4).map((x) => x.g.id),
+    lead: "같은 옷이라도 브랜드마다 막는 세제가 다릅니다. 공식 안내가 일반 규칙보다 먼저입니다.",
+    description: `${brands.slice(0, 5).join(", ")} 등 ${brands.length}개 브랜드의 공식 세탁 안내 ${ctx.brandCare.length}개를 원문 주소와 함께 모았습니다.`,
+    body: by.map(({ g, list }) => `<section><h2>${esc(g.name)}</h2><ul class="plain plain--q">${list.map((b) => `<li><a href="${base}/care/${b.id}/">${esc(b.brand)} ${esc(b.product)}</a><q>${esc(b.quote_ko || b.quote)}</q></li>`).join("")}</ul></section>`).join("") });
+}
+
+export function askIndex(ctx) {
+  const base = ctx.site.base, name = { detergent: "세제", softener: "섬유유연제", clothes: "옷" };
+  const said = (q, a) => (q.group === "clothes" ? a.washing : a.wool || a.neutral);
+  const total = Object.values(ctx.insights.groups).flat().reduce((n, q) => n + q.total, 0), count = Object.values(ctx.insights.groups).flat().length;
+  return listPage(ctx, { dir: "ask", crumb: "AI에게 물은 질문", title: `AI에게 물은 질문 ${count}개`, garments: ["knit", "towel"],
+    lead: `질문 ${count}개에 이번 주까지 4주 동안 나온 답 ${total}개를 읽고, 세탁 이야기가 있는지 셌습니다.`,
+    description: `세제, 섬유유연제, 옷을 권해 달라는 질문 ${count}개에 여러 AI가 한 답 ${total}개. 울이나 세탁 이야기를 한 답이 몇 개인지 질문마다 봅니다.`,
+    body: Object.entries(ctx.insights.groups).map(([k, qs]) => `<section><h2>${name[k]} 질문 ${qs.length}개</h2><ul class="plain">${qs.map((q) => `<li><a href="${base}/ask/${q.slug}/">${esc(q.text)}</a> <small>답 ${q.total}개 중 ${k === "clothes" ? "세탁을" : "울, 실크, 중성세제를"} 말한 답 ${q.answers.filter((a) => said(q, a)).length}개</small></li>`).join("")}</ul>${credit(ctx, { category: categoryOf(ctx, k) })}</section>`).join("") });
 }
 
 export function aboutPage(ctx) {
@@ -187,7 +246,7 @@ export function aboutPage(ctx) {
   const body = `${c.html}
 <article class="page page--text">
 <header class="page__head"><h1>데이터 출처와 세는 법</h1><p class="answer">AI는 니트도 권하고 세제도 권합니다. 울 빼고는 그 둘을 한 통에 넣어도 되는지를 세제 뒷면과 옷 라벨에서 찾아 옵니다.</p></header>
-<section><h2>AI 답은 어디서 왔나</h2><p>${ctx.sample ? "지금 화면은 견본 데이터로 만들었습니다. 숫자는 실제 AI 답이 아닙니다. API 키를 넣고 받아 오면 실제 값으로 바뀝니다. 실제 값의 출처는 GenRank.com입니다." : "AI 답은 모두 GenRank.com API에서 받았습니다."} 질문 ${qs.length}개의 지난 4주 답을 씁니다. 가장 최근 측정 주는 ${weekText(ctx.insights.week, { measured: false })}입니다.</p>
+<section><h2>AI 답은 어디서 왔나</h2><p>${ctx.sample ? "지금 화면은 견본 데이터로 만들었습니다. 숫자는 실제 AI 답이 아닙니다. API 키를 넣고 받아 오면 실제 값으로 바뀝니다. 실제 값의 출처는 GenRank.com입니다." : "AI 답은 모두 GenRank.com API에서 받았습니다."} 질문 ${qs.length}개에 이번 주까지 4주 동안 나온 답을 씁니다. 가장 최근 측정 주는 ${weekText(ctx.insights.week, { measured: false })}입니다.</p>
 <ul class="plain">${qs.map((q) => `<li><a href="${base}/ask/${q.slug}/">${esc(q.text)}</a> <a class="src" href="${grQ(q.slug)}" rel="noopener" target="_blank">GenRank 질문 쪽</a></li>`).join("")}</ul>
 ${credit(ctx, { category: categoryOf(ctx, "detergent") })}${credit(ctx, { category: categoryOf(ctx, "clothes") })}
 <p>AI가 어떤 이름을 자주 말했다는 것은 품질 순위도 판매 순위도 아닙니다. 여기서는 "답에 나온 횟수"로만 씁니다.</p></section>
@@ -198,7 +257,7 @@ ${credit(ctx, { category: categoryOf(ctx, "detergent") })}${credit(ctx, { catego
 <p class="fine">확인하지 못한 제품은 지어내지 않고 "확인 못 함"으로 둡니다.</p></section>
 <section><h2>추정인 것</h2><ul class="plain"><li>옷 한 벌의 무게와 통의 무게는 추정값입니다.</li><li>코스 시간은 세탁기마다 다릅니다.</li><li>내 옷 안쪽 라벨이 여기 규칙과 다르면 라벨이 먼저입니다.</li></ul></section>
 <section><h2>기기에 남는 것</h2><p>고른 세제, 브랜드, 마지막 바구니는 이 브라우저의 저장소(localStorage)에만 남습니다. 서버로 보내지 않습니다. 라벨 돋보기의 카메라 화면도 기기 안에서만 처리합니다.</p></section>
-<section><h2>AI를 쓴 범위</h2><p>측정 대상인 AI 답은 GenRank.com이 모은 것입니다. 이 서비스의 주제 조사, 코드, 옷 그림, 문구 초안에는 Claude(Claude Code)를 썼습니다. 빨래를 나누는 판단은 AI가 그때그때 답하는 것이 아니라 정해 둔 규칙(engine.mjs)이 합니다. 뒷면 문구는 원문 쪽을 연 것만 실었습니다. <a href="${esc(ctx.site.repo)}" rel="noopener" target="_blank">소스 코드</a></p></section>
+<section><h2>AI를 쓴 범위</h2><p>측정 대상인 AI 답은 GenRank.com이 모은 것입니다. 이 서비스의 주제 조사, 자료 모으기, 코드, 옷 그림, 문구 초안, 시연 영상 녹화에는 Claude(Claude Code)를 썼습니다. 빨래를 나누는 판단은 AI가 그때그때 답하는 것이 아니라 정해 둔 규칙(engine.mjs)이 합니다. 뒷면 문구는 원문 쪽을 연 것만 실었습니다. <a href="${esc(ctx.site.repo)}" rel="noopener" target="_blank">소스 코드</a></p></section>
 </article>`;
   return { path, title: "데이터 출처와 세는 법", description: "울 빼고가 쓰는 AI 답의 출처(GenRank.com), 세는 규칙, 세제 뒷면 문구를 확인한 방법, 아직 확인하지 못한 것, 추정값을 적었습니다.", body, jsonLd: [c.ld], og: { kicker: "울 빼고", title: "데이터 출처와 세는 법", lines: ["세제 뒷면과 옷 라벨에 적힌 말만 옮깁니다"], garments: ["knit", "towel"] } };
 }

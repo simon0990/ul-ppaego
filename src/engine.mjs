@@ -35,7 +35,7 @@ function garmentSource(g, wanted) {
   const b = g.brand;
   if (b) for (const [text, ko] of [[b.quote, b.quote_ko], [b.quote2, null]]) if (text && wanted.test(text)) return { side: "garment", who: `${b.brand} 안내`, text, ko: ko || null, source: b.source };
   const s = (g.sources || []).find((x) => wanted.test(x.quote || ""));
-  return s ? { side: "garment", who: s.publisher, text: s.quote, ko: s.quote_ko || null, source: s } : null;
+  return s ? { side: "garment", who: b ? `일반 안내, ${s.publisher}` : s.publisher, text: s.quote, ko: s.quote_ko || null, source: s } : null;
 }
 const ABOUT = {
   neutral: /중성\s*세제|(?:gentle|mild|wool-safe)[^.]*detergent/i,
@@ -103,7 +103,8 @@ export function matchDetergent(g, d) {
   }
   if (status) return done(status, side, reason, why);
   if (!known) return done("check", null, "이 세제의 뒷면 문구를 아직 확인하지 못했습니다.");
-  if (d.role === "wool_ok") return done("ok", null, "중성이고 울에 쓰라고 만든 세제입니다.");
+  if (d.role === "wool_ok" && (protein || needsNeutral)) return done("ok", null, protein ? "중성이고 울에 쓰라고 만든 세제입니다." : "중성세제라 이 옷에 써도 됩니다.");
+  if (d.role === "wool_ok") return done("ok", null, "막는 말이 없습니다. 이 옷에는 일반 세제를 써도 됩니다.");
   if (protein) return done("ok", null, "물세탁이 되는 울과 실크에 쓰라고 뒷면에 적혀 있습니다.");
   return done("ok", null, "세제 뒷면에도 옷 라벨에도 막는 말이 없습니다.");
 }
@@ -230,7 +231,11 @@ export function headline(loads) {
   const run = by("run"), out = by("apart", "hand", "keep", "shop");
   if (run.length) {
     const n = COUNT[run.length] || run.length;
-    if (out.length) return `${nameList(items(out))} 빼고, ${n} 번 돌리세요.`;
+    // 막힌 옷은 "빼고", 막힌 것은 아니지만 따로 가는 옷은 어떻게 할지를 말한다.
+    const held = (i) => i.match.status !== "ok";
+    const say = (list, verb) => (list.length ? `${nameList(list)} ${verb}, ` : "");
+    const ways = say(items(out).filter(held), "빼고") + say(items(by("hand")).filter((i) => !held(i)), "손으로") + say(items(by("keep")).filter((i) => !held(i)), "모아 두고");
+    if (ways) return `${ways}${n} 번 돌리세요.`;
     return run.some((l) => l.detergent.use === "check") ? `뒷면을 확인하고 ${n} 번 돌리세요.` : run.length > 1 ? `빼야 할 옷은 없습니다. ${n} 번에 나눠 돌리세요.` : "빼야 할 옷은 없습니다. 한 번에 돌리세요.";
   }
   if (by("apart").length) return `${nameList(items(by("apart")))} 중성세제로 따로 빠세요.`;

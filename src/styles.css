@@ -105,7 +105,7 @@ main { display: block; }
 .pitch p { font-size: 0.8438rem; line-height: 1.5; margin-top: 4px; max-width: 34em; }
 .stage { position: relative; margin: 0 calc(var(--pad) * -1); }
 .stage__svg { display: block; width: 100%; height: auto; }
-.stage__det { position: absolute; right: 0; bottom: 0; width: 21%; height: 44%; background: none; border: 0; padding: 0; display: flex; align-items: flex-end; justify-content: center; }
+.stage__det { position: absolute; right: 0; bottom: 0; width: 21%; min-width: max-content; height: 44%; background: none; border: 0; padding: 0; display: flex; align-items: flex-end; justify-content: center; }
 .stage__det em { font-style: normal; font-size: 0.75rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; background: var(--tile); padding: 1px 3px; white-space: nowrap; }
 .rope { stroke-width: 1.6px; }
 .tub-rim { fill: var(--tub-l); stroke-width: 1.6px; }
@@ -147,9 +147,14 @@ main { display: block; }
 
 .h-sm { font-size: 1rem; font-weight: 700; margin: 28px 0 8px; letter-spacing: -0.02em; }
 .controls > .fine { margin-bottom: 8px; }
-.rack { min-width: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.rackwrap { min-width: 0; }
+.rack__h { font-size: 0.9375rem; letter-spacing: -0.02em; margin: 6px 0 4px; }
+.rack__h small { font-weight: 400; font-size: 0.75rem; color: var(--mute); letter-spacing: 0; }
+/* 휴대폰: 대야 바로 아래에서 옆으로 미는 한 줄. 넓은 화면: 네 칸씩 펼친다. */
+.rack { display: grid; grid-auto-flow: column; grid-auto-columns: 4.875rem; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 5px var(--pad) 6px; outline: 0; }
+.rack::-webkit-scrollbar { display: none; }
 .g { position: relative; }
-.g__add { width: 100%; min-height: 96px; padding: 8px 2px 6px; background: none; border: 1px solid transparent; border-radius: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.g__add { width: 100%; min-height: 88px; padding: 6px 2px 5px; background: none; border: 1px solid transparent; border-radius: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .g__add:hover { border-color: var(--ink); }
 .g__add:active { transform: translateY(1px); }
 .g__n { font-size: 0.75rem; line-height: 1.25; }
@@ -159,7 +164,12 @@ main { display: block; }
 .g__q:empty { display: none; }
 .g__sub { position: absolute; left: -4px; top: -4px; width: 44px; height: 44px; background: none; border: 0; padding: 0; display: grid; place-items: center; }
 .g__sub span { width: 24px; height: 24px; border-radius: 12px; border: 1.5px solid var(--ink); background: var(--satin); font-weight: 700; line-height: 20px; font-size: 1rem; }
-.rack__note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.rack__note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.stage .pc { cursor: pointer; }
+.told { font-size: 0.875rem; line-height: 1.5; margin: 0 0 10px; }
+.told:empty { display: none; }
+.told small { color: var(--mute); white-space: nowrap; }
+.pitch h1 span { display: inline-block; }
 .brands { display: grid; gap: 6px; }
 .brands li { display: grid; grid-template-columns: 5.5em 1fr; align-items: center; gap: 8px; }
 .brands label { font-weight: 700; font-size: 0.8438rem; }
@@ -363,6 +373,13 @@ main { display: block; }
 .plain { display: grid; gap: 0; max-width: 720px; font-size: 0.875rem; }
 .plain li { padding: 8px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.16); }
 .plain small { color: var(--mute); margin-left: 4px; }
+.plain--q q { display: block; quotes: none; font-size: 0.8125rem; line-height: 1.5; margin-top: 3px; }
+.plain--q small { display: block; margin: 2px 0 0; }
+.tablewrap { overflow-x: auto; background: var(--satin); padding: 4px 12px 8px; }
+.care { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 0.8438rem; }
+.care th, .care td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.16); font-weight: 400; vertical-align: middle; }
+.care thead th { font-weight: 700; border-bottom: 1px solid var(--ink); }
+.care tbody a { display: flex; align-items: center; gap: 8px; font-weight: 700; min-height: 44px; }
 .plain.cols { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 24px; }
 .answers { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; margin-bottom: 18px; }
 .answers li { background-color: var(--tile-d); padding: 10px; font-size: 0.7812rem; line-height: 1.45; display: grid; gap: 3px; align-content: start; }
@@ -374,7 +391,7 @@ main { display: block; }
 @media (min-width: 720px) {
   :root { --pad: 28px; }
   body { font-size: 1rem; }
-  .rack { grid-template-columns: repeat(8, 1fr); }
+  .rack { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(8, 1fr); margin: 0; padding: 4px 0; overflow: visible; }
   .dir__g { grid-template-columns: repeat(8, 1fr); }
   .wall__grid { grid-template-columns: repeat(3, 1fr); }
   .labels__cols { grid-template-columns: 1fr 1fr; }
@@ -387,15 +404,18 @@ main { display: block; }
 }
 @media (min-width: 1000px) {
   .top { padding-top: 14px; }
-  .tool { display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 1fr); column-gap: 64px; grid-template-areas: "pitch verdict" "stage verdict" "controls result" "acts result"; grid-template-rows: auto auto auto 1fr; align-items: start; }
+  .tool { display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 1fr); column-gap: 64px; grid-template-areas: "pitch verdict" "stage verdict" "rack result" "controls result" "acts result"; grid-template-rows: auto auto auto auto 1fr; align-items: start; }
   .pitch { grid-area: pitch; padding: 30px 0 4px; }
   .pitch h1 { font-size: 1.875rem; line-height: 1.25; }
   .pitch p { font-size: 0.9688rem; max-width: 31em; margin-top: 8px; }
   .stage { grid-area: stage; margin: 0; }
   .verdict { grid-area: verdict; padding-top: 30px; }
   .verdict__h { font-size: 2.875rem; line-height: 1.18; margin-bottom: 20px; max-width: 12em; }
+  .told { font-size: 1rem; max-width: 560px; }
   .verdict .tag-label { max-width: 560px; padding: 24px 18px 26px; }
   .verdict .tag-label blockquote, .verdict .tag-label__silent { font-size: 1.125rem; }
+  .rackwrap { grid-area: rack; }
+  .rack__h { font-size: 1.125rem; margin-top: 14px; }
   .controls { grid-area: controls; }
   .result { grid-area: result; }
   .rack { grid-template-columns: repeat(4, 1fr); }

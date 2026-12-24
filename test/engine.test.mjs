@@ -47,6 +47,7 @@ test("기본 바구니: 니트와 레깅스를 빼고 수건과 맨투맨을 한
 });
 test("큰 글씨와 통 목록이 어긋나지 않는다", () => {
   assert.equal(basket([["down"]], "persil-disc").headline, "경량패딩은 중성세제로 따로 빠세요.");
+  assert.equal(basket([["knit"], ["towel", 4], ["leggings"], ["sweat"]], "aekyung-wool-shampoo").headline, "니트는 손으로, 레깅스는 모아 두고, 한 번 돌리세요.");
   assert.equal(basket([["knit"]], "aekyung-wool-shampoo").headline, "니트는 이 세제로 손세탁하세요.");
   assert.equal(basket([["knit"]], "persil-disc").headline, "니트는 울 전용 중성세제로 손세탁하세요.");
   assert.equal(basket([["coat"]], "persil-disc").headline, "세탁기에 넣지 말고 세탁소에 맡기세요.");

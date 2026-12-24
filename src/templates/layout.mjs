@@ -42,7 +42,7 @@ ${ld}
 ${ctx.sample ? `<p class="sample" role="note">견본 데이터로 만든 화면입니다. 숫자는 실제 AI 답이 아닙니다.</p>` : ""}
 <header class="top">
 <a class="mark" href="${base}/" aria-label="울 빼고 첫 화면"><span>울 빼고</span></a>
-<nav aria-label="주요 쪽"><a href="${base}/#clothes">옷별 세탁</a><a href="${base}/#detergents">세제별</a><a href="${base}/about/">만든 방법</a></nav>
+<nav aria-label="주요 쪽"><a href="${base}/wash/">옷별 세탁</a><a href="${base}/detergent/">세제 뒷면</a><a href="${base}/about/">만든 방법</a></nav>
 </header>
 <main id="main">
 ${body}
