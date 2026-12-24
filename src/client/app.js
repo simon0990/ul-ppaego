@@ -1,0 +1,369 @@
+// 울 빼고: 브라우저 쪽. 바구니 상태를 들고, 규칙(engine.mjs)을 불러 다시 그린다.
+// 첫 HTML에 결과가 이미 있으므로, 목록(app.json)을 받지 못해도 화면은 남는다.
+import { sortBasket, encodeBasket, decodeBasket, pickupIcs } from "./engine.mjs";
+import { stageInner, stageLayout, stageModel, pieceTransform, stageAlt, shortName } from "./stage.js";
+import { reasonHtml, loadsHtml, loadsText, creditHtml, esc, weekText, OWN, OWN_CHOICES } from "./render.js";
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const boot = JSON.parse($("#boot")?.textContent || "{}");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const KEY = "ulppaego:v1";
+
+const store = {
+  ok: true,
+  read() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { this.ok = false; return null; } },
+  write(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { this.ok = false; } },
+};
+try { localStorage.setItem(KEY + ":t", "1"); localStorage.removeItem(KEY + ":t"); } catch { store.ok = false; }
+
+let app = null;      // app.json
+let maps = null;     // 찾아보기용
+let result = null;   // 마지막 sortBasket 결과
+let minutes = 70;
+const state = { basket: (boot.basket || []).map((b) => ({ ...b })), detergent: boot.detergent || null, softener: null, compact: false };
+
+const say = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
+const notice = (id, html) => { const el = $(id); if (!el) return; el.hidden = !html; if (html) el.innerHTML = html; };
+const productOf = (id) => (id ? maps.products.get(id) || OWN[id] || null : null);
+
+/* ---------- 목록 받기: 느릴 때, 실패했을 때 ---------- */
+async function load() {
+  const slow = setTimeout(() => notice("#net", "세제와 옷 목록을 받는 데 시간이 걸리고 있습니다. 위 결과는 처음 바구니 기준입니다."), 4000);
+  const ctl = new AbortController();
+  const stop = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const res = await fetch(boot.data, { signal: ctl.signal });
+    if (!res.ok) throw new Error(String(res.status));
+    app = await res.json();
+    notice("#net", "");
+    start();
+  } catch {
+    document.body.classList.add("no-data");
+    notice("#net", `세제와 옷 목록을 받지 못했습니다. 위 결과는 처음 바구니 기준이고, 지금은 옷을 바꿔 담을 수 없습니다. <button type="button" class="btn btn--plain" id="retry">다시 받기</button>`);
+    $("#retry")?.addEventListener("click", () => { notice("#net", "목록을 다시 받는 중입니다."); load(); });
+  } finally { clearTimeout(slow); clearTimeout(stop); }
+}
+
+function start() {
+  document.body.classList.remove("no-data");
+  maps = {
+    garments: new Map(app.garments.map((g) => [g.id, g])),
+    brands: new Map(app.brandCare.map((b) => [b.id, b])),
+    products: new Map(app.products.map((p) => [p.id, p])),
+    dets: new Map(app.detergents.filter((d) => d.id).map((d) => [d.id, d])),
+    softs: new Map(app.softeners.filter((d) => d.id).map((d) => [d.id, d])),
+  };
+  const valid = { garments: new Set(maps.garments.keys()), brands: new Set(maps.brands.keys()), products: new Set([...maps.products.keys(), ...Object.keys(OWN)]) };
+  const fromUrl = /[?&](b|d|s)=/.test(location.search) ? decodeBasket(location.search, valid) : null;
+  const saved = store.read();
+  const memo = [];
+  if (fromUrl && (fromUrl.garments.length || fromUrl.detergent)) {
+    state.basket = fromUrl.garments; state.compact = fromUrl.compact; state.softener = fromUrl.softener;
+    state.detergent = fromUrl.detergent || saved?.detergent || state.detergent;
+    memo.push("받은 주소의 바구니를 열었습니다.");
+  } else if (saved?.basket) {
+    const d = decodeBasket("?" + encodeBasket({ garments: saved.basket, detergent: saved.detergent, softener: saved.softener, compact: saved.compact }), valid);
+    state.basket = d.garments; state.detergent = d.detergent; state.softener = d.softener; state.compact = d.compact;
+    memo.push(`지난번 바구니를 다시 담았습니다.${d.detergent ? ` 우리 집 세제는 ${esc(productOf(d.detergent).name)}.` : ""}`);
+  }
+  if (saved?.week && app.meta.week && app.meta.week > saved.week) {
+    const seen = new Set(saved.seen || []);
+    const fresh = app.detergents.filter((d) => d.latest > 0 && !seen.has(d.key)).map((d) => esc(d.name));
+    memo.push(fresh.length ? `지난번 방문 뒤 이번 주 AI 답에 새로 나온 세제 이름: ${fresh.slice(0, 5).join(", ")}${fresh.length > 5 ? ` 외 ${fresh.length - 5}가지` : ""}.` : "지난번 방문 뒤로 AI 답에 새로 나온 세제 이름은 없습니다.");
+  }
+  if (!store.ok) memo.push("이 브라우저는 저장소가 막혀 있어 바구니를 기억하지 못합니다. 지금 쓰는 데는 문제없습니다.");
+  if (memo.length) notice("#memo", memo.join(" "));
+  const age = app.meta.week ? (Date.now() - Date.parse(app.meta.week + "T00:00:00+09:00")) / 864e5 : 0;
+  if ((app.meta.failed || []).length || age > 10) $("#stale").hidden = false;
+  $("#compact").checked = state.compact;
+  render({ first: true });
+}
+
+/* ---------- 계산과 그리기 ---------- */
+function compute() {
+  return sortBasket({
+    garments: state.basket.map((b) => ({ garment: maps.garments.get(b.id), qty: b.qty, brand: b.brand ? maps.brands.get(b.brand) : null })),
+    detergent: productOf(state.detergent), softener: productOf(state.softener), compact: state.compact,
+  });
+}
+
+function render({ first = false, from = null } = {}) {
+  if (!maps) return;
+  const det = productOf(state.detergent), soft = productOf(state.softener);
+  result = compute();
+  const inner = $("#stage-inner");
+  const before = new Map($$(".pc", inner).map((el) => [el.dataset.key, el.style.transform]));
+  inner.innerHTML = stageInner(result, det);
+  say($("#stage-alt"), stageAlt(result, det));
+  if (!calm) {
+    for (const el of $$(".pc", inner)) {
+      const to = el.style.transform, was = before.get(el.dataset.key);
+      if (was === to) continue;
+      const start = was || (from && from.key === el.dataset.key ? from.transform : to.replace(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/, (m, x, y) => `translate(${x}px,${Number(y) - 90}px)`));
+      el.animate([{ transform: start, opacity: was ? 1 : 0.2 }, { transform: to, opacity: 1 }], { duration: was ? 460 : 520, easing: "cubic-bezier(.2,.9,.25,1.05)" });
+    }
+  }
+  say($("#headline"), result.headline);
+  $("#reason").innerHTML = reasonHtml(result, det);
+  $("#strips").innerHTML = loadsHtml(result, { detergent: det, softener: soft });
+  say($("#det-short"), det ? `${det.name}.` : "세제 고르지 않음.");
+  say($("#pick-det"), det ? det.name : "고르지 않음");
+  say($("#pick-soft"), soft ? soft.name : "넣지 않음");
+  const row = maps.dets.get(state.detergent);
+  $("#det-credit").innerHTML = row ? `<p class="det-why">이번 주 AI 답 ${row.latest}개, 지난 4주 답 ${row.mentions}개가 이 세제를 불렀습니다. 많이 불렸다고 품질이나 판매 순위가 높다는 뜻은 아닙니다.</p>` + creditHtml({
+    sample: app.meta.sample, week: app.meta.week,
+    links: [...row.questions.map((s) => ({ href: `https://www.genrank.com/ko-kr/q/${s}`, text: `질문 "${boot.questions?.[s] || s}"` })), ...(row.entitySlug ? [{ href: `https://www.genrank.com/ko-kr/e/${row.entitySlug}`, text: `이름 "${row.name}"` }] : []), { href: `https://www.genrank.com/ko-kr/c/${boot.category}`, text: "세제·청소 카테고리" }],
+  }) : det && !det.own ? `<p class="det-why">지난 4주 AI 답에는 이 세제 이름이 나오지 않았습니다.</p>` : "";
+  syncRack();
+  syncBrands();
+  syncMinutes(first);
+  if (!first || /[?&](b|d|s)=/.test(location.search)) save();
+  else if (!store.read()) save();
+}
+
+function save() {
+  store.write({ basket: state.basket, detergent: state.detergent, softener: state.softener, compact: state.compact, week: app.meta.week, seen: app.detergents.filter((d) => d.mentions > 0).map((d) => d.key), at: Date.now() });
+}
+
+function syncRack() {
+  const q = new Map(state.basket.map((b) => [b.id, b.qty]));
+  for (const li of $$("#rack .g")) {
+    const id = li.dataset.g, n = q.get(id) || 0, g = maps.garments.get(id);
+    li.classList.toggle("is-in", n > 0);
+    say($(".g__q", li), n ? String(n) : "");
+    $(".g__sub", li).hidden = !n;
+    $(".g__add", li).setAttribute("aria-label", `${g.name} 담기${n ? `, 지금 ${n}` : ""}`);
+  }
+}
+
+let brandKey = "";
+function syncBrands() {
+  const key = state.basket.map((b) => b.id).join(",");
+  if (key === brandKey) { for (const b of state.basket) { const s = $(`#br-${b.id}`); if (s && s.value !== (b.brand || "")) s.value = b.brand || ""; } return; }
+  brandKey = key;
+  const rows = state.basket.map((b) => {
+    const opts = app.brandCare.filter((c) => c.garment === b.id);
+    if (!opts.length) return "";
+    return `<li><label for="br-${b.id}">${esc(maps.garments.get(b.id).name)}</label><select id="br-${b.id}" data-brand="${b.id}"><option value="">브랜드 모름, 일반 규칙으로</option>${opts.map((o) => `<option value="${o.id}"${b.brand === o.id ? " selected" : ""}>${esc(o.brand)} ${esc(o.product.replace(/\s*\(.*$/, "").slice(0, 26))}</option>`).join("")}</select></li>`;
+  }).join("");
+  $("#brands").innerHTML = rows || `<li class="none">이 바구니에는 공식 안내를 따로 읽어 둔 옷이 없습니다.</li>`;
+}
+
+/** 옷 고르는 칸에서 대야까지 날아오는 출발점을 무대 좌표로 바꾼다. */
+function flightFrom(id) {
+  const fl = $(`#rack .g[data-g="${id}"] .flat`), svg = $(".stage__svg");
+  if (!fl || !svg.getScreenCTM) return null;
+  const r = fl.getBoundingClientRect(), m = svg.getScreenCTM();
+  if (!m) return null;
+  const p = new DOMPoint(r.left, r.top).matrixTransform(m.inverse());
+  return { key: id, transform: `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(0deg) scale(${(r.width / m.a / 120).toFixed(3)})` };
+}
+
+/* ---------- 바구니 조작 ---------- */
+function change(id, delta) {
+  if (!maps) return;
+  const i = state.basket.findIndex((b) => b.id === id);
+  if (i < 0 && delta > 0) state.basket.push({ id, qty: 1, brand: null });
+  else if (i >= 0) { const n = Math.min(9, state.basket[i].qty + delta); if (n < 1) state.basket.splice(i, 1); else state.basket[i].qty = n; }
+  render({ from: delta > 0 && i < 0 ? flightFrom(id) : null });
+}
+$("#rack")?.addEventListener("click", (e) => {
+  const add = e.target.closest("[data-add]"), sub = e.target.closest("[data-sub]");
+  if (add) change(add.dataset.add, 1);
+  else if (sub) { change(sub.dataset.sub, -1); if (sub.hidden) $(".g__add", sub.parentElement).focus(); }
+});
+$("#brands")?.addEventListener("change", (e) => {
+  const id = e.target.dataset.brand; if (!id || !maps) return;
+  const b = state.basket.find((x) => x.id === id); if (b) { b.brand = e.target.value || null; render(); }
+});
+$("#empty")?.addEventListener("click", () => { if (maps) { state.basket = []; render(); } });
+$("#reset")?.addEventListener("click", () => { if (maps) { state.basket = boot.basket.map((b) => ({ ...b })); state.detergent = boot.detergent; state.softener = null; state.compact = false; $("#compact").checked = false; notice("#memo", ""); render(); } });
+$("#compact")?.addEventListener("change", (e) => { state.compact = e.target.checked; render(); });
+
+/* ---------- 세제, 유연제 고르기 ---------- */
+const picker = $("#picker");
+let pickKind = "detergent", opener = null;
+const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
+function labelLine(p) {
+  const l = p.label || {};
+  if (l.status === "not_found") return "뒷면 문구 아직 확인 못 함";
+  if (p.kind === "softener") return l.quote ? `뒷면: ${l.quote}` : "뒷면에 옷감을 가리는 말 없음";
+  if (p.role === "wool_ok") return "울과 섬세한 옷에 쓰라고 만든 중성세제";
+  const ban = ["wool", "silk", "neutral_only"].some((b) => (l.bans || []).includes(b));
+  return ban ? "뒷면에 울, 실크, 중성세제 전용 옷 금지 문구 있음" : "뒷면에 울, 실크 이야기 없음";
+}
+function option(p, row, cur) {
+  const meta = row ? (row.latest ? `이번 주 답 ${row.latest}개` : `4주간 답 ${row.mentions}개`) : "";
+  return `<li><button type="button" class="popt" data-pick="${p.id}" aria-pressed="${cur === p.id}"><span class="popt__n">${esc(p.name)}</span><span class="popt__m">${meta}</span><span class="popt__s">${esc(labelLine(p))}</span></button></li>`;
+}
+function drawPicker() {
+  const q = norm($("#picker-q").value), kind = pickKind, cur = kind === "detergent" ? state.detergent : state.softener;
+  const rows = kind === "detergent" ? maps.dets : maps.softs;
+  const all = app.products.filter((p) => p.kind === kind && (!q || norm([p.name, p.maker, ...(p.aliases || [])].join(" ")).includes(q)));
+  const by = (f) => all.filter(f).sort((a, b) => (rows.get(b.id)?.latest || 0) - (rows.get(a.id)?.latest || 0) || (rows.get(b.id)?.mentions || 0) - (rows.get(a.id)?.mentions || 0));
+  const week = by((p) => rows.get(p.id)?.latest > 0), month = by((p) => rows.has(p.id) && !rows.get(p.id).latest), rest = by((p) => !rows.has(p.id));
+  const group = (title, note, list) => list.length ? `<h3>${title}<small>${note}</small></h3><ul>${list.map((p) => option(p, rows.get(p.id), cur)).join("")}</ul>` : "";
+  let html = "";
+  if (kind === "softener" && !q) html += `<ul><li><button type="button" class="popt" data-pick="" aria-pressed="${!cur}"><span class="popt__n">유연제 넣지 않음</span><span class="popt__m"></span><span class="popt__s">유연제 칸을 비워 둡니다.</span></button></li></ul>`;
+  html += group(`이번 주 AI 답에 나온 ${kind === "detergent" ? "세제" : "유연제"}`, `${weekText(app.meta.week)}${app.meta.sample ? ", 견본 데이터" : ", 출처 GenRank.com"}. 답에 많이 나온 순서이고 품질 순위가 아닙니다.`, week);
+  html += group("지난 4주 답에 나온 이름", "이번 주 답에는 없었습니다.", month);
+  html += group("그 밖에 뒷면을 찾아본 제품", "AI 답에는 나오지 않았습니다.", rest);
+  if (!all.length) html += `<p class="notice">"${esc($("#picker-q").value)}"에 맞는 이름이 없습니다.${kind === "detergent" ? " 아래에서 뒷면을 직접 읽어 주세요." : ""}</p>`;
+  if (kind === "detergent") html += `<div class="own"><h3>목록에 없어요, 뒷면을 직접 읽을게요</h3><p class="fine">세제 통 뒷면의 "사용상 주의사항"이나 "사용할 수 없는 것" 칸을 보고 하나를 고르세요.</p><ul>${OWN_CHOICES.map(([id, t, s]) => `<li><button type="button" class="popt" data-pick="${id}" aria-pressed="${cur === id}"><span class="popt__n">${esc(t)}</span><span class="popt__m"></span><span class="popt__s">${esc(s)}</span></button></li>`).join("")}</ul></div>`;
+  $("#picker-list").innerHTML = html;
+}
+function openPicker(kind, from) {
+  if (!picker?.showModal) return;
+  pickKind = kind; opener = from;
+  say($("#picker-h"), kind === "detergent" ? "우리 집 세제" : "우리 집 유연제");
+  $("#picker-q").value = "";
+  if (maps) drawPicker(); else $("#picker-list").innerHTML = `<p class="notice">목록을 아직 받지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>`;
+  picker.showModal();
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openPicker(b.dataset.open, b); });
+$("#picker-q")?.addEventListener("input", () => maps && drawPicker());
+$("#picker-list")?.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-pick]"); if (!b || !maps) return;
+  if (pickKind === "detergent") state.detergent = b.dataset.pick || null; else state.softener = b.dataset.pick || null;
+  picker.close(); render();
+});
+picker?.addEventListener("close", () => opener?.focus());
+
+/* ---------- 쪽지 그림 ---------- */
+function wrapText(c, text, max) {
+  const out = []; let line = "";
+  for (const word of String(text).split(" ")) {
+    const t = line ? line + " " + word : word;
+    if (c.measureText(t).width > max && line) { out.push(line); line = word; } else line = t;
+  }
+  if (line) out.push(line);
+  return out;
+}
+async function drawNote() {
+  const det = productOf(state.detergent);
+  const [head, ...rows] = loadsText(result, det);
+  const W = 1080, P = 72, F = '"IBM Plex Sans KR", sans-serif';
+  const all = [head, det?.name, ...rows.flatMap((r) => [r.when, r.title, r.items, r.line])].join(" ");
+  try { await Promise.all([document.fonts.load(`700 40px ${F}`, all), document.fonts.load(`400 40px ${F}`, all)]); } catch { /* 글꼴을 못 받아도 그린다 */ }
+  const cv = document.createElement("canvas"), c = cv.getContext("2d");
+  const plan = (draw) => {
+    let y = 150;
+    c.font = `700 34px ${F}`; if (draw) c.fillText("울 빼고  세탁기 문에 붙이는 쪽지", P, y); y += 70;
+    c.font = `700 68px ${F}`; for (const l of wrapText(c, head, W - P * 2)) { if (draw) c.fillText(l, P, y + 50); y += 88; }
+    y += 14; c.font = `400 34px ${F}`; for (const l of wrapText(c, `세제: ${det ? det.name : "고르지 않음"}`, W - P * 2)) { if (draw) c.fillText(l, P, y + 30); y += 48; }
+    y += 26;
+    for (const r of rows) {
+      if (draw) { c.fillRect(P, y, W - P * 2, 3); }
+      y += 34; c.font = `700 30px ${F}`;
+      const tw = c.measureText(r.when).width + 32;
+      if (draw) { c.fillRect(P, y, tw, 50); c.fillStyle = "#fff"; c.fillText(r.when, P + 16, y + 36); c.fillStyle = "#000"; }
+      c.font = `700 46px ${F}`; if (draw) c.fillText(r.title, P + tw + 22, y + 40); y += 84;
+      c.font = `700 36px ${F}`; for (const l of wrapText(c, r.items, W - P * 2)) { if (draw) c.fillText(l, P, y + 30); y += 50; }
+      c.font = `400 34px ${F}`; for (const l of wrapText(c, r.line, W - P * 2)) { if (draw) c.fillText(l, P, y + 30); y += 48; }
+      y += 26;
+    }
+    if (draw) c.fillRect(P, y, W - P * 2, 3);
+    y += 54; c.font = `400 26px ${F}`; if (draw) c.fillText("근거는 세제 뒷면과 옷 라벨. 옷 무게와 시간은 추정입니다.", P, y); y += 90;
+    return y;
+  };
+  const H = plan(false);
+  cv.width = W; cv.height = H;
+  c.fillStyle = "#fdfdfc"; c.fillRect(0, 0, W, H);
+  c.strokeStyle = "rgba(0,0,0,.035)"; c.lineWidth = 2; for (let y = 0; y < H; y += 6) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  c.strokeStyle = "#000"; c.lineWidth = 4; c.setLineDash([16, 12]); c.beginPath(); c.moveTo(0, 54); c.lineTo(W, 54); c.moveTo(0, H - 40); c.lineTo(W, H - 40); c.stroke(); c.setLineDash([]);
+  c.fillStyle = "#000"; c.textBaseline = "alphabetic";
+  plan(true);
+  return new Promise((ok) => cv.toBlob(ok, "image/png"));
+}
+function download(blob, name) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$("#note")?.addEventListener("click", async () => {
+  if (!result) return say($("#note-msg"), "목록을 받은 뒤에 저장할 수 있습니다.");
+  if (!result.loads.length) return say($("#note-msg"), "바구니가 비어 있어 쪽지에 적을 것이 없습니다.");
+  say($("#note-msg"), "쪽지를 그리는 중입니다.");
+  try { const blob = await drawNote(); if (!blob) throw 0; download(blob, "울빼고-쪽지.png"); say($("#note-msg"), "쪽지 그림을 저장했습니다."); }
+  catch { say($("#note-msg"), "그림을 만들지 못했습니다. 화면을 갈무리해 주세요."); }
+});
+
+/* ---------- 보내기 ---------- */
+const shareUrl = () => `${location.origin}${boot.base}/?${encodeBasket({ garments: state.basket, detergent: state.detergent, softener: state.softener, compact: state.compact })}`;
+$("#share")?.addEventListener("click", async () => {
+  const url = shareUrl(), text = result ? result.headline : "빨래 나누기";
+  const box = $("#share-url"); box.hidden = true;
+  if (navigator.share) {
+    try { await navigator.share({ title: "울 빼고", text, url }); say($("#share-msg"), "보냈습니다."); return; }
+    catch (e) { if (e?.name === "AbortError") return say($("#share-msg"), "보내기를 그만두었습니다."); }
+  }
+  try { await navigator.clipboard.writeText(url); say($("#share-msg"), "바구니 주소를 복사했습니다. 메신저에 붙여 넣으세요."); }
+  catch { box.hidden = false; box.value = url; box.focus(); box.select(); say($("#share-msg"), "이 브라우저에는 공유와 복사 기능이 없습니다. 아래 주소를 직접 복사하세요."); }
+});
+
+/* ---------- 꺼낼 시간 알림 ---------- */
+function syncMinutes(first) {
+  if (first && result) { const l = result.loads.find((x) => x.now); if (l?.minutes) minutes = l.minutes; }
+  say($("#min-out"), `${minutes}분`);
+  for (const b of $$("[data-min]")) b.setAttribute("aria-pressed", String(Number(b.dataset.min) === minutes));
+}
+document.addEventListener("click", (e) => {
+  const m = e.target.closest("[data-min]"), s = e.target.closest("[data-step]");
+  if (m) minutes = Number(m.dataset.min); else if (s) minutes = Math.max(5, Math.min(240, minutes + Number(s.dataset.step))); else return;
+  syncMinutes(false);
+});
+$("#ics")?.addEventListener("click", () => {
+  const l = result?.loads.find((x) => x.now);
+  const ics = pickupIcs({ minutes, title: `세탁기에서 빨래 꺼내기${l ? ` (${l.title})` : ""}` });
+  download(new Blob([ics], { type: "text/calendar;charset=utf-8" }), "꺼낼-시간.ics");
+  const at = new Date(Date.now() + minutes * 60000);
+  say($("#ics-msg"), `${at.getHours()}시 ${String(at.getMinutes()).padStart(2, "0")}분 알림 파일을 받았습니다. 파일을 열어 달력에 넣으세요.`);
+});
+
+/* ---------- 라벨 돋보기 ---------- */
+const loupe = $("#loupe"), video = $("#loupe-video"), img = $("#loupe-img"), view = $("#loupe-view");
+let stream = null;
+const stopCam = () => { stream?.getTracks().forEach((t) => t.stop()); stream = null; if (video) video.srcObject = null; };
+async function startCam() {
+  notice("#loupe-msg", "");
+  img.hidden = true; video.hidden = false;
+  if (!navigator.mediaDevices?.getUserMedia) return notice("#loupe-msg", "이 브라우저에서는 카메라를 바로 쓸 수 없습니다. \"사진으로 보기\"로 라벨 사진을 찍어 올리면 같은 방법으로 키워 봅니다.");
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 } }, audio: false });
+    video.srcObject = stream; await video.play();
+  } catch (e) {
+    video.hidden = true;
+    notice("#loupe-msg", e?.name === "NotAllowedError" || e?.name === "SecurityError"
+      ? "카메라 사용이 거부되었습니다. 브라우저 주소창의 사이트 설정에서 카메라를 허용한 뒤 다시 열거나, \"사진으로 보기\"로 라벨 사진을 올리세요."
+      : "카메라를 찾지 못했습니다. \"사진으로 보기\"로 라벨 사진을 올리세요.");
+  }
+}
+$("#loupe-open")?.addEventListener("click", () => { if (!loupe?.showModal) return; loupe.showModal(); view.style.setProperty("--zoom", $("#loupe-zoom").value); startCam(); });
+loupe?.addEventListener("close", () => { stopCam(); $("#loupe-open")?.focus(); });
+$("#loupe-zoom")?.addEventListener("input", (e) => view.style.setProperty("--zoom", e.target.value));
+$("#loupe-hc")?.addEventListener("change", (e) => view.classList.toggle("is-hc", e.target.checked));
+$("#loupe-freeze")?.addEventListener("click", (e) => {
+  if (video.hidden || !stream) return;
+  const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  e.currentTarget.setAttribute("aria-pressed", String(on)); say(e.currentTarget, on ? "다시 움직이기" : "화면 멈추기");
+  if (on) video.pause(); else video.play();
+});
+$("#loupe-file")?.addEventListener("change", (e) => {
+  const f = e.target.files?.[0]; if (!f) return;
+  stopCam(); video.hidden = true; img.hidden = false; img.src = URL.createObjectURL(f);
+  notice("#loupe-msg", "올린 사진을 보여 드립니다. 사진은 이 기기 안에만 있습니다.");
+});
+
+/* ---------- AI 답 벽 ---------- */
+$("#answers")?.addEventListener("click", (e) => {
+  const b = e.target.closest(".wl[data-q]"); if (!b) return;
+  for (const x of $$('.wl[aria-pressed="true"]')) x.removeAttribute("aria-pressed");
+  b.setAttribute("aria-pressed", "true");
+  const d = b.dataset, on = b.classList.contains("wl--on");
+  $("#wall-detail").innerHTML = `<div class="wd"><b>${esc(d.model)}, ${weekText(d.week)}</b><span>질문: "${esc(d.qt)}"</span>
+<q>${on ? (d.quote ? `<mark>${esc(d.quote)}</mark>` : "울이나 중성세제를 말했습니다.") : "울, 실크, 중성세제 이야기 없이 세제 이름만 불렀습니다."}</q>
+<span>이 답이 부른 이름: ${esc(d.names || "없음")}</span><br>
+<a href="https://www.genrank.com/ko-kr/q/${esc(d.q)}" rel="noopener" target="_blank">${boot.sample ? "GenRank.com의 이 질문 쪽 (지금 화면은 견본 데이터)" : "출처 GenRank.com, 이 질문 쪽"}</a><a href="${boot.base}/ask/${esc(d.q)}/">같은 질문의 답 모두 보기</a></div>`;
+});
+
+if (boot.data) load();
