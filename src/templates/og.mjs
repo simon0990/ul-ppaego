@@ -39,7 +39,7 @@ export function ogSvg(og, ctx) {
     const row2 = n > 2 && i >= cols;
     return `${row2 ? "" : `<rect x="${cx - 9}" y="${y - 20}" width="18" height="44" rx="4" fill="${i === 0 ? "#FFD60A" : "#fff"}" stroke="#000" stroke-width="2.500"/>`}<g transform="translate(${cx - size / 2},${y}) scale(${size / 120})">${flatInline(id, 1.5 * 120 / size + 0.6)}</g>`;
   }).join("");
-  let y = 190;
+  let y = 214;
   const titleSvg = title.map((l) => { const t = `<text x="96" y="${y}" font-size="62" font-weight="700">${esc(l)}</text>`; y += 76; return t; }).join("");
   y += 4;
   const mark = og.warn ? body.map((l, i) => `<rect x="90" y="${y - 30 + i * 44}" width="${Math.min(660, [...l].reduce((a, c) => a + widthOf(c), 0) * 30 + 14)}" height="40" fill="#FFD60A"/>`).join("") : "";
@@ -50,7 +50,7 @@ export function ogSvg(og, ctx) {
 <path d="M-10 78Q600 112 1210 78" stroke="#000" stroke-width="3" fill="none"/>
 <rect x="56" y="64" width="724" height="510" fill="#FDFDFC" stroke="#000" stroke-width="2.500"/>
 <path d="M56 96H780M56 542H780" stroke="#000" stroke-width="2" stroke-dasharray="9 7" fill="none"/>
-<text x="96" y="130" font-size="26" font-weight="700">${esc(clean(og.kicker || "울 빼고"))}</text>
+<text x="96" y="136" font-size="26" font-weight="700">${esc(clean(og.kicker || "울 빼고"))}</text>
 ${titleSvg}${mark}${bodySvg}
 <text x="96" y="526" font-size="22" font-weight="400">울 빼고  세탁기 돌리기 전에 빼야 할 옷  ${sample}</text>
 ${hung}

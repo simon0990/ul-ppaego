@@ -89,7 +89,8 @@ export function washPage(ctx, g) {
   const byId = new Map(ctx.products.map((p) => [p.id, p]));
   const named = ctx.insights.detergents.filter((d) => d.id).map((d) => ({ d, p: byId.get(d.id), m: matchDetergent(g, byId.get(d.id)) }));
   const group = (st) => named.filter((x) => x.m.status === st);
-  const list = (xs) => xs.length ? `<ul class="plain">${xs.map(({ d, p, m }) => `<li><a href="${base}/detergent/${p.id}/">${esc(p.name)}</a> <small>${m.side === "detergent" || m.side === "both" ? "뒷면이 금지" : m.side === "garment" ? "옷 쪽이 금지" : ""} 답 ${d.mentions}개에 나옴</small></li>`).join("")}</ul>` : `<p class="fine">해당하는 세제가 없습니다.</p>`;
+  const item = ({ d, p, m }) => `<li><a href="${base}/detergent/${p.id}/">${esc(p.name)}</a> <small>${m.side === "detergent" || m.side === "both" ? "뒷면이 금지" : m.side === "garment" ? "옷 쪽이 금지" : ""} 답 ${d.mentions}개에 나옴</small></li>`;
+  const list = (xs) => xs.length ? `<ul class="plain">${xs.slice(0, 6).map(item).join("")}</ul>${xs.length > 6 ? `<details class="more"><summary>나머지 ${xs.length - 6}가지</summary><ul class="plain">${xs.slice(6).map(item).join("")}</ul></details>` : ""}` : `<p class="fine">해당하는 세제가 없습니다.</p>`;
   const woolOk = ctx.products.filter((p) => p.role === "wool_ok");
   const brands = ctx.brandCare.filter((b) => b.garment === g.id);
   const q = ctx.questions.clothes.find((x) => x.garment === g.id);

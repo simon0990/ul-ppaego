@@ -65,7 +65,7 @@ function start() {
   } else if (saved?.basket) {
     const d = decodeBasket("?" + encodeBasket({ garments: saved.basket, detergent: saved.detergent, softener: saved.softener, compact: saved.compact }), valid);
     state.basket = d.garments; state.detergent = d.detergent; state.softener = d.softener; state.compact = d.compact;
-    memo.push(`지난번 바구니를 다시 담았습니다.${d.detergent ? ` 우리 집 세제는 ${esc(productOf(d.detergent).name)}.` : ""}`);
+    memo.push(`지난번 바구니를 다시 담았습니다.${d.detergent ? (OWN[d.detergent] ? " 세제는 직접 읽어 주신 뒷면 기준입니다." : ` 우리 집 세제는 ${esc(productOf(d.detergent).name)}.`) : ""}`);
   }
   if (saved?.week && app.meta.week && app.meta.week > saved.week) {
     const seen = new Set(saved.seen || []);
@@ -111,15 +111,16 @@ function render({ first = false, from = null } = {}) {
   say($("#pick-det"), det ? det.name : "고르지 않음");
   say($("#pick-soft"), soft ? soft.name : "넣지 않음");
   const row = maps.dets.get(state.detergent);
-  $("#det-credit").innerHTML = row ? `<p class="det-why">이번 주 AI 답 ${row.latest}개, 지난 4주 답 ${row.mentions}개가 이 세제를 불렀습니다. 많이 불렸다고 품질이나 판매 순위가 높다는 뜻은 아닙니다.</p>` + creditHtml({
+  $("#det-credit").innerHTML = row ? `<p class="det-why">이번 주 AI 답 ${row.latest}개, 지난 4주 답 ${row.mentions}개가 이 세제를 불렀습니다.</p>` + creditHtml({
     sample: app.meta.sample, week: app.meta.week,
     links: [...row.questions.map((s) => ({ href: `https://www.genrank.com/ko-kr/q/${s}`, text: `질문 "${boot.questions?.[s] || s}"` })), ...(row.entitySlug ? [{ href: `https://www.genrank.com/ko-kr/e/${row.entitySlug}`, text: `이름 "${row.name}"` }] : []), { href: `https://www.genrank.com/ko-kr/c/${boot.category}`, text: "세제·청소 카테고리" }],
   }) : det && !det.own ? `<p class="det-why">지난 4주 AI 답에는 이 세제 이름이 나오지 않았습니다.</p>` : "";
   syncRack();
   syncBrands();
   syncMinutes(first);
-  if (!first || /[?&](b|d|s)=/.test(location.search)) save();
-  else if (!store.read()) save();
+  // 받은 주소로 열었을 때는 내 바구니를 덮어쓰지 않는다. 내가 손을 대면 그때부터 저장한다.
+  if (first && /[?&](b|d|s)=/.test(location.search)) { const old = store.read(); if (old) store.write({ ...old, week: app.meta.week, seen: app.detergents.filter((d) => d.mentions > 0).map((d) => d.key) }); }
+  else save();
 }
 
 function save() {

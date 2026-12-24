@@ -12,7 +12,7 @@ export function stageModel(result) {
     const st = it.match.status;
     const base = { key: it.garment.id, id: it.garment.id, name: shortName(it.garment), qty: it.qty };
     if (st === "shop") hung.push({ ...base, tag: "세탁소로", warn: true });
-    else if (st === "stop") hung.push({ ...base, tag: it.match.side === "garment" ? "옷 안내가 금지" : "세제 뒷면이 금지", warn: true });
+    else if (st === "stop") hung.push({ ...base, tag: it.match.side === "garment" ? "옷 안내가 금지" : "뒷면이 금지", warn: true });
     else if (!load.now) hung.push({ ...base, tag: load.id === "wool" ? "손으로" : "모아 두기", warn: false });
     else pile.push({ ...base, check: st === "check" });
   }
@@ -54,7 +54,7 @@ function pegAndTag(p) {
   const cx = p.x + p.size / 2, top = p.y;
   const peg = `<rect class="peg${p.warn ? " peg--warn" : ""}" x="${(cx - 4).toFixed(1)}" y="${(top - 6).toFixed(1)}" width="8" height="19" rx="2"/><path class="pegline" d="M${(cx - 4).toFixed(1)} ${(top + 3).toFixed(1)}h8"/>`;
   if (!p.showTag) return `<g class="tagg" data-for="${p.key}">${peg}</g>`;
-  const w = Math.max(52, Math.max(p.name.length, p.tag.length) * 10.5 + 14), x = cx - w / 2, y = top + p.size - 13;
+  const w = Math.max(50, Math.max(p.name.length * 10.6, p.tag.length * 8.8) + 14), x = cx - w / 2, y = top + p.size - 13;
   return `<g class="tagg" data-for="${p.key}">${peg}<rect class="tag${p.warn ? " tag--warn" : ""}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="31" rx="1.5"/><text class="tag-n" x="${cx.toFixed(1)}" y="${(y + 12.500).toFixed(1)}" text-anchor="middle">${esc(p.name)}</text><text class="tag-t" x="${cx.toFixed(1)}" y="${(y + 25).toFixed(1)}" text-anchor="middle">${esc(p.tag)}</text></g>`;
 }
 
