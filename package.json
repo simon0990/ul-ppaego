@@ -12,6 +12,7 @@
     "sample": "node scripts/sample.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.mjs",
+    "submission": "node scripts/submission.mjs",
     "serve": "node scripts/serve.mjs"
   },
   "license": "MIT",

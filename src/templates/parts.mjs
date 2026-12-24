@@ -38,7 +38,10 @@ export const DRYER = { no: "쓰지 않음", low: "저온만", ok: "써도 됨" }
 
 /** 이번 주 AI 답에 가장 많이 나온, 라벨과 이어진 세제. */
 export function topDetergent(ctx) {
-  const rows = ctx.insights.detergents.filter((d) => d.id);
+  // 첫 화면은 뒷면을 읽은 세제로 연다. 읽은 것이 하나도 없을 때만 확인 못 한 세제가 나온다.
+  const matched = ctx.insights.detergents.filter((d) => d.id);
+  const readable = matched.filter((d) => ctx.products.find((p) => p.id === d.id).label.status !== "not_found");
+  const rows = readable.length ? readable : matched;
   const best = [...rows].sort((a, b) => b.latest - a.latest || b.mentions - a.mentions)[0];
   return best ? { row: best, product: ctx.products.find((p) => p.id === best.id) } : { row: null, product: null };
 }
