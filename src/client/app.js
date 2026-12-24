@@ -1,7 +1,7 @@
 // 울 빼고: 브라우저 쪽. 세제와 옷을 고르면 규칙(engine.mjs)을 불러 답을 다시 쓴다.
 // 첫 HTML에 답이 이미 있어서, 목록(app.json)을 못 받아도 화면은 남는다.
 import { matchDetergent, encodeBasket, decodeBasket } from "./engine.mjs";
-import { answer } from "./answer.js";
+import { answer, message } from "./answer.js";
 import { answerHtml, sheetHtml, esc, OWN } from "./render.js";
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -68,8 +68,8 @@ function toggle(id) {
 /* 세제 고르기: AI가 자주 말한 세제가 위에 온다 */
 const squash = (s) => s.toLowerCase().replace(/\s/g, "");
 function shelf() {
-  const q = squash($("#find").value), rank = new Map(app.often.map((id, i) => [id, i]));
-  const list = app.detergents.filter((d) => !q || [d.short, d.name, ...(d.aliases || [])].some((n) => squash(n).includes(q))).sort((a, b) => (rank.get(a.id) ?? 999) - (rank.get(b.id) ?? 999) || a.short.localeCompare(b.short, "ko"));
+  const q = squash($("#find").value), rank = new Map(app.rows.map((r, i) => [r.id, i])), near = (d) => { const n = squash(d.short); return !q ? 0 : n.startsWith(q) ? 0 : n.includes(q) ? 1 : 2; };
+  const list = app.detergents.filter((d) => !q || [d.short, d.name, ...(d.aliases || [])].some((n) => squash(n).includes(q))).sort((a, b) => near(a) - near(b) || (rank.get(a.id) ?? 999) - (rank.get(b.id) ?? 999) || a.short.localeCompare(b.short, "ko"));
   $("#list").innerHTML = list.map((d) => `<li><button type="button" data-d="${d.id}"${d.id === state.detergent ? ' aria-current="true"' : ""}>${esc(d.short)}</button></li>`).join("") || `<li>그런 이름은 없어요.</li>`;
 }
 
@@ -80,12 +80,12 @@ document.addEventListener("click", async (e) => {
   if (!t) { if (e.target.matches("dialog")) e.target.close(); return; }
   if (t.dataset.g) return toggle(t.dataset.g);
   if ("close" in t.dataset) return t.closest("dialog").close();
-  if (!app) return;
+  if (!app) { if (t.id === "how") return; if ($("#net").hidden) net("세제 목록을 받고 있어요. 잠깐만요."); return; }
   if (t.dataset.d) { state.detergent = t.dataset.d; save(); render(); return $("#shelf").close(); }
   if (t.id === "det") { $("#find").value = ""; shelf(); show("#shelf"); }
-  if (t.id === "how") { e.preventDefault(); $("#sheet-in").innerHTML = sheetHtml(now, boot.base); show("#sheet"); }
+  if (t.id === "how") { e.preventDefault(); $("#sheet-in").innerHTML = sheetHtml(now, app.d.get(state.detergent), { ...app, row: app.rows.find((r) => r.id === state.detergent) }, boot.base); show("#sheet"); }
   if (t.id === "send") {
-    const link = `${location.origin}${location.pathname}?${encodeBasket(state)}`, text = `${now.title.join(" ")}. ${now.why}`.trim();
+    const link = `${location.origin}${location.pathname}?${encodeBasket(state)}`, text = message(now);
     try { if (navigator.share) await navigator.share({ text, url: link }); else { await navigator.clipboard.writeText(`${text}\n${link}`); t.textContent = "복사했어요. 붙여 넣으세요"; } }
     catch (err) { if (err.name !== "AbortError") t.textContent = "여기서는 못 보내요"; }
   }

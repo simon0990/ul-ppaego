@@ -33,18 +33,23 @@ export function answer(items, det) {
   const out = marked.filter((i) => i.kind).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)), rest = marked.filter((i) => !i.kind);
 
   if (!out.length) {
-    if (rest.some((i) => i.match.status === "check" && !i.match.side)) return plain("ok", ["돌려도", "될 것 같아요"], "그런데 이 세제 뒷면은 아직 못 읽었어요. 통에서 ‘사용할 수 없는 것’만 한번 봐 주세요.");
+    if (rest.some((i) => i.match.status === "check" && !i.match.side)) return plain("ok", ["돌려도", "될 것 같아요"], det.own ? "보통 옷은 괜찮아요. 울이나 실크가 섞였는지만 봐 주세요." : "그런데 이 세제 뒷면은 아직 못 읽었어요. 통에서 ‘사용할 수 없는 것’만 한번 봐 주세요.");
     const temp = Math.min(...rest.map((i) => i.garment.care.max_temp)), soft = rest.some((i) => i.garment.care.wash !== "normal");
-    return plain("ok", [rest.length > 1 ? "다 같이" : "네,", "돌려도 돼요"], `${temp}도 아래, ${soft ? "약한" : "평소"} 코스로 돌리면 돼요.`);
+    return plain("ok", [rest.length > 1 ? "다 같이" : "네,", "돌려도 돼요"], `${temp}도 이하, ${soft ? "약한" : "평소"} 코스로 돌리면 돼요.`);
   }
+  for (const i of out) i.why = say(i, det);
   const [first] = out, name = first.garment.say, n = out.length;
   const button = n > 1 ? "뺀 옷 빠는 법" : first.kind === "shop" ? `${eun(name)} 어떻게 해요?` : `${name} 빠는 법`;
   if (rest.length) {
-    const title = n > 2 ? [`분홍색 ${COUNT[n]} 벌만`, "빼고 돌리세요"] : n > 1 ? [`${josa(name, "이랑", "랑")} ${out[1].garment.say}만`, "빼고 돌리세요"] : [`${name}만 빼고`, "돌리세요"];
-    return { mood: "pinch", title, why: say(first, det), out, button };
+    const title = n > 2 ? [`표시한 ${COUNT[n]} 벌만`, "빼고 돌리세요"] : n > 1 ? [`${josa(name, "이랑", "랑")} ${out[1].garment.say}만`, "빼고 돌리세요"] : [`${name}만 빼고`, "돌리세요"];
+    return { mood: "pinch", title, why: first.why, out, button };
   }
-  if (n > 1) return { mood: "pinch", title: ["다 따로", "빨아야 해요"], why: say(first, det), out, button };
+  if (n > 1) return { mood: "pinch", title: ["다 따로", "빨아야 해요"], why: first.why, out, button };
   if (first.kind === "shop") return { mood: "pinch", title: [eun(name), "세탁소로 보내세요"], why: "물에 넣으면 줄어들 수 있어요.", out, button };
   if (first.kind === "hand") return { mood: "pinch", title: [eun(name), "손으로 빠세요"], why: "세제는 이거 써도 돼요.", out, button };
-  return { mood: "pinch", title: ["이 세제로는", "빨지 마세요"], why: say(first, det), out, button };
+  if (first.kind === "check") return { mood: "pinch", title: ["통 뒷면을", "한번 봐 주세요"], why: first.why, out, button };
+  return { mood: "pinch", title: ["이 세제로는", "빨지 마세요"], why: first.why, out, button };
 }
+
+/** 친구한테 보내는 글. 그림이 안 보이니 옷 이름을 다 적는다. */
+export const message = (a) => { const names = a.out.map((i) => i.garment.say); return `${names.length > 2 && a.title[0].startsWith("표시한") ? `${names.join(", ")}만 빼고 돌리세요` : a.title.join(" ")}. ${a.why}`.trim(); };

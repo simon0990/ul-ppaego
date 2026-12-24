@@ -17,7 +17,8 @@ for (const dir of ["fonts", "icons"]) { const d = path.join(ROOT, "src", dir); i
 
 // 브라우저가 답을 다시 쓰는 데 필요한 것만 담는다.
 const keep = (o, ...keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
-const app = { often: ctx.insights.detergents.map((r) => r.id).filter(Boolean), // AI가 자주 말한 순서
+const { week, weeks, stats } = ctx.insights;
+const app = { sample: ctx.sample, week, weeks: weeks.length, total: stats.detergentAnswers, rows: ctx.insights.detergents.filter((r) => r.id).map((r) => keep(r, "id", "mentions", "told")), // AI가 자주 말한 순서
   garments: ctx.garments.filter((g) => ON_HOME.includes(g.id)).map((g) => keep(g, "id", "say", "how", "alone", "traits", "care")),
   detergents: ctx.detergents.map((d) => ({ ...keep(d, "id", "name", "short", "aliases", "role", "form"), label: keep(d.label, "status", "bans", "allows", "quote", "ph", "protease", "source") })) };
 out("data/app.json", JSON.stringify(app));

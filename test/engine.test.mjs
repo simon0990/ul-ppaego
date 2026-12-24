@@ -24,7 +24,7 @@ test("한마디 답", () => {
   assert.equal(title(["knit", "sweat", "sportstee"], "persil-disc"), "울 니트만 빼고 돌리세요");
   assert.equal(ask(["knit", "sweat"], "persil-disc").why, "퍼실 디스크 뒷면에 울에는 쓰지 말라고 적혀 있어요.");
   assert.equal(title(["knit", "leggings", "towel"], "persil-disc"), "울 니트랑 레깅스만 빼고 돌리세요");
-  assert.equal(title(["knit", "leggings", "silk", "towel"], "persil-disc"), "분홍색 세 벌만 빼고 돌리세요");
+  assert.equal(title(["knit", "leggings", "silk", "towel"], "persil-disc"), "표시한 세 벌만 빼고 돌리세요");
   assert.equal(title(["towel", "sweat"], "persil-disc"), "다 같이 돌려도 돼요");
   assert.equal(title(["towel"], "persil-disc"), "네, 돌려도 돼요");
   assert.equal(title(["knit"], "persil-disc"), "이 세제로는 빨지 마세요");
@@ -34,7 +34,7 @@ test("한마디 답", () => {
   assert.equal(title([], "persil-disc"), "빨 옷을 눌러 보세요");
 });
 test("청바지와 속옷은 다른 옷이랑 있을 때만 따로 뺀다", () => { for (const id of ["jeans", "underwear"]) { assert.equal(ask([id, "sweat"], "persil-disc").out[0].garment.id, id); assert.equal(ask([id], "persil-disc").out.length, 0); } });
-test("다 같이 돌릴 때는 가장 약한 옷에 맞춘 온도와 코스를 말한다", () => { assert.match(ask(["towel", "sweat"], "persil-disc").why, /40도 아래, 평소/); assert.match(ask(["towel", "fleece"], "persil-disc").why, /30도 아래, 약한/); });
+test("다 같이 돌릴 때는 가장 약한 옷에 맞춘 온도와 코스를 말한다", () => { assert.match(ask(["towel", "sweat"], "persil-disc").why, /40도 이하, 평소/); assert.match(ask(["towel", "fleece"], "persil-disc").why, /30도 이하, 약한/); });
 test("통 뒷면을 보고 직접 고른 세제도 답한다", () => { assert.match(ask(["knit", "towel"], "own-ban").why, /^우리 집 세제 뒷면에 울에는/); assert.equal(title(["knit", "towel"], "own-neutral"), "울 니트만 빼고 돌리세요"); assert.equal(title(["towel"], "own-unknown"), "돌려도 될 것 같아요"); });
 test("조사", () => { assert.equal(josa("수건", "은", "는"), "수건은"); assert.equal(josa("코트", "은", "는"), "코트는"); });
 
