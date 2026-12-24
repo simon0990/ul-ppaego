@@ -33,6 +33,8 @@ test("문서 모양의 가짜 API에서 받아 저장하고, 한 질문이 실�
     assert.equal(auth, "Bearer grk_test"); assert.ok(!(stdout + stderr).includes("grk_test"));
     const one = JSON.parse(await fs.readFile(path.join(dir, "home-cleaning-best-laundry-detergent.json")));
     assert.equal(one.answers.length, 3); assert.equal(one.answers[0].week_start, "2026-12-20"); assert.equal(one.answers[0].model_name, "ChatGPT");
+    assert.ok(one.answers.every((a) => !("text" in a)), "답 전문은 저장하지 않는다"); assert.equal(one.answers[0].wool, true); assert.equal(one.answers[0].quote, "울이나 실크는 피하세요.");
+    const abouts = (await Promise.all((await fs.readdir(dir)).filter((f) => f !== "meta.json").map(async (f) => JSON.parse(await fs.readFile(path.join(dir, f)))))).flatMap((x) => x.answers).filter((a) => a.about); assert.equal(abouts.length, 1, "이름을 두고 한 말은 화면에 나오는 하나만 남긴다");
     const meta = JSON.parse(await fs.readFile(path.join(dir, "meta.json"))); assert.equal(meta.source, "live"); assert.deepEqual(meta.failed, ["home-cleaning-best-fabric-softener"]);
     const before = seen.length;
     await run(process.execPath, [new URL("../scripts/sync.mjs", import.meta.url).pathname], { env: { ...process.env, GENRANK_API_KEY: "grk_test", GENRANK_API_BASE: `http://localhost:${server.address().port}`, SYNC_DIR: dir, SYNC_PAUSE_MS: "0" } });

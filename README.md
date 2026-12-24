@@ -42,7 +42,13 @@ GitHub에서는 저장소의 Settings > Secrets and variables > Actions 에 `GEN
 | `GET /api/v2/questions/{slug}/results?language=ko` | 이번 주 AI 답 원문과 답에 나온 이름. 첫 화면의 세제, 세제별 언급 수, 답 벽 |
 | `GET /api/v2/questions/{slug}/results?language=ko&week=YYYY-MM-DD` | 지난 3주 답. 한 번 받은 주는 저장해 두고 다시 받지 않습니다 |
 
-질문 17개를 씁니다([data/questions.json](data/questions.json)). 세제 3개, 섬유유연제 1개, 니트·울코트·패딩·플리스·바람막이·레깅스·운동 티셔츠·맨투맨·린넨 셔츠·와이셔츠·청바지·언더웨어 13개입니다. 받은 답은 `data/genrank/` 에 저장하고, 새 주가 측정되면 갱신합니다.
+질문 17개를 씁니다([data/questions.json](data/questions.json)). 세제 3개, 섬유유연제 1개, 니트·울코트·패딩·플리스·바람막이·레깅스·운동 티셔츠·맨투맨·린넨 셔츠·와이셔츠·청바지·언더웨어 13개입니다. 새 주가 측정되면 갱신합니다.
+
+### 저장하는 것과 저장하지 않는 것
+
+- `data/genrank/` 에는 답마다 부른 이름, 울·중성세제·세탁 이야기를 했는지, 화면에 보이는 짧은 인용만 4주치 저장합니다.
+- 답 전문은 저장소에도 화면에도 싣지 않습니다. 전문은 GenRank.com의 질문 쪽으로 이어 줍니다. GenRank.com [이용약관](https://www.genrank.com/terms) 3조가 지수의 전부나 상당한 부분을 다시 제공하지 말라고 하기 때문입니다.
+- 답의 수는 GenRank.com이 발표한 결과가 아니라 울 빼고가 그 답을 읽고 센 것입니다.
 
 ## 함께 엮은 자료
 

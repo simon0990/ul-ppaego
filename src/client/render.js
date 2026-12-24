@@ -98,7 +98,7 @@ export const headHtml = (text) => text.split(/(?<=고, |[로두], |니다\. )/).
 /** 짧은 주: "12월 20일 주" */
 export const shortWeek = (w) => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(w || ""); return m ? `${Number(m[1])}월 ${Number(m[2])}일 주` : ""; };
 /** 숫자 바로 옆에 붙는 작은 출처. 원본 GenRank.com 쪽으로 간다. */
-export const srcTag = (href, week, sample) => `<a class="srctag" href="${esc(href)}" rel="noopener" target="_blank">${sample ? "견본 데이터, " : ""}GenRank.com, ${shortWeek(week)}</a>`;
+export const srcTag = (href, week, sample) => `<a class="srctag" href="${esc(href)}" rel="noopener" target="_blank">${sample ? "견본 데이터, 실제 값의 " : ""}출처 GenRank.com, ${shortWeek(week)}</a>`;
 /** 큰 한 줄 위의 꼬리: 이 결과가 어느 세제 기준이고, 이번 주 AI 몇 곳이 그 세제를 말했는지. */
 export function byHtml(detergent, row, models) {
   if (!detergent) return "";

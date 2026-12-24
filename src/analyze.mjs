@@ -1,6 +1,7 @@
 // AI 답 원문에서 세는 규칙. 순수 함수만 둔다.
 // 입력은 GenRank.com API v2 /questions/{slug}/results 의 responses[] 를 줄인 모양이다:
-//   { model_id, measured_at, week_start, text, entities: [{ id, slug, name, rank }] }
+//   { model_id, measured_at, week_start, text, entities: [{ slug, name, rank }] }
+// 저장할 때는 digest()로 줄여 답 전문(text)을 버린다.
 
 // "울"은 겨울, 서울, 거울, 울트라, 울산에도 있고 "아이가 울 때"도 있어서 앞뒤를 본다.
 // "실크처럼 부드러운", "캐시미어 터치"는 옷감이 아니라 광고 표현이라 뺀다.
@@ -57,6 +58,19 @@ export function readAnswer(answer) {
   };
 }
 
+/** 세는 규칙을 바꾸면 이 숫자를 올린다. 저장해 둔 답을 새 규칙으로 다시 받아 센다. */
+export const RULES_VERSION = 1;
+
+/**
+ * 답 하나를 화면에 필요한 만큼만 줄인다. 답 전문은 남기지 않는다.
+ * 남는 것: 답이 부른 이름, 울·중성세제·세탁 이야기를 했는지, 그 말을 한 짧은 문장, 이름을 두고 한 말 한 토막(about).
+ */
+export function digest(answer, { about = true } = {}) {
+  const { text, ...rest } = answer, said = {};
+  if (about) for (const e of answer.entities || []) { const t = sentenceAbout(text, e.name); if (t) said[e.name] = t; }
+  return { ...rest, ...readAnswer(answer), ...(Object.keys(said).length ? { about: said } : {}) };
+}
+
 function norm(s) { return String(s || "").toLowerCase().replace(/[\s·・\-_,.()[\]'"’“”&+/]/g, ""); }
 
 /**
@@ -103,8 +117,8 @@ export function analyze(store, { questions, products, brandCare }) {
   const recent = new Set(allWeeks.slice(-4)), before = allWeeks.at(-2) || null;
 
   const readQuestion = (q, group) => {
-    const answers = (store[q.slug]?.answers || []).filter((a) => recent.has(a.week_start)).map((a) => ({
-      model: a.model_id, name: a.model_name || a.model_id, week: a.week_start, entities: a.entities || [], text: a.text || "", ...readAnswer(a),
+    const answers = (store[q.slug]?.answers || []).filter((a) => recent.has(a.week_start)).map((a) => (a.text === undefined ? a : digest(a))).map((a) => ({
+      ...a, model: a.model_id, name: a.model_name || a.model_id, week: a.week_start, entities: a.entities || [],
     }));
     return { ...q, group, answers, total: answers.length };
   };
@@ -125,8 +139,8 @@ export function analyze(store, { questions, products, brandCare }) {
         if (a.week === week) { row.latest += 1; row.now.add(a.model); }
         if (a.week === before) row.prev += 1;
         // 화면에 옮겨 보일 답 한 토막: 가장 최근 주에서, 이름을 두고 가장 길게 말한 답
-        const about = sentenceAbout(a.text, e.name), old = row.said;
-        if (about && (!old || a.week > old.week || (a.week === old.week && about.length > old.text.length))) row.said = { model: a.name, week: a.week, q: q.slug, text: about };
+        const about = a.about?.[e.name], old = row.said;
+        if (about && (!old || a.week > old.week || (a.week === old.week && about.length > old.text.length))) row.said = { model: a.name, week: a.week, q: q.slug, text: about, by: a.model, entity: e.name };
         if (a.wool || a.neutral) row.told += 1; // 이 이름을 부르면서 울이나 중성세제 이야기도 한 답
         row.models.add(a.model); row.questions.add(q.slug);
         map.set(r.key, row);

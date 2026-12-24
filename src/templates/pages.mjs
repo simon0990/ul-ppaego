@@ -258,7 +258,7 @@ export function aboutPage(ctx) {
 <section><h2>AI 답은 어디서 왔나</h2><p>${ctx.sample ? "지금 화면은 견본 데이터로 만들었습니다. 숫자는 실제 AI 답이 아닙니다. API 키를 넣고 받아 오면 실제 값으로 바뀝니다. 실제 값의 출처는 GenRank.com입니다." : "AI 답은 모두 GenRank.com API에서 받았습니다."} 질문 ${qs.length}개에 이번 주까지 4주 동안 나온 답을 씁니다. 가장 최근 측정 주는 ${weekText(ctx.insights.week, { measured: false })}입니다.</p>
 <ul class="plain">${qs.map((q) => `<li><a href="${base}/ask/${q.slug}/">${esc(q.text)}</a> <a class="src" href="${grQ(q.slug)}" rel="noopener" target="_blank">GenRank 질문 쪽</a></li>`).join("")}</ul>
 ${credit(ctx, { category: categoryOf(ctx, "detergent") })}${credit(ctx, { category: categoryOf(ctx, "clothes") })}
-<p>AI가 어떤 이름을 자주 말했다는 것은 품질 순위도 판매 순위도 아닙니다. 여기서는 "답에 나온 횟수"로만 씁니다.</p></section>
+<p>AI가 어떤 이름을 자주 말했다는 것은 품질 순위도 판매 순위도 아닙니다. 여기서는 "답에 나온 횟수"로만 씁니다.</p><p>답의 수와 "울을 말했다"는 구분은 GenRank.com의 발표가 아니라 울 빼고가 답을 읽고 센 것입니다. 답 전문은 저장하거나 다시 싣지 않습니다. 센 결과와 화면에 보이는 짧은 인용만 두고, 전문은 GenRank.com 질문 쪽으로 이어 드립니다.</p></section>
 <section><h2>세는 법</h2><ul class="plain"><li>이름: 한 답에 같은 이름이 여러 번 나와도 한 번으로 셉니다.</li><li>울과 실크: 답 원문에서 "울", "양모", "모직", "캐시미어", "메리노", "실크", "견"을 찾습니다. "겨울", "서울", "울트라"처럼 다른 말 속의 "울"은 앞뒤 글자를 보고 뺍니다.</li><li>중성세제: "중성세제", "울 전용 세제", "울샴푸".</li><li>세탁 이야기: "세제", "세탁기", "손세탁", "드라이클리닝", "세탁망", "세탁법".</li></ul>
 <p>지금 숫자: 세제 질문 답 ${s.detergentAnswers}개 중 울이나 실크를 말한 답 ${s.detergentWool}개, 중성세제를 말한 답 ${s.detergentNeutral}개. 옷 질문 답 ${s.clothesAnswers}개 중 세탁을 말한 답 ${s.clothesWashing}개.</p></section>
 <section><h2>세제 뒷면과 옷 안내</h2><p>세제와 유연제의 뒷면 문구는 제조사, 판매처 상품정보, 정부 자료에서 옮겼습니다. 문구마다 원문 주소와 확인일을 적었습니다. 옷 규칙은 Woolmark, 제조사 안내, KS K 0021(국가기술표준원) 취급표시를 따랐습니다. 화면은 제품이 좋다 나쁘다를 말하지 않습니다. 적힌 말을 옮길 뿐입니다.</p>
