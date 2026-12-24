@@ -49,7 +49,7 @@ ${body}
 </main>
 <footer class="foot">
 <p>AI가 자주 말했다는 것은 품질 순위도 판매 순위도 아닙니다. 이 화면은 어떤 제품이 좋다 나쁘다를 말하지 않고, 뒷면에 적힌 문구를 옮깁니다.</p>
-<p>${ctx.sample ? "견본 데이터로 만든 화면입니다. 실제 값의 출처는" : "AI 답 출처"} <a href="https://www.genrank.com/ko-kr" rel="noopener" target="_blank">GenRank.com</a>. 옷 무게는 추정값입니다.</p>
+<p>${ctx.sample ? "견본 데이터로 만든 화면입니다. 실제 값의 출처는" : "AI 답의 출처는"} <a href="https://www.genrank.com/ko-kr" rel="noopener" target="_blank">GenRank.com</a>입니다. 옷 무게는 추정값입니다.</p>
 <p><a href="${base}/about/">데이터 출처와 세는 법</a> <a href="${esc(ctx.site.repo)}" rel="noopener" target="_blank">소스 코드</a></p>
 </footer>
 ${script ? `<script type="module" src="${ctx.assets.js}"></script>` : ""}

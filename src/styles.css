@@ -51,12 +51,12 @@ small { font-size: 0.86em; }
 .mark::before, .mark::after { content: ""; position: absolute; top: 3px; bottom: 3px; border-left: 1.5px dashed var(--ink); }
 .mark::before { left: 4px; } .mark::after { right: 4px; }
 .mark span { padding: 0 4px; }
-.top nav { display: flex; gap: 2px; font-size: 0.8125rem; }
+.top nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; font-size: 0.8125rem; }
 .top nav a { padding: 12px 7px; text-decoration: none; }
 .top nav a:hover { text-decoration: underline; }
 main { display: block; }
 .foot { max-width: 1232px; margin: 56px auto 0; padding: 24px var(--pad) 40px; font-size: 0.8125rem; color: var(--mute); border-top: 1px solid var(--ink); display: grid; gap: 6px; }
-.foot a { margin-right: 14px; display: inline-block; padding: 6px 0; }
+.foot p:last-child a { margin-right: 14px; } .foot a { display: inline-block; padding: 6px 0; }
 .fine { font-size: 0.7812rem; line-height: 1.5; color: var(--mute); }
 .lede { font-size: 0.9688rem; max-width: 40em; }
 .notice { font-size: 0.8125rem; line-height: 1.5; background: var(--satin); padding: 10px 12px; border: 1px solid var(--ink); margin-top: 10px; }
@@ -147,7 +147,7 @@ main { display: block; }
 
 .h-sm { font-size: 1rem; font-weight: 700; margin: 28px 0 8px; letter-spacing: -0.02em; }
 .controls > .fine { margin-bottom: 8px; }
-.rack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.rack { min-width: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .g { position: relative; }
 .g__add { width: 100%; min-height: 96px; padding: 8px 2px 6px; background: none; border: 1px solid transparent; border-radius: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .g__add:hover { border-color: var(--ink); }
