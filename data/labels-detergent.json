@@ -2,6 +2,7 @@
   {
     "id": "persil-disc",
     "name": "퍼실 디스크 캡슐세제 (25g)",
+    "short": "퍼실 디스크",
     "maker": "헨켈홈케어코리아",
     "role": "general",
     "kind": "detergent",
@@ -42,6 +43,7 @@
   {
     "id": "kirkland-ultra-clean-pacs",
     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+    "short": "커클랜드 캡슐",
     "maker": "코스트코 코리아",
     "role": "general",
     "kind": "detergent",
@@ -103,6 +105,7 @@
   {
     "id": "kirkland-ultra-clean-liquid",
     "name": "커클랜드 시그니춰 울트라 세탁세제 5.73L",
+    "short": "커클랜드 액체세제",
     "maker": "코스트코 코리아",
     "role": "general",
     "kind": "detergent",
@@ -144,6 +147,7 @@
   {
     "id": "lavoir-indoor-dry-capsule",
     "name": "라브아 실내건조 캡슐세제 아이리스&피오니",
+    "short": "라브아 캡슐",
     "maker": "라브아",
     "role": "general",
     "kind": "detergent",
@@ -188,6 +192,7 @@
   {
     "id": "actz-perfect-liquid",
     "name": "액츠 퍼펙트 세탁세제",
+    "short": "액츠 퍼펙트",
     "maker": "피죤",
     "role": "general",
     "kind": "detergent",
@@ -229,6 +234,7 @@
   {
     "id": "liq-gel-essence",
     "name": "리큐 진한 겔에센스 세탁세제",
+    "short": "리큐 겔에센스",
     "maker": "애경산업",
     "role": "general",
     "kind": "detergent",
@@ -270,6 +276,7 @@
   {
     "id": "liq-clean-power",
     "name": "리큐 클린파워 세탁세제",
+    "short": "리큐 클린파워",
     "maker": "애경산업",
     "role": "general",
     "kind": "detergent",
@@ -308,6 +315,7 @@
   {
     "id": "sugarbubble-natural-bubble",
     "name": "슈가버블 친환경 세탁세제 내추럴버블",
+    "short": "슈가버블",
     "maker": "슈가버블",
     "role": "general",
     "kind": "detergent",
@@ -339,6 +347,7 @@
   {
     "id": "sugarbubble-oneshot-capsule",
     "name": "슈가버블 원샷 캡슐세탁세제",
+    "short": "슈가버블 원샷 캡슐",
     "maker": "슈가버블",
     "role": "general",
     "kind": "detergent",
@@ -369,6 +378,7 @@
   {
     "id": "beat-powder",
     "name": "비트 분말 세탁세제",
+    "short": "비트 가루세제",
     "maker": "라이온코리아",
     "role": "general",
     "kind": "detergent",
@@ -408,6 +418,7 @@
   {
     "id": "frosch-aloe-vera",
     "name": "프로쉬 알로에 베라 세탁세제",
+    "short": "프로쉬 알로에",
     "maker": "프로쉬",
     "role": "general",
     "kind": "detergent",
@@ -446,6 +457,7 @@
   {
     "id": "actz-premium-gel",
     "name": "액츠 프리미엄 젤 세탁세제",
+    "short": "액츠 프리미엄 젤",
     "maker": "피죤",
     "role": "general",
     "kind": "detergent",
@@ -482,6 +494,7 @@
   {
     "id": "actz-capsule-compact-deepclean",
     "name": "액츠 캡슐세제 컴팩트 딥클린",
+    "short": "액츠 컴팩트 캡슐",
     "maker": "피죤",
     "role": "general",
     "kind": "detergent",
@@ -523,6 +536,7 @@
   {
     "id": "persil-advanced-gel",
     "name": "퍼실 어드밴스드젤 세탁세제",
+    "short": "퍼실 젤",
     "maker": "헨켈홈케어코리아",
     "role": "general",
     "kind": "detergent",
@@ -569,6 +583,7 @@
   {
     "id": "fiji-moraxella-capsule",
     "name": "피지 모락셀라 냄새제거 캡슐세제",
+    "short": "피지 모락셀라 캡슐",
     "maker": "LG생활건강",
     "role": "general",
     "kind": "detergent",
@@ -610,6 +625,7 @@
   {
     "id": "fiji-deodorize99-indoor-dry",
     "name": "피지 탈취99 실내건조 세탁세제 쿨링에디션",
+    "short": "피지 탈취99",
     "maker": "LG생활건강",
     "role": "general",
     "kind": "detergent",
@@ -650,6 +666,7 @@
   {
     "id": "tech-supercaps-hyanggimax",
     "name": "테크 수퍼캡스 향기맥스 캡슐세제",
+    "short": "테크 향기맥스 캡슐",
     "maker": "LG생활건강",
     "role": "general",
     "kind": "detergent",
@@ -693,6 +710,7 @@
   {
     "id": "tech-supercaps-extreme-clean",
     "name": "테크 수퍼캡스 익스트림 클린 캡슐세제",
+    "short": "테크 익스트림 캡슐",
     "maker": "LG생활건강",
     "role": "general",
     "kind": "detergent",
@@ -735,6 +753,7 @@
   {
     "id": "tech-supercaps-power-deepclean",
     "name": "테크 수퍼캡스 파워 딥클린 캡슐세제",
+    "short": "테크 딥클린 캡슐",
     "maker": "LG생활건강",
     "role": "general",
     "kind": "detergent",
@@ -775,6 +794,7 @@
   {
     "id": "tech-ultra-concentrated-capsule",
     "name": "테크 초고농축 캡슐세제",
+    "short": "테크 초고농축 캡슐",
     "maker": "LG생활건강",
     "role": "general",
     "kind": "detergent",
@@ -809,6 +829,7 @@
   {
     "id": "tech-wooldry-capsule",
     "name": "테크 수퍼캡스 울드라이 캡슐세제",
+    "short": "테크 울드라이 캡슐",
     "maker": "LG생활건강",
     "role": "wool_ok",
     "kind": "detergent",
@@ -850,6 +871,7 @@
   {
     "id": "tech-wooldry",
     "name": "테크 울드라이 (오리지널, 엑스퍼트)",
+    "short": "테크 울드라이",
     "maker": "LG생활건강",
     "role": "wool_ok",
     "kind": "detergent",
@@ -887,6 +909,7 @@
   {
     "id": "aekyung-wool-shampoo",
     "name": "울샴푸 오리지널",
+    "short": "울샴푸",
     "maker": "애경산업",
     "role": "wool_ok",
     "kind": "detergent",
@@ -924,6 +947,7 @@
   {
     "id": "beat-lavender-clean-capsule",
     "name": "비트 라벤더 클린 캡슐세제",
+    "short": "비트 라벤더 캡슐",
     "maker": "라이온코리아",
     "role": "general",
     "kind": "detergent",
@@ -980,6 +1004,7 @@
   {
     "id": "beat-ultra-compact-indoor-dry-capsule",
     "name": "비트 캡슐세제 울트라콤팩트 실내건조",
+    "short": "비트 실내건조 캡슐",
     "maker": "라이온코리아",
     "role": "general",
     "kind": "detergent",
@@ -1017,6 +1042,7 @@
   {
     "id": "actz-perfect-deepclean-capsule",
     "name": "액츠 퍼펙트 딥클린 캡슐세제",
+    "short": "액츠 딥클린 캡슐",
     "maker": "피죤",
     "role": "general",
     "kind": "detergent",
@@ -1067,6 +1093,7 @@
   {
     "id": "snuggle-capsule-huggable-cotton",
     "name": "스너글 캡슐 세탁세제 허거블 코튼 클린 앤 케어",
+    "short": "스너글 캡슐",
     "maker": "유니레버코리아",
     "role": "general",
     "kind": "detergent",
@@ -1118,6 +1145,7 @@
   {
     "id": "persil-disc-pro",
     "name": "퍼실 디스크 프로 (파우치)",
+    "short": "퍼실 디스크 프로",
     "maker": "헨켈홈케어코리아",
     "role": "general",
     "kind": "detergent",
@@ -1165,6 +1193,7 @@
   {
     "id": "persil-disc-indoor-dry",
     "name": "퍼실 디스크 실내건조",
+    "short": "퍼실 디스크 실내건조",
     "maker": "헨켈홈케어코리아",
     "role": "general",
     "kind": "detergent",
@@ -1198,6 +1227,7 @@
   {
     "id": "persil-disc-power",
     "name": "퍼실 디스크 파워",
+    "short": "퍼실 디스크 파워",
     "maker": "헨켈홈케어코리아",
     "role": "general",
     "kind": "detergent",
@@ -1233,6 +1263,7 @@
   {
     "id": "persil-micro-enzyme-disc",
     "name": "퍼실 캡슐세제 마이크로 효소 디스크",
+    "short": "퍼실 효소 디스크",
     "maker": "헨켈홈케어코리아",
     "role": "general",
     "kind": "detergent",
@@ -1266,6 +1297,7 @@
   {
     "id": "kapod-dual-core-capsule",
     "name": "카포드 듀얼코어 4in1 캡슐세탁세제 (브라이트닝)",
+    "short": "카포드 캡슐",
     "maker": "오우지코리아(웰스로만)",
     "role": "general",
     "kind": "detergent",
@@ -1307,6 +1339,7 @@
   {
     "id": "nobrand-ssg-laundry-liquid-2l",
     "name": "노브랜드 쓱 세탁세제 (액체) 2L",
+    "short": "노브랜드 쓱",
     "maker": "이마트(제조 라이온코리아)",
     "role": "general",
     "kind": "detergent",
@@ -1347,6 +1380,7 @@
   {
     "id": "nobrand-laundry-detergent-4l",
     "name": "노브랜드 세탁세제 4L",
+    "short": "노브랜드 세탁세제",
     "maker": "이마트",
     "role": "general",
     "kind": "detergent",
@@ -1385,6 +1419,7 @@
   {
     "id": "tech-extreme-clean-liquid",
     "name": "테크 익스트림클린 세탁세제",
+    "short": "테크 익스트림클린",
     "maker": "LG생활건강",
     "role": "general",
     "kind": "detergent",
@@ -1431,6 +1466,7 @@
   {
     "id": "tech-clean-and-refresh",
     "name": "테크 클린앤리프레시",
+    "short": "테크 클린앤리프레시",
     "maker": "LG생활건강",
     "role": "general",
     "kind": "detergent",
@@ -1467,6 +1503,7 @@
   {
     "id": "tech-indoor-dry-liquid",
     "name": "테크 실내건조 액체 세탁세제",
+    "short": "테크 실내건조",
     "maker": "LG생활건강",
     "role": "general",
     "kind": "detergent",
@@ -1503,6 +1540,7 @@
   {
     "id": "actz-perfect-indoor-dry",
     "name": "액츠 퍼펙트 실내건조",
+    "short": "액츠 실내건조",
     "maker": "피죤",
     "role": "general",
     "kind": "detergent",
@@ -1541,6 +1579,7 @@
   {
     "id": "liq-gel-hybrid-indoor-dry",
     "name": "리큐 진한겔 하이브리드 실내건조",
+    "short": "리큐 실내건조",
     "maker": "애경산업",
     "role": "general",
     "kind": "detergent",
@@ -1574,6 +1613,7 @@
   {
     "id": "liq-mini-power-capsule-fresh-cotton",
     "name": "리큐 미니파워캡슐 프레시코튼",
+    "short": "리큐 미니파워캡슐",
     "maker": "애경산업",
     "role": "general",
     "kind": "detergent",
@@ -1626,6 +1666,7 @@
   {
     "id": "tech-superball-capsule-alpha",
     "name": "테크 수퍼볼 캡슐세제 알파",
+    "short": "테크 수퍼볼 캡슐",
     "maker": "LG생활건강",
     "role": "general",
     "kind": "detergent",
@@ -1681,6 +1722,7 @@
   {
     "id": "saenggong-capsule-lavender",
     "name": "생활공작소 고농축 캡슐형 세탁세제 라벤더향",
+    "short": "생활공작소 캡슐",
     "maker": "생활공작소",
     "role": "general",
     "kind": "detergent",
@@ -1724,6 +1766,7 @@
   {
     "id": "huggly-8in1-deep-clean-capsule",
     "name": "허글리 8in1 딥 클린 초고농축 캡슐세제",
+    "short": "허글리 캡슐",
     "maker": "허글리",
     "role": "general",
     "kind": "detergent",
@@ -1748,6 +1791,7 @@
   {
     "id": "labiekit-ssokteuneo-capsule",
     "name": "라비킷 쏙트너 캡슐세제",
+    "short": "라비킷 캡슐",
     "maker": "부스트랩(라비킷)",
     "role": "general",
     "kind": "detergent",
@@ -1789,6 +1833,7 @@
   {
     "id": "salimbaekseo-capsule",
     "name": "살림백서 딥클린 트리플 액션 고농축 캡슐세제",
+    "short": "살림백서 캡슐",
     "maker": "오가닉K(케이)",
     "role": "general",
     "kind": "detergent",
@@ -1830,6 +1875,7 @@
   {
     "id": "bluewash-capsule",
     "name": "블루워시 캡슐세제",
+    "short": "블루워시 캡슐",
     "maker": "(주)블루워시",
     "role": "general",
     "kind": "detergent",
@@ -1872,6 +1918,7 @@
   {
     "id": "washtherapy-capsule",
     "name": "워시테라피 캡슐세제",
+    "short": "워시테라피 캡슐",
     "maker": "주방이즐겁다(판매원)",
     "role": "general",
     "kind": "detergent",
@@ -1905,6 +1952,7 @@
   {
     "id": "tubble-capsule",
     "name": "터블 캡슐세제",
+    "short": "터블 캡슐",
     "maker": "터블",
     "role": "general",
     "kind": "detergent",
@@ -1929,6 +1977,7 @@
   {
     "id": "cla-5in1-capsule",
     "name": "클라 5in1 캡슐세제",
+    "short": "클라 캡슐",
     "maker": "클라",
     "role": "general",
     "kind": "detergent",
@@ -1952,6 +2001,7 @@
   {
     "id": "purply-liquid",
     "name": "에이스 퍼플리 액체세제 라벤더 2.5L",
+    "short": "퍼플리",
     "maker": "바른하나 주식회사",
     "role": "general",
     "kind": "detergent",
@@ -1994,6 +2044,7 @@
   {
     "id": "clova-active-gel",
     "name": "크로바 엑티브겔 (엑티브 파워겔)",
+    "short": "크로바 액티브겔",
     "maker": "(주)크로바케미칼",
     "role": "general",
     "kind": "detergent",
@@ -2025,6 +2076,7 @@
   {
     "id": "vieuka-perfect-deep-clean",
     "name": "뷰카 퍼펙트 딥클린 세탁 액상세제 3L",
+    "short": "뷰카 딥클린",
     "maker": "대일리리빙(판매 웰킵스컨슈머블)",
     "role": "general",
     "kind": "detergent",
@@ -2061,6 +2113,7 @@
   {
     "id": "tamsa-power-wash",
     "name": "탐사 파워워시",
+    "short": "탐사 파워워시",
     "maker": "쿠팡(탐사)",
     "role": "general",
     "kind": "detergent",
@@ -2085,6 +2138,7 @@
   {
     "id": "salimbaekseo-baking-soda-liquid",
     "name": "살림백서 베이킹소다 세탁세제",
+    "short": "살림백서 베이킹소다",
     "maker": "오가닉K(케이)",
     "role": "general",
     "kind": "detergent",
@@ -2119,6 +2173,7 @@
   {
     "id": "beat-strong-seven",
     "name": "비트 스트롱세븐",
+    "short": "비트 스트롱세븐",
     "maker": "라이온코리아",
     "role": "general",
     "kind": "detergent",
@@ -2159,6 +2214,7 @@
   {
     "id": "powerclean-well-powder",
     "name": "파워크린웰 가루세제",
+    "short": "파워크린웰",
     "maker": "미확인",
     "role": "general",
     "kind": "detergent",
@@ -2182,6 +2238,7 @@
   {
     "id": "super-active-powder",
     "name": "슈퍼액티브 가루세제",
+    "short": "슈퍼액티브",
     "maker": "미확인",
     "role": "general",
     "kind": "detergent",
@@ -2205,6 +2262,7 @@
   {
     "id": "sichimi-ssuk-lavender-neutral",
     "name": "시치미 쓱 세탁세제 라벤더",
+    "short": "시치미 쓱",
     "maker": "아이앤제이(판매 한스웰)",
     "role": "general",
     "kind": "detergent",
@@ -2240,6 +2298,7 @@
   {
     "id": "atosafe",
     "name": "아토세이프 세탁세제",
+    "short": "아토세이프",
     "maker": "아토세이프",
     "role": "general",
     "kind": "detergent",
@@ -2263,6 +2322,7 @@
   {
     "id": "gel-punch",
     "name": "겔펀치",
+    "short": "겔펀치",
     "maker": "미확인",
     "role": "general",
     "kind": "detergent",
@@ -2287,6 +2347,7 @@
   {
     "id": "jiro-perfect-wash",
     "name": "지로 퍼펙트워시",
+    "short": "지로 퍼펙트워시",
     "maker": "지로",
     "role": "general",
     "kind": "detergent",
@@ -2310,6 +2371,7 @@
   {
     "id": "beat-wool",
     "name": "비트 울 세제",
+    "short": "비트 울세제",
     "maker": "라이온코리아",
     "role": "wool_ok",
     "kind": "detergent",
@@ -2333,6 +2395,7 @@
   {
     "id": "persil-wool",
     "name": "퍼실 울/섬세의류용",
+    "short": "퍼실 울세제",
     "maker": "헨켈홈케어코리아",
     "role": "wool_ok",
     "kind": "detergent",
@@ -2356,6 +2419,7 @@
   {
     "id": "frosch-wool",
     "name": "프로쉬 울 세제",
+    "short": "프로쉬 울세제",
     "maker": "프로쉬",
     "role": "wool_ok",
     "kind": "detergent",
@@ -2377,9 +2441,10 @@
     "notes": null
   },
   {
-    "kca": null,
     "id": "beat-the-white-powder",
     "name": "비트 더 화이트 가루세제",
+    "short": "비트 더 화이트",
+    "kca": null,
     "maker": "라이온코리아",
     "role": "general",
     "kind": "detergent",
@@ -2414,9 +2479,10 @@
     "notes": "상세 이미지의 표시사항과 사용상 주의사항 18개를 화면으로 읽음. 옷감을 이름으로 금지하는 문구는 없음. 가장 가까운 문구는 9번 \"세탁 전 '물세탁 가능', '산소계 표백제 사용 가능' 등 의류에 부착된 품질표시 및 취급 주의사항을 반드시 확인하고 사용하시오.\" 액성은 '표준사용량(약알칼리성)'. 사용물질에 효소 이름 없음."
   },
   {
-    "kca": null,
     "id": "persil-disc-deepclean",
     "name": "퍼실 디스크 딥클린 캡슐세제 (어드밴스드 디스크 플러스)",
+    "short": "퍼실 디스크 딥클린",
+    "kca": null,
     "maker": "헨켈홈케어코리아",
     "role": "general",
     "kind": "detergent",
@@ -2454,9 +2520,10 @@
     "notes": "상세 이미지 속 포장 뒷면 사진을 화면으로 읽음(제품명 '뉴 퍼실 어드밴스드 디스크 플러스', 앞면 'ADVANCED DISCS DEEP CLEAN'). 액성 '원액(중성, 약알칼리성, pH 6.0~9.0)'. 화학물질 칸에 효소 이름 없음."
   },
   {
-    "kca": null,
     "id": "persil-deepclean-power-gel",
     "name": "퍼실 딥클린 파워젤 (퍼실 파워젤 맥스)",
+    "short": "퍼실 파워젤",
+    "kca": null,
     "maker": "헨켈홈케어코리아",
     "role": "general",
     "kind": "detergent",
@@ -2503,6 +2570,7 @@
   {
     "id": "liq-gel-deepclean",
     "name": "리큐 진한겔 딥클린",
+    "short": "리큐 딥클린",
     "maker": "애경산업",
     "role": "general",
     "kind": "detergent",
@@ -2541,6 +2609,7 @@
   {
     "id": "actz-indoor-dry-capsule",
     "name": "액츠 실내건조 캡슐세제",
+    "short": "액츠 실내건조 캡슐",
     "maker": "피죤",
     "role": "general",
     "kind": "detergent",

@@ -14,9 +14,9 @@ export function loadContext() {
   const garments = json("garments.json");
   const brandCare = json("brand-care.json");
   const products = [...json("labels-detergent.json"), ...json("labels-softener.json")];
-  const store = {};
+  const detergents = products.filter((p) => p.kind === "detergent"), store = {};
   for (const q of [...questions.detergent, ...questions.softener, ...questions.clothes]) { const f = json(`${dir}/${q.slug}.json`, null); if (f) store[q.slug] = f; }
   const insights = analyze(store, { questions, products, brandCare });
-  return { sample: dir === "sample", meta, questions, garments, brandCare, products, insights,
+  return { sample: dir === "sample", meta, questions, garments, brandCare, products, detergents, insights,
     site: { url: (process.env.SITE_URL || "https://simon0990.github.io/ul-ppaego").replace(/\/$/, ""), base: process.env.BASE_PATH ?? "/ul-ppaego", name: "울 빼고", repo: "https://github.com/simon0990/ul-ppaego" } };
 }

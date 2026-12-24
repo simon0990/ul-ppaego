@@ -2,14 +2,17 @@
   {
     "id": "knit",
     "name": "울 니트",
+    "say": "울 니트",
+    "how": [
+      "30도 아래 물에 울샴푸를 풀고 손으로 살살 눌러 빨아요.",
+      "비틀지 말고 수건으로 눌러서 물기를 빼요.",
+      "그늘에 뉘어서 말려요. 걸면 늘어나요."
+    ],
     "fiber": "양모(단백질 섬유)",
     "traits": [
       "protein",
       "pilling"
     ],
-    "weight_g": 400,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "hand",
       "max_temp": 30,
@@ -100,14 +103,17 @@
   {
     "id": "cashmere",
     "name": "캐시미어 머플러",
+    "say": "머플러",
+    "how": [
+      "30도 아래 물에 울샴푸를 풀고 손으로 살살 눌러 빨아요.",
+      "비틀지 말고 수건으로 눌러서 물기를 빼요.",
+      "그늘에 뉘어서 말려요."
+    ],
     "fiber": "캐시미어(단백질 섬유)",
     "traits": [
       "protein",
       "pilling"
     ],
-    "weight_g": 150,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "hand",
       "max_temp": 30,
@@ -180,14 +186,17 @@
   {
     "id": "silk",
     "name": "실크 블라우스",
+    "say": "실크 옷",
+    "how": [
+      "30도 아래 물에 중성세제를 풀고 손으로 살살 빨아요.",
+      "비틀지 말고 눌러서 물기를 빼요.",
+      "그늘에 걸어서 말려요."
+    ],
     "fiber": "견(단백질 섬유)",
     "traits": [
       "protein",
       "color"
     ],
-    "weight_g": 120,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "hand",
       "max_temp": 30,
@@ -251,13 +260,15 @@
   {
     "id": "coat",
     "name": "울코트",
+    "say": "코트",
+    "how": [
+      "물에 넣지 말고 세탁소에 드라이클리닝을 맡겨요.",
+      "입고 온 날엔 옷걸이에 걸어서 바람만 쐬어 줘요."
+    ],
     "fiber": "양모(단백질 섬유), 안감·심지 있음",
     "traits": [
       "protein"
     ],
-    "weight_g": 1300,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "no_water",
       "max_temp": null,
@@ -303,13 +314,16 @@
   {
     "id": "down",
     "name": "경량패딩",
+    "say": "패딩",
+    "how": [
+      "30도 아래 물에 중성세제를 풀고 손으로 눌러 빨아요.",
+      "드라이클리닝은 맡기지 마세요. 솜털 기름이 빠져서 덜 따뜻해져요.",
+      "그늘에 걸어 말리고, 다 마르면 톡톡 두드려서 솜털을 펴요."
+    ],
     "fiber": "겉감 나일론·폴리에스터, 충전재 오리·거위 솜털",
     "traits": [
       "down"
     ],
-    "weight_g": 250,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "hand",
       "max_temp": 30,
@@ -389,14 +403,17 @@
   {
     "id": "puffer",
     "name": "헤비 패딩",
+    "say": "헤비 패딩",
+    "how": [
+      "30도 아래, 울 코스로 돌려요. 다운 전용 세제가 제일 좋아요.",
+      "유연제는 넣지 마세요.",
+      "그늘에 말리거나, 낮은 온도로 건조기에 테니스공이랑 같이 돌려요."
+    ],
     "fiber": "겉감 폴리에스터·나일론(발수 가공), 충전재 오리·거위 솜털",
     "traits": [
       "down",
       "waterproof"
     ],
-    "weight_g": 1100,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "delicate",
       "max_temp": 30,
@@ -468,14 +485,17 @@
   {
     "id": "fleece",
     "name": "플리스",
+    "say": "후리스",
+    "how": [
+      "30도 아래, 약한 코스로 돌려요.",
+      "유연제는 넣지 마세요.",
+      "건조기 말고 그늘에 말려요."
+    ],
     "fiber": "폴리에스터 기모",
     "traits": [
       "pilling",
       "lint"
     ],
-    "weight_g": 400,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "delicate",
       "max_temp": 30,
@@ -522,13 +542,16 @@
   {
     "id": "shell",
     "name": "바람막이",
+    "say": "바람막이",
+    "how": [
+      "40도 아래, 약한 코스로 돌려요.",
+      "유연제는 넣지 마세요. 물을 덜 튕겨요.",
+      "옷걸이에 걸어 그늘에 말려요."
+    ],
     "fiber": "나일론·폴리에스터, 방수·발수 가공",
     "traits": [
       "waterproof"
     ],
-    "weight_g": 300,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "delicate",
       "max_temp": 40,
@@ -584,13 +607,16 @@
   {
     "id": "leggings",
     "name": "레깅스",
+    "say": "레깅스",
+    "how": [
+      "30도 아래 물에 중성세제로 손빨래해요.",
+      "유연제는 넣지 마세요. 쫀쫀함이 줄어요.",
+      "건조기 말고 그늘에 말려요."
+    ],
     "fiber": "나일론·폴리우레탄(스판덱스)",
     "traits": [
       "elastane"
     ],
-    "weight_g": 200,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "hand",
       "max_temp": 30,
@@ -670,11 +696,14 @@
   {
     "id": "sportstee",
     "name": "운동 티셔츠",
+    "say": "운동복",
+    "how": [
+      "30도 아래, 약한 코스로 돌려요. 중성세제면 더 좋아요.",
+      "유연제는 넣지 마세요. 땀을 잘 못 빨아들여요.",
+      "옷걸이에 걸어 그늘에 말려요."
+    ],
     "fiber": "폴리에스터(흡습속건 가공)",
     "traits": [],
-    "weight_g": 150,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "delicate",
       "max_temp": 30,
@@ -738,15 +767,18 @@
   {
     "id": "towel",
     "name": "수건",
+    "say": "수건",
+    "how": [
+      "40도 아래, 평소 코스로 돌려요. 먼지가 묻어나니까 수건끼리 빨면 더 좋아요.",
+      "유연제는 넣지 마세요. 물을 잘 못 닦아요.",
+      "탁탁 털어서 널거나 건조기에 돌려요."
+    ],
     "fiber": "면(셀룰로스 섬유) 파일직",
     "traits": [
       "absorbent",
       "lint",
       "cellulose"
     ],
-    "weight_g": 150,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "normal",
       "max_temp": 40,
@@ -801,18 +833,17 @@
   {
     "id": "shirt",
     "name": "흰 셔츠",
+    "say": "흰 셔츠",
+    "how": [
+      "40도 아래, 평소 코스로 돌려요.",
+      "색 있는 옷이랑은 따로 돌려요.",
+      "옷걸이에 걸어 모양을 잡아서 말려요."
+    ],
     "fiber": "면 또는 면·폴리에스터 혼방",
     "traits": [
       "white",
       "cellulose"
     ],
-    "weight_g": 230,
-    "weight_source": {
-      "url": "https://www.samsung.com/us/support/answer/ANS10004802/",
-      "title": "The best laundry load size for your Samsung washing machine and dryer",
-      "publisher": "Samsung Electronics America"
-    },
-    "weight_estimated": false,
     "care": {
       "wash": "normal",
       "max_temp": 40,
@@ -849,13 +880,16 @@
   {
     "id": "linen",
     "name": "린넨 셔츠",
+    "say": "린넨 셔츠",
+    "how": [
+      "30도 아래 물에 중성세제로 손빨래해요.",
+      "탈수는 약하게 해요. 세게 하면 하얀 줄이 생겨요.",
+      "그늘에 말려요."
+    ],
     "fiber": "아마(셀룰로스 섬유)",
     "traits": [
       "cellulose"
     ],
-    "weight_g": 200,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "hand",
       "max_temp": 30,
@@ -909,19 +943,18 @@
   {
     "id": "sweat",
     "name": "맨투맨",
+    "say": "맨투맨",
+    "how": [
+      "40도 아래, 평소 코스로 돌려요.",
+      "건조기에는 넣지 마세요.",
+      "뒤집어서 그늘에 말려요."
+    ],
     "fiber": "면 또는 면·폴리에스터 혼방(기모·테리)",
     "traits": [
       "cellulose",
       "lint",
       "pilling"
     ],
-    "weight_g": 450,
-    "weight_source": {
-      "url": "https://www.samsung.com/us/support/answer/ANS10004802/",
-      "title": "The best laundry load size for your Samsung washing machine and dryer",
-      "publisher": "Samsung Electronics America"
-    },
-    "weight_estimated": false,
     "care": {
       "wash": "normal",
       "max_temp": 40,
@@ -966,15 +999,18 @@
   {
     "id": "jeans",
     "name": "청바지",
+    "say": "청바지",
+    "how": [
+      "지퍼랑 단추를 잠그고 뒤집어요.",
+      "30도 아래, 평소 코스로 돌려요.",
+      "뒤집은 채로 그늘에 걸어 말려요."
+    ],
     "fiber": "면 데님(인디고 염색), 일부 폴리우레탄",
     "traits": [
       "cellulose",
       "color",
       "dye"
     ],
-    "weight_g": 700,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "normal",
       "max_temp": 30,
@@ -1023,19 +1059,22 @@
         "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
         "checked": "2026-12-24"
       }
-    ]
+    ],
+    "alone": "물이 빠지니까 따로 빨아요."
   },
   {
     "id": "underwear",
     "name": "속옷",
+    "say": "속옷",
+    "how": [
+      "40도 아래, 약한 코스로 속옷끼리 돌려요.",
+      "햇볕 말고 그늘에 말려요. 햇볕이 세면 쫀쫀함이 줄어요."
+    ],
     "fiber": "면·모달, 폴리우레탄 혼방",
     "traits": [
       "cellulose",
       "elastane"
     ],
-    "weight_g": 60,
-    "weight_source": null,
-    "weight_estimated": true,
     "care": {
       "wash": "delicate",
       "max_temp": 40,
@@ -1083,6 +1122,7 @@
         "quote": "이 표준은 세탁 등의 취급 방법을 알리기 위하여 섬유 제품에 표시하는 기호에 대하여 규정한다.",
         "checked": "2026-12-24"
       }
-    ]
+    ],
+    "alone": "속옷끼리 모아서 빨아요."
   }
 ]
