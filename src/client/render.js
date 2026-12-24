@@ -33,8 +33,8 @@ export function sheetHtml(a, det, ai, base = "") {
   }).join(""));
 }
 
-/** GenRank.com 답을 쓴 곳마다 붙는 출처. path 는 원본 쪽(질문, 이름, 카테고리)이다. */
-export const credit = ({ week, weeks, sample }, path = "") => `출처 <a href="${GENRANK}${path}" rel="noopener" target="_blank">GenRank.com</a>${sample ? " (지금은 연습용 숫자)" : `, ${monthDay(week)}까지 ${weeks > 1 ? `${weeks}주 동안` : "한 주 동안"} 물어본 답`}`;
+/** GenRank.com 답을 쓴 곳마다 붙는 출처. path 는 원본 쪽(질문, 이름, 카테고리)이다. 첫 화면은 날짜만 적는다(weeks: 0). */
+export const credit = ({ week, weeks, sample }, path = "") => `출처 <a href="${GENRANK}${path}" rel="noopener" target="_blank">GenRank.com</a>${sample ? " (지금은 연습용 숫자)" : `, ${monthDay(week)}${weeks ? `까지 ${weeks > 1 ? `${weeks}주` : "한 주"} 동안 AI한테 물어본 답` : ""}`}`;
 /** 목록에 없는 세제: 통 뒷면을 보고 셋 중 하나를 고른다. */
 const own = (id, short, label) => ({ id, short, own: true, name: "우리 집 세제", kind: "detergent", role: "general", form: "liquid", label: { bans: [], quote: null, ph: null, source: null, status: "verified", ...label } });
 export const OWN = Object.fromEntries([

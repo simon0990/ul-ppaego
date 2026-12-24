@@ -15,7 +15,7 @@ export function named(ctx) {
 function aiLine(ctx) {
   const { read, no } = named(ctx);
   if (!read.length) return `<p>이번 주에는 AI 답을 못 받아 왔어요. 옷 고르는 데는 문제없어요.</p>`;
-  return `<p>AI가 추천한 세제 ${read.length}개의 뒷면을 읽어 보니, ${no.length}개에 울 같은 옷엔 쓰지 말라고 적혀 있었어요. <a href="${ctx.site.base}/ai/">어떤 세제예요?</a></p><p class="src">${credit(measured(ctx), `/c/${ctx.questions.category.detergent}`)}</p>`;
+  return `<p>AI가 추천한 세제 ${read.length}개의 뒷면을 읽어 보니, ${no.length}개에 울 같은 옷엔 쓰지 말라고 적혀 있었어요. <a href="${ctx.site.base}/ai/">어떤 세제예요?</a></p><p class="src">${credit({ ...measured(ctx), weeks: 0 }, `/c/${ctx.questions.category.detergent}`)}</p>`;
 }
 
 export function renderHome(ctx) {
