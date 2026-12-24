@@ -2,7 +2,7 @@
 // 첫 HTML에 결과가 이미 있으므로, 목록(app.json)을 받지 못해도 화면은 남는다.
 import { sortBasket, encodeBasket, decodeBasket, pickupIcs } from "./engine.mjs";
 import { stageInner, stageLayout, stageModel, pieceTransform, stageAlt, shortName } from "./stage.js";
-import { reasonHtml, loadsHtml, loadsText, creditHtml, esc, weekText, OWN, OWN_CHOICES } from "./render.js";
+import { reasonHtml, loadsHtml, loadsText, namedHtml, labelSays, esc, weekText, OWN, OWN_CHOICES } from "./render.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -54,7 +54,8 @@ function start() {
     dets: new Map(app.detergents.filter((d) => d.id).map((d) => [d.id, d])),
     softs: new Map(app.softeners.filter((d) => d.id).map((d) => [d.id, d])),
   };
-  const valid = { garments: new Set(maps.garments.keys()), brands: new Set(maps.brands.keys()), products: new Set([...maps.products.keys(), ...Object.keys(OWN)]) };
+  const valid = { garments: new Set(maps.garments.keys()), brands: new Map(app.brandCare.map((b) => [b.id, b.garment])),
+    detergents: new Set([...app.products.filter((p) => p.kind === "detergent").map((p) => p.id), ...Object.keys(OWN)]), softeners: new Set(app.products.filter((p) => p.kind === "softener").map((p) => p.id)) };
   const fromUrl = /[?&](b|d|s)=/.test(location.search) ? decodeBasket(location.search, valid) : null;
   const saved = store.read();
   const memo = [];
@@ -62,7 +63,7 @@ function start() {
     state.basket = fromUrl.garments; state.compact = fromUrl.compact; state.softener = fromUrl.softener;
     state.detergent = fromUrl.detergent || saved?.detergent || state.detergent;
     memo.push("받은 주소의 바구니를 열었습니다.");
-  } else if (saved?.basket) {
+  } else if (saved?.basket?.length) {
     const d = decodeBasket("?" + encodeBasket({ garments: saved.basket, detergent: saved.detergent, softener: saved.softener, compact: saved.compact }), valid);
     state.basket = d.garments; state.detergent = d.detergent; state.softener = d.softener; state.compact = d.compact;
     memo.push(`지난번 바구니를 다시 담았습니다.${d.detergent ? (OWN[d.detergent] ? " 세제는 직접 읽어 주신 뒷면 기준입니다." : ` 우리 집 세제는 ${esc(productOf(d.detergent).name)}.`) : ""}`);
@@ -110,11 +111,11 @@ function render({ first = false, from = null } = {}) {
   say($("#det-short"), det ? `${det.name}.` : "세제 고르지 않음.");
   say($("#pick-det"), det ? det.name : "고르지 않음");
   say($("#pick-soft"), soft ? soft.name : "넣지 않음");
+  const knitBrand = maps.brands.get(state.basket.find((b) => b.id === "knit")?.brand)?.id;
+  const knit = knitBrand ? (app.brands.knit || []).find((r) => r.care.includes(knitBrand)) : null;
   const row = maps.dets.get(state.detergent);
-  $("#det-credit").innerHTML = row ? `<p class="det-why">이번 주 AI 답 ${row.latest}개, 지난 4주 답 ${row.mentions}개가 이 세제를 불렀습니다.</p>` + creditHtml({
-    sample: app.meta.sample, week: app.meta.week,
-    links: [...row.questions.map((s) => ({ href: `https://www.genrank.com/ko-kr/q/${s}`, text: `질문 "${boot.questions?.[s] || s}"` })), ...(row.entitySlug ? [{ href: `https://www.genrank.com/ko-kr/e/${row.entitySlug}`, text: `이름 "${row.name}"` }] : []), { href: `https://www.genrank.com/ko-kr/c/${boot.category}`, text: "세제·청소 카테고리" }],
-  }) : det && !det.own ? `<p class="det-why">지난 4주 AI 답에는 이 세제 이름이 나오지 않았습니다.</p>` : "";
+  $("#det-credit").innerHTML = (det && !det.own && !row ? `<p class="det-why">지난 4주 AI 답에는 이 세제 이름이 나오지 않았습니다.</p>` : "") +
+    namedHtml({ sample: app.meta.sample, week: app.meta.week, questions: boot.questions, category: boot.category, det: row, knit, knitTotal: app.stats.knitAnswers });
   syncRack();
   syncBrands();
   syncMinutes(first);
@@ -187,16 +188,14 @@ const picker = $("#picker");
 let pickKind = "detergent", opener = null;
 const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
 function labelLine(p) {
-  const l = p.label || {};
-  if (l.status === "not_found") return "뒷면 문구 아직 확인 못 함";
-  if (p.kind === "softener") return l.quote ? `뒷면: ${l.quote}` : "뒷면에 옷감을 가리는 말 없음";
-  if (p.role === "wool_ok") return "울과 섬세한 옷에 쓰라고 만든 중성세제";
-  const ban = ["wool", "silk", "neutral_only"].some((b) => (l.bans || []).includes(b));
-  return ban ? "뒷면에 울, 실크, 중성세제 전용 옷 금지 문구 있음" : "뒷면에 울, 실크 이야기 없음";
+  if (p.kind !== "softener") return labelSays(p);
+  if (p.label?.status === "not_found") return "뒷면 문구를 아직 확인하지 못했습니다.";
+  return p.label?.quote ? `뒷면: ${p.label.quote}` : "뒷면에 옷감을 가리는 말이 없습니다.";
 }
+const seeAt = (row) => `<a class="popt__g src" href="https://www.genrank.com/ko-kr/${row.entitySlug ? `e/${row.entitySlug}` : `q/${row.questions[0]}`}" rel="noopener" target="_blank">GenRank.com에서 보기</a>`;
 function option(p, row, cur) {
   const meta = row ? (row.latest ? `이번 주 답 ${row.latest}개` : `4주간 답 ${row.mentions}개`) : "";
-  return `<li><button type="button" class="popt" data-pick="${p.id}" aria-pressed="${cur === p.id}"><span class="popt__n">${esc(p.name)}</span><span class="popt__m">${meta}</span><span class="popt__s">${esc(labelLine(p))}</span></button></li>`;
+  return `<li><button type="button" class="popt" data-pick="${p.id}" aria-pressed="${cur === p.id}"><span class="popt__n">${esc(p.name)}</span><span class="popt__m">${meta}</span><span class="popt__s">${esc(labelLine(p))}</span></button>${row ? seeAt(row) : ""}</li>`;
 }
 function drawPicker() {
   const q = norm($("#picker-q").value), kind = pickKind, cur = kind === "detergent" ? state.detergent : state.softener;
@@ -281,26 +280,28 @@ function download(blob, name) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
-$("#note")?.addEventListener("click", async () => {
-  if (!result) return say($("#note-msg"), "목록을 받은 뒤에 저장할 수 있습니다.");
-  if (!result.loads.length) return say($("#note-msg"), "바구니가 비어 있어 쪽지에 적을 것이 없습니다.");
-  say($("#note-msg"), "쪽지를 그리는 중입니다.");
-  try { const blob = await drawNote(); if (!blob) throw 0; download(blob, "울빼고-쪽지.png"); say($("#note-msg"), "쪽지 그림을 저장했습니다."); }
-  catch { say($("#note-msg"), "그림을 만들지 못했습니다. 화면을 갈무리해 주세요."); }
-});
+async function saveNote(msg) {
+  if (!result) return say(msg, "목록을 받은 뒤에 저장할 수 있습니다.");
+  if (!result.loads.length) return say(msg, "바구니가 비어 있어 쪽지에 적을 것이 없습니다.");
+  say(msg, "쪽지를 그리는 중입니다.");
+  try { const blob = await drawNote(); if (!blob) throw 0; download(blob, "울빼고-쪽지.png"); say(msg, "쪽지 그림을 저장했습니다."); }
+  catch { say(msg, "그림을 만들지 못했습니다. 화면을 갈무리해 주세요."); }
+}
+$("#note")?.addEventListener("click", () => saveNote($("#note-msg")));
 
 /* ---------- 보내기 ---------- */
 const shareUrl = () => `${location.origin}${boot.base}/?${encodeBasket({ garments: state.basket, detergent: state.detergent, softener: state.softener, compact: state.compact })}`;
-$("#share")?.addEventListener("click", async () => {
+async function shareBasket(msg) {
   const url = shareUrl(), text = result ? result.headline : "빨래 나누기";
   const box = $("#share-url"); box.hidden = true;
   if (navigator.share) {
-    try { await navigator.share({ title: "울 빼고", text, url }); say($("#share-msg"), "보냈습니다."); return; }
-    catch (e) { if (e?.name === "AbortError") return say($("#share-msg"), "보내기를 그만두었습니다."); }
+    try { await navigator.share({ title: "울 빼고", text, url }); say(msg, "보냈습니다."); return; }
+    catch (e) { if (e?.name === "AbortError") return say(msg, "보내기를 그만두었습니다."); }
   }
-  try { await navigator.clipboard.writeText(url); say($("#share-msg"), "바구니 주소를 복사했습니다. 메신저에 붙여 넣으세요."); }
-  catch { box.hidden = false; box.value = url; box.focus(); box.select(); say($("#share-msg"), "이 브라우저에는 공유와 복사 기능이 없습니다. 아래 주소를 직접 복사하세요."); }
-});
+  try { await navigator.clipboard.writeText(url); say(msg, "바구니 주소를 복사했습니다. 메신저에 붙여 넣으세요."); }
+  catch { box.hidden = false; box.value = url; box.focus(); box.select(); say(msg, "이 브라우저에는 공유와 복사 기능이 없습니다. \"이어서 할 일\" 칸의 주소를 직접 복사하세요."); }
+}
+$("#share")?.addEventListener("click", () => shareBasket($("#share-msg")));
 
 /* ---------- 꺼낼 시간 알림 ---------- */
 function syncMinutes(first) {
@@ -313,13 +314,17 @@ document.addEventListener("click", (e) => {
   if (m) minutes = Number(m.dataset.min); else if (s) minutes = Math.max(5, Math.min(240, minutes + Number(s.dataset.step))); else return;
   syncMinutes(false);
 });
-$("#ics")?.addEventListener("click", () => {
+function savePickup(msg) {
+  if (!result?.loads.some((x) => x.now)) return say(msg, "세탁기로 돌릴 통이 없습니다.");
   const l = result?.loads.find((x) => x.now);
   const ics = pickupIcs({ minutes, title: `세탁기에서 빨래 꺼내기${l ? ` (${l.title})` : ""}` });
   download(new Blob([ics], { type: "text/calendar;charset=utf-8" }), "꺼낼-시간.ics");
   const at = new Date(Date.now() + minutes * 60000);
-  say($("#ics-msg"), `${at.getHours()}시 ${String(at.getMinutes()).padStart(2, "0")}분 알림 파일을 받았습니다. 파일을 열어 달력에 넣으세요.`);
-});
+  say(msg, `${at.getHours()}시 ${String(at.getMinutes()).padStart(2, "0")}분 알림 파일을 받았습니다. 파일을 열어 달력에 넣으세요.`);
+}
+$("#ics")?.addEventListener("click", () => savePickup($("#ics-msg")));
+const QUICK = { note: saveNote, share: shareBasket, ics: savePickup };
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-quick]"); if (b) QUICK[b.dataset.quick]($("#quick-msg")); });
 
 /* ---------- 라벨 돋보기 ---------- */
 const loupe = $("#loupe"), video = $("#loupe-video"), img = $("#loupe-img"), view = $("#loupe-view");

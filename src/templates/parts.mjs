@@ -46,7 +46,16 @@ export function topDetergent(ctx) {
   return best ? { row: best, product: ctx.products.find((p) => p.id === best.id) } : { row: null, product: null };
 }
 
-export const DEFAULT_BASKET = [{ id: "knit", qty: 1 }, { id: "towel", qty: 4 }, { id: "leggings", qty: 1 }, { id: "jeans", qty: 1 }];
+export const DEFAULT_BASKET = [{ id: "knit", qty: 1 }, { id: "towel", qty: 4 }, { id: "leggings", qty: 1 }, { id: "sweat", qty: 1 }];
+
+/** 옷 질문의 답에 가장 많이 나온 브랜드 가운데 공식 세탁 안내를 읽은 것. */
+export function topBrand(ctx, garment) {
+  for (const row of ctx.insights.brands[garment] || []) {
+    const care = row.care.map((id) => ctx.brandCare.find((b) => b.id === id)).filter((b) => b && b.garment === garment && b.wash !== "no_water");
+    if (care.length) return { row, care: care[0] };
+  }
+  return null;
+}
 
 export const crumbs = (ctx, trail) => {
   const all = [["울 빼고", `${ctx.site.base}/`], ...trail];

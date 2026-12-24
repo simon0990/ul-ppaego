@@ -2,27 +2,35 @@
 // 입력은 GenRank.com API v2 /questions/{slug}/results 의 responses[] 를 줄인 모양이다:
 //   { model_id, measured_at, week_start, text, entities: [{ id, slug, name, rank }] }
 
-// "울"은 겨울, 서울, 거울, 울트라, 울산에도 들어 있어서 앞뒤 글자를 본다.
-const WOOL = /(?<![가-힣])울(?=\s*(?:[·,\/&)\]]|이나|이랑|과|은|는|에|을|의|도|및|또는|소재|니트|의류|전용|코스|섬유|혼방|스웨터|실크|제품|샴푸|드라이|100|$|\s))|양모|모직|캐시미어|램스울|메리노|\bwool\b/i;
-const SILK = /실크|견직물|(?<![가-힣])견(?=\s*[,·\/)(])|\bsilk\b/i;
-const NEUTRAL = /중성\s*세제|울\s*전용\s*세제|울\s*샴푸|울샴푸/;
+// "울"은 겨울, 서울, 거울, 울트라, 울산에도 있고 "아이가 울 때"도 있어서 앞뒤를 본다.
+// "실크처럼 부드러운", "캐시미어 터치"는 옷감이 아니라 광고 표현이라 뺀다.
+const FEEL = String.raw`(?!\s*(?:처럼|같[은이]|터치|향|촉감|감촉|느낌))`;
+const WOOL = new RegExp(String.raw`(?<![가-힣])울(?=["”'’)\]\/·,&(]|\s*[\/·,&(]|\s?(?:이나|이랑|과 |은 |을 |의 |도 |만 |에는|에도|에 |이 섞|이 들|로 된|로 만든|및|또는|소재|니트|의류|전용|코스|섬유|혼방|스웨터|실크|제품|샴푸|드라이|100|세탁|세제|옷|코트|양모|캐시미어|등))|양모|모직|순모|램스울|메리노|캐시미어${FEEL}|(?<![가-힣])모\s*(?:소재|섬유|[·,\/]\s*(?:견|울|실크))|\bwool\b`, "i");
+const SILK = new RegExp(String.raw`(?<!트라 )실크${FEEL}|견직물|(?<![가-힣])견\s*(?:소재|섬유|의류|[·,\/)(])|\bsilk\b`, "i");
+const NEUTRAL = /중성\s*(?:액상\s*|액체\s*|세탁\s*)?세제(?!\s*(?:가|는)?\s*아니|\s*(?:가|는)?\s*아닙)|울\s*전용\s*세제|울\s*샴푸|pH[가는은이]?\s*중성/i;
 const LABEL = /세탁\s*(?:라벨|표시|택)|취급\s*표시|케어\s*라벨|라벨(?:을|의)?\s*(?:확인|표시)/;
 const ENZYME = /효소|프로테아제|\benzyme/i;
-const SOFTENER_AVOID = /(?:수건|타월|기능성|운동복|등산복|패딩|다운)[^.!?\n]{0,40}(?:피하|쓰지|사용하지|넣지|금지|좋지 않|떨어)/;
-const DETERGENT = /세제|세탁법|세탁 방법|손세탁|드라이클리닝|세탁망|세탁기/;
+const SOFTENER_AVOID = /(?:수건|타월|기능성|운동복|등산복|패딩|다운)[^.!?\n]{0,40}(?:피하세|피하는|쓰지 마|쓰지 않는|사용하지 마|사용하지 않는|넣지 마|넣지 않는|금지|좋지 않|떨어뜨|떨어질|떨어집)/;
+const DETERGENT = /세제|세탁\s*(?:법|방법|시|할|하[는면고지]|은|을|후|망|코스|주의)|손세탁|물세탁|드라이클리닝|건조기|세탁기(?!\s*(?:광고|브랜드|회사))/;
 
 export const RULES = { WOOL, SILK, NEUTRAL, LABEL, ENZYME, SOFTENER_AVOID, DETERGENT };
 
-/** 규칙에 걸린 첫 문장을 짧게 잘라 돌려준다. */
-export function sentenceWith(text, rule, max = 110) {
+/** 규칙에 걸린 첫 문장을 짧게 잘라 돌려준다. mask로 이름을 가리고 찾되, 돌려주는 것은 원문이다. */
+export function sentenceWith(text, rule, max = 110, mask = (s) => s) {
   const parts = String(text).split(/(?<=[.!?。])\s+|\n+/).map((s) => s.replace(/[*#`>|]/g, "").replace(/\s+/g, " ").trim()).filter(Boolean);
-  const hit = parts.find((s) => rule.test(s));
+  const hit = parts.find((s) => rule.test(mask(s)));
   if (!hit) return null;
   return hit.length > max ? hit.slice(0, max - 1).trimEnd() + "…" : hit;
 }
 
+/** 제품 이름 속의 "중성 세제", "울드라이" 같은 말은 답이 한 이야기가 아니므로 이름을 지우고 센다. */
+function maskNames(answer) {
+  const names = (answer.entities || []).map((e) => e.name || "").filter((n) => n.length >= 3).sort((a, b) => b.length - a.length);
+  return (text) => names.reduce((t, n) => t.replaceAll(n, " ○ "), String(text));
+}
+
 export function readAnswer(answer) {
-  const t = answer.text || "";
+  const mask = maskNames(answer), raw = answer.text || "", t = mask(raw);
   const wool = WOOL.test(t) || SILK.test(t);
   return {
     wool,
@@ -31,7 +39,7 @@ export function readAnswer(answer) {
     label: LABEL.test(t),
     softenerAvoid: SOFTENER_AVOID.test(t),
     washing: DETERGENT.test(t),
-    quote: sentenceWith(t, WOOL) || sentenceWith(t, SILK) || sentenceWith(t, NEUTRAL),
+    quote: sentenceWith(raw, WOOL, 110, mask) || sentenceWith(raw, SILK, 110, mask) || sentenceWith(raw, NEUTRAL, 110, mask),
   };
 }
 
@@ -44,10 +52,15 @@ const norm = (s) => String(s || "").toLowerCase().replace(/[\s·・\-_,.()[\]'"�
 export function matchProduct(name, products, { kind = null, form = null } = {}) {
   const n = norm(name);
   if (!n) return null;
-  const wantForm = /캡슐|팩세제|디스크|\bdiscs?\b|\bpacs?\b/i.test(name) ? "capsule" : /가루|분말|powder/i.test(name) ? "powder" : /액체|액상|리퀴드|젤|겔|liquid/i.test(name) ? "liquid" : form;
+  // 이름이 "울"용이라고 하면 울용 제품하고만 잇는다.
+  const forWool = /(?<![가-힣])울(?!트라)/.test(name);
+  const named = /캡슐|팩세제|디스크|\bdiscs?\b|\bpacs?\b/i.test(name) ? "capsule" : /가루|분말|powder/i.test(name) ? "powder" : /액체|액상|리퀴드|젤|겔|liquid/i.test(name) ? "liquid" : null;
+  const wantForm = named || form;
   let best = null;
   for (const p of products) {
     if (kind && p.kind !== kind) continue;
+    if (forWool && p.role !== "wool_ok") continue;
+    if (named && p.form !== named) continue;
     for (const key of [p.name, ...(p.aliases || [])]) {
       const k = norm(key);
       if (!k) continue;
@@ -61,8 +74,9 @@ export function matchProduct(name, products, { kind = null, form = null } = {}) 
 }
 
 export function matchBrand(name, brandCare) {
-  const n = norm(name);
-  return brandCare.filter((b) => [b.brand, ...(b.aliases || [])].some((a) => { const k = norm(a); return k.length >= 2 && (n === k || n.startsWith(k)); }));
+  const raw = String(name || "").toLowerCase().trim(), n = norm(name);
+  // "코스메틱"이 COS로, "안다르크"가 안다르로 이어지지 않게 뒤에 빈칸이나 괄호가 올 때만 앞부분 일치를 받는다.
+  return brandCare.filter((b) => [b.brand, ...(b.aliases || [])].some((a) => { const k = String(a).toLowerCase().trim(); return k.length >= 2 && (norm(k) === n || raw.startsWith(k + " ") || raw.startsWith(k + "(")); }));
 }
 
 /**
@@ -119,14 +133,17 @@ export function analyze(store, { questions, products, brandCare }) {
   const read = found.filter((r) => r.label.status !== "not_found");
   // "중성"이라고 적혔는데 단백질 분해 효소 이름이 성분에 있는 것
   const neutralProtease = read.filter((r) => /중성/.test(r.label.ph || "") && r.label.protease);
-  const woolBan = (l) => l.bans.includes("wool") || l.bans.includes("silk") || l.bans.includes("neutral_only");
+  const woolBan = (l) => ["wool", "silk", "neutral_only"].some((b) => l.bans.includes(b));
 
   return {
     week, weeks: [...recent], groups,
     detergents, softeners, brands,
+    // 이번 주에 처음 나온 세제 이름 (지난 3주 답에는 없던 것)
+    fresh: recent.size > 1 ? detergents.filter((d) => d.latest > 0 && d.latest === d.mentions).map((d) => ({ key: d.key, id: d.id, name: d.name, bans: d.id ? woolBan(byId.get(d.id).label) : null })) : [],
     stats: {
       detergentAnswers: total(groups.detergent),
       detergentWool: sum(groups.detergent, (a) => a.wool),
+      detergentCare: sum(groups.detergent, (a) => a.wool || a.neutral),
       detergentNeutral: sum(groups.detergent, (a) => a.neutral),
       detergentLabel: sum(groups.detergent, (a) => a.label),
       clothesAnswers: total(groups.clothes),

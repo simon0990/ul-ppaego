@@ -402,7 +402,7 @@
     },
     "dose": null,
     "kca": null,
-    "notes": "표시사항을 글자로 볼 수 있는 페이지를 찾지 못함. 제조사 이름도 확인 못 함."
+    "notes": null
   },
   {
     "id": "landorin-softener",
@@ -426,7 +426,7 @@
     },
     "dose": null,
     "kca": null,
-    "notes": "표시사항을 글자로 볼 수 있는 페이지를 찾지 못함. 제조사 이름도 확인 못 함."
+    "notes": null
   },
   {
     "id": "lenor-chosochwi",
@@ -483,6 +483,6 @@
     },
     "dose": null,
     "kca": null,
-    "notes": "표시사항을 글자로 볼 수 있는 페이지를 찾지 못함. 제조사 이름도 확인 못 함."
+    "notes": null
   }
 ]

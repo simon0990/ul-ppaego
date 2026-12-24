@@ -56,6 +56,7 @@ export function symbolsForLoad(load, size = 54) {
   if (load.id === "wool") add(DRAW.hand(temp, true), `손세탁 ${temp}℃ 중성세제`);
   else add(DRAW.machine(temp, { weak: /약하게/.test(load.spin), neutral }), `${temp}℃ 이하${/약하게/.test(load.spin) ? " 약하게" : ""}${neutral ? " 중성세제" : ""}`);
   if (load.dryer === "no") add(DRAW.notumble(), "건조기 금지");
+  else if (load.dryer === "mixed") { /* 옷마다 달라서 말로만 적는다 */ }
   else if (load.dryer === "low") add(DRAW.tumble(true), "건조기 저온");
   else if (load.dryer === "ok") add(DRAW.tumble(false), "건조기 가능");
   if (/뉘어/.test(load.dry)) add(DRAW.flat(/그늘/.test(load.dry)), "뉘어서 건조");
