@@ -2,7 +2,7 @@
 // 첫 HTML에 결과가 이미 있으므로, 목록(app.json)을 받지 못해도 화면은 남는다.
 import { sortBasket, encodeBasket, decodeBasket, pickupIcs } from "./engine.mjs";
 import { stageInner, stageLayout, stageModel, pieceTransform, stageAlt, shortName } from "./stage.js";
-import { reasonHtml, loadsHtml, loadsText, namedHtml, toldHtml, toldText, headHtml, labelSays, esc, weekText, OWN, OWN_CHOICES } from "./render.js";
+import { reasonHtml, loadsHtml, loadsText, namedHtml, toldHtml, toldText, headHtml, byHtml, labelSays, esc, weekText, OWN, OWN_CHOICES } from "./render.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -23,6 +23,7 @@ let result = null;   // 마지막 sortBasket 결과
 let minutes = 70;
 const state = { basket: (boot.basket || []).map((b) => ({ ...b })), detergent: boot.detergent || null, softener: null, compact: false };
 
+const weeksText = (t) => (app.stats.weeks === 4 ? t : t.replaceAll("이번 주까지 4주 동안", app.stats.weeks > 1 ? `이번 주까지 ${app.stats.weeks}주 동안` : "이번 주"));
 const say = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
 const notice = (id, html) => { const el = $(id); if (!el) return; el.hidden = !html; if (html) el.innerHTML = html; };
 const productOf = (id) => (id ? maps.products.get(id) || OWN[id] || null : null);
@@ -30,7 +31,7 @@ const productOf = (id) => (id ? maps.products.get(id) || OWN[id] || null : null)
 /* ---------- 목록 받기: 느릴 때, 실패했을 때 ---------- */
 let tries = 0;
 async function load() {
-  const slow = setTimeout(() => notice("#net", "세제와 옷 목록을 받는 데 시간이 걸리고 있습니다. 지금 결과는 처음 바구니 기준이고, 누른 옷은 받는 대로 담깁니다."), 4000);
+  const slow = setTimeout(() => notice("#net", "세제와 옷 목록을 받는 데 시간이 걸리고 있습니다. 지금 결과는 처음 바구니 기준이고, 누른 옷은 받는 대로 담깁니다."), 1500);
   const ctl = new AbortController();
   const stop = setTimeout(() => ctl.abort(), 20000);
   try {
@@ -116,7 +117,8 @@ function render({ first = false, from = null } = {}) {
     }
   }
   if ($("#headline").textContent !== result.headline) $("#headline").innerHTML = headHtml(result.headline);
-  $("#told").innerHTML = toldHtml(maps.dets.get(state.detergent), { sample: app.meta.sample, week: app.meta.week, models: app.stats.models, empty: !app.detergents.length });
+  $("#by").innerHTML = byHtml(det, maps.dets.get(state.detergent), app.stats.models);
+  $("#told").innerHTML = toldHtml(maps.dets.get(state.detergent), { sample: app.meta.sample, week: app.meta.week, empty: !app.detergents.length });
   document.body.classList.toggle("is-empty", !result.loads.length);
   $("#reason").innerHTML = reasonHtml(result, det);
   $("#strips").innerHTML = loadsHtml(result, { detergent: det, softener: soft });
@@ -126,8 +128,7 @@ function render({ first = false, from = null } = {}) {
   const knitBrand = maps.brands.get(state.basket.find((b) => b.id === "knit")?.brand)?.id;
   const knit = knitBrand ? (app.brands.knit || []).find((r) => r.care.includes(knitBrand)) : null;
   const row = maps.dets.get(state.detergent);
-  $("#det-credit").innerHTML = (det && !det.own && !row ? `<p class="det-why">이번 주까지 4주 동안의 AI 답에는 이 세제 이름이 나오지 않았습니다.</p>` : "") +
-    namedHtml({ sample: app.meta.sample, week: app.meta.week, questions: boot.questions, category: boot.category, det: row, knit, knitTotal: app.stats.knitAnswers });
+  $("#det-credit").innerHTML = weeksText( namedHtml({ sample: app.meta.sample, week: app.meta.week, questions: boot.questions, category: boot.category, det: row, knit, knitTotal: app.stats.knitAnswers }));
   syncRack();
   syncBrands();
   syncMinutes(first);
@@ -238,6 +239,8 @@ function openPicker(kind, from) {
   picker.showModal();
 }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openPicker(b.dataset.open, b); });
+// 찾는 말이 있으면 브라우저가 Esc를 지우기로 쓰므로 직접 닫는다
+$("#picker-q")?.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); picker.close(); } });
 $("#picker-q")?.addEventListener("input", () => maps && drawPicker());
 $("#picker-list")?.addEventListener("click", (e) => {
   const b = e.target.closest("[data-pick]"); if (!b || !maps) return;

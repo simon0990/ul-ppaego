@@ -66,7 +66,7 @@ export function reasonHtml(result, detergent) {
   const known = detergent.label?.status === "verified" || detergent.label?.status === "same_line";
   const all = result.loads.flatMap((l) => l.items);
   const blocked = all.filter((i) => i.match.status === "stop" || i.match.status === "shop"), check = all.filter((i) => i.match.status === "check");
-  const head = `<p class="tag-label__t">${esc(detergent.name)} 뒷면은</p>`;
+  const head = `<p class="tag-label__t">${esc(detergent.name)} 뒷면</p>`;
   const same = detergent.label?.status === "same_line" ? `<p class="tag-label__n">같은 제품군의 표시사항으로 확인했습니다.</p>` : "";
   const src = known && !detergent.own ? `<p class="tag-label__s">${sourceLink(detergent.label.source)}</p>` : "";
   const dq = uniq(blocked.flatMap((p) => p.match.quotes).filter((q) => q.side === "detergent"))[0];
@@ -99,14 +99,21 @@ export const headHtml = (text) => text.split(/(?<=고, |[로두], |니다\. )/).
 export const shortWeek = (w) => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(w || ""); return m ? `${Number(m[1])}월 ${Number(m[2])}일 주` : ""; };
 /** 숫자 바로 옆에 붙는 작은 출처. 원본 GenRank.com 쪽으로 간다. */
 export const srcTag = (href, week, sample) => `<a class="srctag" href="${esc(href)}" rel="noopener" target="_blank">${sample ? "견본 데이터, " : ""}GenRank.com, ${shortWeek(week)}</a>`;
+/** 큰 한 줄 위의 꼬리: 이 결과가 어느 세제 기준이고, 이번 주 AI 몇 곳이 그 세제를 말했는지. */
+export function byHtml(detergent, row, models) {
+  if (!detergent) return "";
+  if (detergent.own) return "직접 읽은 뒷면 기준";
+  const name = `<b>${esc(detergent.name)}</b>`;
+  return row?.now && models ? `이번 주 AI ${models}곳 가운데 ${row.now}곳이 말한 ${name} 기준` : row ? `최근 AI 답에 나온 ${name} 기준` : `${name} 기준. 최근 AI 답에는 나오지 않은 세제입니다`;
+}
+
 /** AI 답이 이 세제를 두고 한 말. 큰 줄은 센 숫자, 작은 줄은 답 한 토막이다. 바로 아래에 뒷면 문구가 온다. */
-export function toldHtml(det, { sample, week, models = 0, empty = false } = {}) {
+export function toldHtml(det, { sample, week, empty = false } = {}) {
   if (empty) return `<div class="ai"><p class="ai__t">AI 답</p><p class="ai__n">이번에는 AI 답을 받지 못했습니다.</p><p>세제 뒷면과 옷 라벨만으로 나눕니다. 답이 들어오면 여기에 다시 나옵니다.</p></div>`;
   if (!det) return "";
   const page = det.entitySlug ? `e/${det.entitySlug}` : `q/${det.questions[0]}`;
-  const now = det.now && models ? `이번 주에는 AI ${models}곳 가운데 ${det.now}곳이 이 세제를 말했습니다.` : "";
   const said = det.said ? `<blockquote><b>${esc(det.said.model)}</b> "${esc(det.said.text)}"</blockquote>` : "";
-  return `<div class="ai"><p class="ai__t">AI 답은</p><p class="ai__n">${esc(toldText(det))}</p>${said}<p class="ai__w">${now} ${srcTag(`https://www.genrank.com/ko-kr/${page}`, week, sample)}</p></div>`;
+  return `<div class="ai"><p class="ai__t">AI 답</p><p class="ai__n">${esc(toldText(det))}</p>${said}<p class="ai__w">${srcTag(`https://www.genrank.com/ko-kr/${page}`, week, sample)}</p></div>`;
 }
 
 /** 이 화면의 니트와 세제가 어디서 왔는지: 이번 주 AI 답에서 몇 개가 그 이름을 불렀나. */

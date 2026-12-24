@@ -1,7 +1,7 @@
 // 첫 화면: 바구니 도구, 결과, 이어서 할 일, AI 답을 뒤집어 본 벽, 쪽 목록.
 import { sortBasket, encodeBasket } from "../engine.mjs";
 import { stageInner, stageAlt } from "../client/stage.js";
-import { reasonHtml, loadsHtml, quoteHtml, namedHtml, toldHtml, srcTag, headHtml } from "../client/render.js";
+import { reasonHtml, loadsHtml, quoteHtml, namedHtml, toldHtml, srcTag, headHtml, byHtml } from "../client/render.js";
 import { esc, flat, countLink, credit, grQ, grE, grC, weekText, topDetergent, topBrand, DEFAULT_BASKET, categoryOf, josa } from "./parts.mjs";
 
 const pct = (a, b) => (b ? a / b : 0);
@@ -169,8 +169,8 @@ export function renderHome(ctx) {
 <div class="rackwrap"><p class="notice" id="net" role="status" hidden></p><h2 class="rack__h" id="rack-h">옷을 눌러 담으세요 <small>대야나 줄의 옷을 누르면 빠집니다</small></h2>
 <ul class="rack" id="rack" aria-labelledby="rack-h" tabindex="-1">${rackHtml(ctx, basket)}</ul>
 <p class="fine rack__note"><button type="button" class="link" id="empty">비우기</button> <button type="button" class="link" id="reset">처음대로</button> <label class="check"><input type="checkbox" id="compact"> 수건도 색깔 옷과 함께</label></p></div>
-<div class="verdict" id="verdict"><p class="verdict__h" id="headline" role="status" aria-live="polite">${headHtml(result.headline)}</p>
-<div id="told">${toldHtml(row, { sample: ctx.sample, week, models: ctx.insights.stats.models, empty: !ctx.insights.detergents.length })}</div>
+<div class="verdict" id="verdict"><p class="by" id="by">${byHtml(product, row, ctx.insights.stats.models)}</p><p class="verdict__h" id="headline" role="status" aria-live="polite">${headHtml(result.headline)}</p>
+<div id="told">${toldHtml(row, { sample: ctx.sample, week, empty: !ctx.insights.detergents.length })}</div>
 <div id="reason">${reasonHtml(result, product)}</div>
 <div class="quick" role="group" aria-label="이 결과로 이어서 할 일"><button type="button" data-quick="note">쪽지로 저장</button><button type="button" data-quick="share">돌리는 사람에게</button><button type="button" data-quick="ics"><span id="quick-min">${firstRun}분</span> 뒤 꺼내기 알림</button></div>
 <p class="fine keep">고른 세제와 옷은 이 기기에 남습니다. 다음 빨래 날에는 옷만 누르면 됩니다.</p><p class="quick__msg" id="quick-msg" role="status"></p><input class="act__url" id="share-url" readonly hidden aria-label="바구니 주소">

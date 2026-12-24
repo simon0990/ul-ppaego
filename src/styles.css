@@ -166,6 +166,9 @@ main { display: block; }
 .g__sub span { width: 24px; height: 24px; border-radius: 12px; border: 1.5px solid var(--ink); background: var(--satin); font-weight: 700; line-height: 20px; font-size: 1rem; }
 .rack__note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
 .stage .pc, .stage .tagg { cursor: pointer; }
+.pc-hit { fill: transparent; stroke: none; pointer-events: all; }
+.by { font-size: 0.8125rem; line-height: 1.45; margin-bottom: 2px; }
+.rule { color: var(--mute); margin-left: 4px; }
 /* AI가 한 말 위에 세제 뒷면 라벨을 덧댄다 */
 .ai { background: var(--tile-d); padding: 12px 14px 20px; font-size: 0.8125rem; line-height: 1.5; }
 .ai__t { font-weight: 700; font-size: 0.7812rem; }
@@ -173,7 +176,7 @@ main { display: block; }
 .ai blockquote { font-size: 0.8438rem; margin: 0 0 6px; }
 .is-empty #told, .is-empty .quick, .is-empty .keep { display: none; }
 .ai + *, #told:not(:empty) + #reason { margin-top: -10px; padding: 0 8px; position: relative; }
-.srctag { font-weight: 400; font-size: 0.75rem; color: var(--mute); white-space: nowrap; }
+.srctag { font-weight: 400; font-size: 0.75rem; color: var(--mute); }
 .cnt { font-weight: 700; font-size: 0.8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dir__t li > a.cnt { flex: 0 0 auto; text-decoration: underline; text-underline-offset: 3px; }
 .readit { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--ink); display: grid; gap: 8px; }
@@ -420,7 +423,7 @@ main { display: block; }
 }
 @media (min-width: 1000px) {
   .top { padding-top: 14px; }
-  .tool { display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 1fr); column-gap: 64px; grid-template-areas: "pitch verdict" "stage verdict" "rack result" "controls result" "acts result"; grid-template-rows: auto auto auto auto 1fr; align-items: start; }
+  .tool { display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 1fr); column-gap: 64px; grid-template-areas: "pitch verdict" "stage verdict" "rack verdict" "controls result" "acts result"; grid-template-rows: auto auto auto auto 1fr; align-items: start; }
   .pitch { grid-area: pitch; padding: 30px 0 4px; }
   .pitch h1 { font-size: 1.875rem; line-height: 1.25; }
   .pitch p { font-size: 0.9688rem; max-width: 31em; margin-top: 8px; }
@@ -436,7 +439,13 @@ main { display: block; }
   .rack__h { font-size: 1.125rem; margin-top: 14px; }
   .controls { grid-area: controls; }
   .result { grid-area: result; }
-  .rack { grid-template-columns: repeat(4, 1fr); }
+  .rack { grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .rack .flat { width: 44px; height: 44px; }
+  .g__add { min-height: 78px; padding: 6px 0 4px; }
+  .g__sub { width: 30px; height: 30px; }
+  .g__sub span { width: 20px; height: 20px; line-height: 16px; }
+  .g__q { min-width: 20px; height: 20px; line-height: 20px; right: 2px; top: 2px; }
+  .by { font-size: 0.9375rem; margin-bottom: 6px; }
   .result > h2 { margin-top: 28px; }
   .acts { grid-area: acts; }
   .wall h2, .labels h2, .dir h2 { font-size: 2.375rem; }

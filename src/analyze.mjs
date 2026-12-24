@@ -161,6 +161,7 @@ export function analyze(store, { questions, products, brandCare }) {
     fresh: recent.size > 1 ? detergents.filter((d) => d.latest > 0 && d.latest === d.mentions).map((d) => ({ key: d.key, id: d.id, name: d.name, bans: d.id ? woolBan(byId.get(d.id).label) : null })) : [],
     stats: {
       detergentAnswers: total(groups.detergent),
+      weeks: recent.size,
       models: new Set(groups.detergent.flatMap((q) => q.answers.filter((a) => a.week === week).map((a) => a.model))).size,
       detergentWool: sum(groups.detergent, (a) => a.wool),
       detergentCare: sum(groups.detergent, (a) => a.wool || a.neutral),

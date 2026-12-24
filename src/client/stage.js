@@ -49,7 +49,7 @@ function piece(p) {
   for (let i = copies - 1; i >= 0; i--) uses += `<use href="#g-${p.id}" width="120" height="120" x="${-i * 9}" y="${-i * 7}"/>`;
   const badge = p.qty > 1 ? `<g class="pc-qty"><circle cx="104" cy="16" r="15"/><text x="104" y="22.500" text-anchor="middle">${p.qty}</text></g>` : "";
   const check = p.check ? `<g class="pc-check"><circle cx="16" cy="16" r="15"/><text x="16" y="23" text-anchor="middle">?</text></g>` : "";
-  return `<g class="pc pc--${p.where}" data-key="${p.key}" style="transform:${pieceTransform(p)}">${uses}${badge}${check}</g>`;
+  return `<g class="pc pc--${p.where}" data-key="${p.key}" style="transform:${pieceTransform(p)}"><rect class="pc-hit" x="8" y="4" width="104" height="112"/>${uses}${badge}${check}</g>`;
 }
 
 function pegAndTag(p) {
