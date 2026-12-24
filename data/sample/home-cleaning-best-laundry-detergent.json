@@ -1,0 +1,812 @@
+{
+ "question": {
+  "slug": "home-cleaning-best-laundry-detergent",
+  "text": "캡슐 세탁세제 좋은 거 추천해 줘"
+ },
+ "answers": [
+  {
+   "model_id": "sample/a",
+   "model_name": "견본 AI 가",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 슈가버블 원샷 캡슐세탁세제, 테크 수퍼캡스 익스트림 클린 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 익스트림 클린 캡슐세제",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/b",
+   "model_name": "견본 AI 나",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 커클랜드 시그니춰 울트라 클린 팩세제, 라브아 실내건조 캡슐세제 아이리스&피오니, 액츠 캡슐세제 컴팩트 딥클린, 피지 모락셀라 냄새제거 캡슐세제, 비트 캡슐세제 울트라콤팩트 실내건조 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "라브아 실내건조 캡슐세제 아이리스&피오니",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "액츠 캡슐세제 컴팩트 딥클린",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "피지 모락셀라 냄새제거 캡슐세제",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "비트 캡슐세제 울트라콤팩트 실내건조",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/c",
+   "model_name": "견본 AI 다",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 슈가버블 원샷 캡슐세탁세제, 라브아 실내건조 캡슐세제 아이리스&피오니, 카포드 듀얼코어 4in1 캡슐세탁세제 (브라이트닝), 스너글 캡슐 세탁세제 허거블 코튼 클린 앤 케어 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "라브아 실내건조 캡슐세제 아이리스&피오니",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "카포드 듀얼코어 4in1 캡슐세탁세제 (브라이트닝)",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "스너글 캡슐 세탁세제 허거블 코튼 클린 앤 케어",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/d",
+   "model_name": "견본 AI 라",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 커클랜드 시그니춰 울트라 클린 팩세제, 퍼실 디스크 캡슐세제 (25g), 라브아 실내건조 캡슐세제 아이리스&피오니, 슈가버블 원샷 캡슐세탁세제, 테크 수퍼캡스 향기맥스 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "라브아 실내건조 캡슐세제 아이리스&피오니",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 향기맥스 캡슐세제",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/e",
+   "model_name": "견본 AI 마",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 커클랜드 시그니춰 울트라 클린 팩세제, 슈가버블 원샷 캡슐세탁세제, 피지 모락셀라 냄새제거 캡슐세제, 테크 수퍼캡스 향기맥스 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "피지 모락셀라 냄새제거 캡슐세제",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 향기맥스 캡슐세제",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/f",
+   "model_name": "견본 AI 바",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 테크 초고농축 캡슐세제, 액츠 퍼펙트 딥클린 캡슐세제, 퍼실 디스크 프로 (파우치), 테크 수퍼캡스 향기맥스 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 초고농축 캡슐세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "액츠 퍼펙트 딥클린 캡슐세제",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 프로 (파우치)",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 향기맥스 캡슐세제",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/a",
+   "model_name": "견본 AI 가",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 슈가버블 원샷 캡슐세탁세제, 테크 수퍼캡스 익스트림 클린 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 익스트림 클린 캡슐세제",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/b",
+   "model_name": "견본 AI 나",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 커클랜드 시그니춰 울트라 클린 팩세제, 라브아 실내건조 캡슐세제 아이리스&피오니 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "라브아 실내건조 캡슐세제 아이리스&피오니",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/c",
+   "model_name": "견본 AI 다",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 커클랜드 시그니춰 울트라 클린 팩세제, 슈가버블 원샷 캡슐세탁세제, 비트 라벤더 클린 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "비트 라벤더 클린 캡슐세제",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "model_id": "sample/d",
+   "model_name": "견본 AI 라",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 라브아 실내건조 캡슐세제 아이리스&피오니, 슈가버블 원샷 캡슐세탁세제, 테크 수퍼캡스 향기맥스 캡슐세제, 비트 라벤더 클린 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "라브아 실내건조 캡슐세제 아이리스&피오니",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 향기맥스 캡슐세제",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "비트 라벤더 클린 캡슐세제",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "model_id": "sample/e",
+   "model_name": "견본 AI 마",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 커클랜드 시그니춰 울트라 클린 팩세제, 액츠 캡슐세제 컴팩트 딥클린, 퍼실 디스크 실내건조 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "액츠 캡슐세제 컴팩트 딥클린",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 실내건조",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "model_id": "sample/f",
+   "model_name": "견본 AI 바",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 액츠 캡슐세제 컴팩트 딥클린, 피지 모락셀라 냄새제거 캡슐세제, 슈가버블 원샷 캡슐세탁세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "액츠 캡슐세제 컴팩트 딥클린",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "피지 모락셀라 냄새제거 캡슐세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/a",
+   "model_name": "견본 AI 가",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 액츠 캡슐세제 컴팩트 딥클린, 피지 모락셀라 냄새제거 캡슐세제, 워시테라피 캡슐세제, 터블 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "액츠 캡슐세제 컴팩트 딥클린",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "피지 모락셀라 냄새제거 캡슐세제",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "워시테라피 캡슐세제",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "터블 캡슐세제",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/b",
+   "model_name": "견본 AI 나",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 테크 수퍼캡스 파워 딥클린 캡슐세제, 테크 수퍼캡스 익스트림 클린 캡슐세제, 스너글 캡슐 세탁세제 허거블 코튼 클린 앤 케어, 피지 모락셀라 냄새제거 캡슐세제, 클라 5in1 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 파워 딥클린 캡슐세제",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 익스트림 클린 캡슐세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "스너글 캡슐 세탁세제 허거블 코튼 클린 앤 케어",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "피지 모락셀라 냄새제거 캡슐세제",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "클라 5in1 캡슐세제",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/c",
+   "model_name": "견본 AI 다",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 커클랜드 시그니춰 울트라 클린 팩세제, 라브아 실내건조 캡슐세제 아이리스&피오니, 테크 수퍼캡스 향기맥스 캡슐세제, 테크 수퍼캡스 익스트림 클린 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "라브아 실내건조 캡슐세제 아이리스&피오니",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 향기맥스 캡슐세제",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 익스트림 클린 캡슐세제",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/d",
+   "model_name": "견본 AI 라",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 커클랜드 시그니춰 울트라 클린 팩세제, 피지 모락셀라 냄새제거 캡슐세제, 테크 수퍼캡스 익스트림 클린 캡슐세제, 테크 수퍼캡스 파워 딥클린 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "피지 모락셀라 냄새제거 캡슐세제",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 익스트림 클린 캡슐세제",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 파워 딥클린 캡슐세제",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/e",
+   "model_name": "견본 AI 마",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 커클랜드 시그니춰 울트라 클린 팩세제, 액츠 캡슐세제 컴팩트 딥클린 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "액츠 캡슐세제 컴팩트 딥클린",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/f",
+   "model_name": "견본 AI 바",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 슈가버블 원샷 캡슐세탁세제, 테크 초고농축 캡슐세제, 비트 라벤더 클린 캡슐세제, 테크 수퍼캡스 익스트림 클린 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 초고농축 캡슐세제",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "비트 라벤더 클린 캡슐세제",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 익스트림 클린 캡슐세제",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/a",
+   "model_name": "견본 AI 가",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 슈가버블 원샷 캡슐세탁세제, 라브아 실내건조 캡슐세제 아이리스&피오니, 액츠 캡슐세제 컴팩트 딥클린 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "라브아 실내건조 캡슐세제 아이리스&피오니",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "액츠 캡슐세제 컴팩트 딥클린",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "model_id": "sample/b",
+   "model_name": "견본 AI 나",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 라브아 실내건조 캡슐세제 아이리스&피오니, 슈가버블 원샷 캡슐세탁세제, 액츠 캡슐세제 컴팩트 딥클린 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "라브아 실내건조 캡슐세제 아이리스&피오니",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "액츠 캡슐세제 컴팩트 딥클린",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "model_id": "sample/c",
+   "model_name": "견본 AI 다",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 커클랜드 시그니춰 울트라 클린 팩세제, 슈가버블 원샷 캡슐세탁세제, 액츠 캡슐세제 컴팩트 딥클린 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "액츠 캡슐세제 컴팩트 딥클린",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/d",
+   "model_name": "견본 AI 라",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 액츠 캡슐세제 컴팩트 딥클린, 슈가버블 원샷 캡슐세탁세제, 테크 수퍼캡스 향기맥스 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "액츠 캡슐세제 컴팩트 딥클린",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "슈가버블 원샷 캡슐세탁세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 향기맥스 캡슐세제",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/e",
+   "model_name": "견본 AI 마",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 퍼실 디스크 캡슐세제 (25g), 테크 수퍼캡스 파워 딥클린 캡슐세제, 테크 수퍼캡스 익스트림 클린 캡슐세제 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 파워 딥클린 캡슐세제",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "테크 수퍼캡스 익스트림 클린 캡슐세제",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/f",
+   "model_name": "견본 AI 바",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 커클랜드 시그니춰 울트라 클린 팩세제, 퍼실 디스크 캡슐세제 (25g), 피지 모락셀라 냄새제거 캡슐세제, 라브아 실내건조 캡슐세제 아이리스&피오니 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "커클랜드 시그니춰 울트라 클린 팩세제",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "퍼실 디스크 캡슐세제 (25g)",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "피지 모락셀라 냄새제거 캡슐세제",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "라브아 실내건조 캡슐세제 아이리스&피오니",
+     "rank": 4
+    }
+   ]
+  }
+ ]
+}

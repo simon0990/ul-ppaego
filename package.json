@@ -1,0 +1,16 @@
+{
+  "name": "ul-ppaego",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "울 빼고: AI가 권한 세제와 옷의 라벨을 맞대 보고 빨래를 나눠 주는 웹 서비스. 출처 GenRank.com",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "sample": "node scripts/sample.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "license": "MIT"
+}

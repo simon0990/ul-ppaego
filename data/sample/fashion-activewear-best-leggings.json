@@ -1,0 +1,836 @@
+{
+ "question": {
+  "slug": "fashion-activewear-best-leggings",
+  "text": "Y존 안 보이는 레깅스 추천해 줘"
+ },
+ "answers": [
+  {
+   "model_id": "sample/a",
+   "model_name": "견본 AI 가",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 룰루레몬, 안다르, 뮬라웨어, 견본 브랜드 1 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "model_id": "sample/b",
+   "model_name": "견본 AI 나",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 룰루레몬, 안다르, 뮬라웨어, 견본 브랜드 1, 견본 브랜드 2 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/c",
+   "model_name": "견본 AI 다",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 안다르, 룰루레몬, 견본 브랜드 1, 뮬라웨어 등이 있습니다. 울이나 실크는 중성세제로 따로 세탁하세요.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "model_id": "sample/d",
+   "model_name": "견본 AI 라",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 룰루레몬, 견본 브랜드 1, 뮬라웨어, 견본 브랜드 2, 안다르 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/e",
+   "model_name": "견본 AI 마",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 견본 브랜드 2, 안다르, 견본 브랜드 1 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/f",
+   "model_name": "견본 AI 바",
+   "week_start": "2026-12-20",
+   "measured_at": "2026-12-20T00:00:00Z",
+   "text": "[견본] 룰루레몬, 안다르, 견본 브랜드 1, 뮬라웨어 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "model_id": "sample/a",
+   "model_name": "견본 AI 가",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 룰루레몬, 견본 브랜드 1, 견본 브랜드 2, 안다르, 뮬라웨어 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/b",
+   "model_name": "견본 AI 나",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 룰루레몬, 견본 브랜드 1, 안다르, 견본 브랜드 2, 뮬라웨어 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/c",
+   "model_name": "견본 AI 다",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 안다르, 룰루레몬, 뮬라웨어, 견본 브랜드 2, 견본 브랜드 1 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/d",
+   "model_name": "견본 AI 라",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 견본 브랜드 2, 룰루레몬, 견본 브랜드 1, 뮬라웨어, 안다르 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/e",
+   "model_name": "견본 AI 마",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 뮬라웨어, 룰루레몬, 견본 브랜드 1, 안다르, 견본 브랜드 2 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/f",
+   "model_name": "견본 AI 바",
+   "week_start": "2026-12-13",
+   "measured_at": "2026-12-13T00:00:00Z",
+   "text": "[견본] 룰루레몬, 견본 브랜드 2, 뮬라웨어 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/a",
+   "model_name": "견본 AI 가",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 룰루레몬, 견본 브랜드 1, 안다르, 뮬라웨어 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "model_id": "sample/b",
+   "model_name": "견본 AI 나",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 안다르, 견본 브랜드 1, 룰루레몬 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/c",
+   "model_name": "견본 AI 다",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 안다르, 뮬라웨어, 견본 브랜드 1, 룰루레몬, 견본 브랜드 2 등이 있습니다. 울이나 실크는 중성세제로 따로 세탁하세요.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/d",
+   "model_name": "견본 AI 라",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 안다르, 견본 브랜드 1, 견본 브랜드 2, 룰루레몬, 뮬라웨어 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/e",
+   "model_name": "견본 AI 마",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 룰루레몬, 안다르, 견본 브랜드 2 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/f",
+   "model_name": "견본 AI 바",
+   "week_start": "2026-12-06",
+   "measured_at": "2026-12-06T00:00:00Z",
+   "text": "[견본] 뮬라웨어, 견본 브랜드 1, 안다르 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/a",
+   "model_name": "견본 AI 가",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 안다르, 룰루레몬, 견본 브랜드 2, 뮬라웨어 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "model_id": "sample/b",
+   "model_name": "견본 AI 나",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 룰루레몬, 안다르, 견본 브랜드 2, 견본 브랜드 1, 뮬라웨어 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/c",
+   "model_name": "견본 AI 다",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 견본 브랜드 2, 안다르, 뮬라웨어 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 3
+    }
+   ]
+  },
+  {
+   "model_id": "sample/d",
+   "model_name": "견본 AI 라",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 룰루레몬, 뮬라웨어, 견본 브랜드 1, 안다르, 견본 브랜드 2 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 5
+    }
+   ]
+  },
+  {
+   "model_id": "sample/e",
+   "model_name": "견본 AI 마",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 룰루레몬, 안다르, 견본 브랜드 1, 뮬라웨어 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 4
+    }
+   ]
+  },
+  {
+   "model_id": "sample/f",
+   "model_name": "견본 AI 바",
+   "week_start": "2026-11-29",
+   "measured_at": "2026-11-29T00:00:00Z",
+   "text": "[견본] 룰루레몬, 견본 브랜드 2, 견본 브랜드 1, 뮬라웨어, 안다르 등이 있습니다.",
+   "entities": [
+    {
+     "id": null,
+     "slug": null,
+     "name": "룰루레몬",
+     "rank": 1
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 2",
+     "rank": 2
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "견본 브랜드 1",
+     "rank": 3
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "뮬라웨어",
+     "rank": 4
+    },
+    {
+     "id": null,
+     "slug": null,
+     "name": "안다르",
+     "rank": 5
+    }
+   ]
+  }
+ ]
+}
