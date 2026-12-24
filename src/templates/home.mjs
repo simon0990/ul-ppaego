@@ -6,11 +6,12 @@ import { esc, flat, answerHtml, credit } from "../client/render.js";
 export const ON_HOME = ["knit", "sweat", "sportstee", "jeans", "towel", "shirt", "leggings", "underwear", "down", "fleece", "silk", "coat"];
 const START = { garments: ["knit", "sweat", "sportstee"], detergent: "persil-disc" };
 
-/** 첫 화면의 AI 한마디: AI 답에 나온 세제들 뒷면을 읽어 보니 울 같은 옷을 막은 것이 몇 개인지. 답이 없는 주에는 비운다. */
+/** 첫 화면의 AI 한마디: AI 답에 나온 세제들 뒷면을 읽어 보니 울 같은 옷을 막은 것이 몇 개인지. */
 function aiLine(ctx, knit) {
   const byId = new Map(ctx.detergents.map((d) => [d.id, d])), named = ctx.insights.detergents.map((r) => byId.get(r.id)).filter(isKnown);
   const no = named.filter((d) => ["detergent", "both"].includes(matchDetergent(knit, d).side)).length;
-  return named.length ? `<p>AI가 추천한 세제 ${named.length}개의 뒷면을 읽어 보니, ${no}개에 울 같은 옷엔 쓰지 말라고 적혀 있었어요. <a href="${ctx.site.base}/ai/">어떤 세제예요?</a></p><p class="src">${credit({ sample: ctx.sample })}</p>` : "";
+  if (!named.length) return `<p>이번 주에는 AI 답을 못 받아 왔어요. 옷 고르는 데는 문제없어요.</p>`;
+  return `<p>AI가 추천한 세제 ${named.length}개의 뒷면을 읽어 보니, ${no}개에 울 같은 옷엔 쓰지 말라고 적혀 있었어요. <a href="${ctx.site.base}/ai/">어떤 세제예요?</a></p><p class="src">${credit({ week: ctx.insights.week, sample: ctx.sample }, `/c/${ctx.questions.category.detergent}`)}</p>`;
 }
 
 export function renderHome(ctx) {

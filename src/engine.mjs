@@ -64,8 +64,8 @@ export function matchDetergent(g, d) {
   if (status) return done(status, "garment", reason, why);
   if (!known) return done("check", null, "이 세제 뒷면은 아직 못 읽었어요.");
   if (d.role === "wool_ok" && protein) return done("ok", null, "울에 쓰라고 만든 중성세제예요.");
-  if (needsNeutral) return done("ok", null, "중성세제라 괜찮아요.");
   if (protein) return done("ok", null, `뒷면에 물세탁하는 ${fiber}에는 써도 된다고 적혀 있어요.`);
+  if (needsNeutral) return done("ok", null, "중성세제라 괜찮아요.");
   return done("ok", null, "세제에도 옷에도 안 된다는 말이 없어요.");
 }
 

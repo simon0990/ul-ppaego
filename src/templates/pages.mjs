@@ -51,9 +51,9 @@ export function detergentPage(ctx, d) {
 <p class="lead">${verdict}</p><p>${esc(knit.reason)}</p>
 ${known && l.quote ? `<figure class="back"><figcaption>${esc(d.name)} 뒷면</figcaption><blockquote>${esc(l.quote)}</blockquote><p>${sourceLink(l.source)}</p></figure>` : ""}
 ${l.status === "same_line" ? `<p class="note">이 제품 뒷면은 직접 못 봐서, 같은 계열 제품 뒷면을 읽었어요.</p>` : ""}
-${pics("같이 넣지 마세요", out)}${known ? pics("같이 돌려도 돼요", ok) : ""}
+${pics("이 세제로는 빨지 마세요", out)}${known ? pics("이 세제로 빨아도 돼요", ok) : ""}
 ${d.dose?.text ? `<h2>얼마나 넣어요?</h2><p>${esc(d.dose.text)}</p>` : ""}
-<h2>AI는 뭐라고 했을까</h2><p>${row ? `세제를 추천해 달라는 말에 나온 AI 답 ${total}개 중 ${row.mentions}개가 이 세제를 얘기했어요. 그중에 울 얘기를 한 답은 ${row.told ? `${row.told}개예요` : "없었어요"}.` : `AI가 추천한 세제 중에 ${eun(esc(d.short))} 없었어요.`} <a href="${base}/ai/">AI가 한 말 보기</a></p>${src(ctx)}
+<h2>AI는 뭐라고 했을까</h2><p>${row ? `세제를 추천해 달라는 말에 나온 AI 답 ${total}개 중 ${row.mentions}개가 이 세제를 얘기했어요. 그중에 울 얘기를 한 답은 ${row.told ? `${row.told}개예요` : "없었어요"}.` : `AI가 추천한 세제 중에 ${eun(esc(d.short))} 없었어요.`} <a href="${base}/ai/">AI가 한 말 보기</a></p>${src(ctx, row?.entitySlug ? `/e/${row.entitySlug}` : row ? `/q/${row.questions[0]}` : `/c/${ctx.questions.category.detergent}`)}
 ${tryIt(ctx, ["knit", "sweat", "sportstee"], d.id, "이 세제로 해 보기")}
 </article>`;
   const says = `${verdict} ${knit.reason}`;
@@ -70,12 +70,11 @@ export function aiPage(ctx) {
 <h1>AI가 추천한 세제,<br>뒷면도 읽어 봤어요</h1>
 <p>GenRank.com은 매주 여러 AI한테 같은 걸 묻고 답을 모아 둬요. 최근 ${s.weeks > 1 ? `${s.weeks}주` : "한 주"} 답을 가져와서 세탁 얘기가 있는지 세어 봤어요.</p>
 <ul class="said"><li>${lead}</li><li>유연제를 추천한 답 ${s.softenerAnswers}개 중에 수건이나 운동복엔 넣지 말라고 한 답은 ${few(s.softenerAvoid)}.</li><li>옷을 추천한 답 ${s.clothesAnswers}개 중에 빠는 얘기를 한 답은 ${few(s.clothesWashing)}.</li></ul>
-${src(ctx)}
+${src(ctx, `/c/${Q.category.detergent}`)}
 <h2>AI가 자주 말한 세제</h2>
 <ul class="rows">${rows.slice(0, 10).map(row).join("") || "<li>이번에는 답을 못 받아 왔어요.</li>"}</ul>
 ${rows.length > 10 ? more(`${rows.length - 10}개 더 보기`, `<ul class="rows">${rows.slice(10).map(row).join("")}</ul>`) : ""}
 <p class="note">자주 나왔다고 좋은 세제라는 뜻은 아니에요. 많이 팔린 순서도 아니고요.</p>
-${src(ctx, "/c/" + Q.category.detergent)}
 <h2>AI한테 이렇게 물었대요</h2>${asked(Q.detergent)}${more("유연제랑 옷은 이렇게 물었어요", asked([...Q.softener, ...Q.clothes]))}
 <h2>세제 뒷면은 어디서 읽었어요?</h2><p>쇼핑몰 상품 설명이랑 만든 회사 안내에서 읽었어요. ${ctx.detergents.length}개를 찾아서 ${read}개를 읽었고, 나머지는 못 읽었다고 적어 뒀어요.</p>${more("찾아본 세제 다 보기", links(ctx, ctx.detergents))}
 <h2>어떻게 셌어요?</h2><p>답에 울, 실크, 중성세제, 세탁 같은 말이 나오는지 정해 둔 규칙으로 찾아요. 이 숫자는 GenRank.com이 발표한 게 아니라 울 빼고가 센 거예요. 매주 월요일에 새 답으로 다시 세요.</p>

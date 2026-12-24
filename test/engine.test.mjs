@@ -16,6 +16,7 @@ test("효소가 없는 중성세제는 안 된다고 하지 않고 통을 보라
 test("뒷면을 못 읽은 울 세제는 된다고 하지 않는다", () => { for (const id of ["beat-wool", "persil-wool", "frosch-wool"]) assert.notEqual(match("knit", id).status, "ok", id); });
 test("실크만 막은 뒷면은 실크에서만 세제 쪽 금지로 나온다", () => { assert.equal(match("silk", "actz-perfect-liquid").side, "both"); assert.equal(match("knit", "actz-perfect-liquid").side, "garment"); });
 test("솜털 옷에는 단백질 분해 효소 세제를 쓰지 않는다", () => assert.equal(match("puffer", "bluewash-capsule").status, "stop"));
+test("물세탁하는 울에 써도 된다고 적은 세제는 그 말을 까닭으로 댄다", () => { const m = match("knit", "tech-indoor-dry-liquid"); assert.equal(m.status, "ok"); assert.match(m.reason, /써도 된다고 적혀/); });
 test("울 전용 세제는 니트를 막지 않는다", () => assert.equal(match("knit", "aekyung-wool-shampoo").status, "ok"));
 test("뒷면을 못 읽은 세제는 된다고 말하지 않는다", () => { assert.equal(match("towel", "gel-punch").status, "check"); assert.equal(title(["towel"], "gel-punch"), "돌려도 될 것 같아요"); assert.match(ask(["towel"], "gel-punch").why, /못 읽었어요/); });
 

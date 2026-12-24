@@ -1,91 +1,77 @@
 # 울 빼고
 
-**세탁기 돌리기 전에, 빼야 할 옷을 골라 드립니다.** AI는 니트도 권하고 세제도 권합니다. 그 둘을 한 통에 넣어도 되는지는 세제 뒷면과 옷 라벨에 적혀 있습니다. 울 빼고는 두 라벨을 맞대 보고, 빼야 할 옷과 빨래를 몇 번 돌릴지 알려 주는 웹 서비스입니다.
+**이거 같이 빨아도 돼요?** 쓰는 세제랑 빨 옷을 누르면, 빼야 할 옷만 집어내 주는 웹 서비스예요.
 
 - 써 보기: https://simon0990.github.io/ul-ppaego/
-- AI 답 데이터 출처: [GenRank.com](https://www.genrank.com/ko-kr) API v2
+- 출처 [GenRank.com](https://www.genrank.com/ko-kr) (AI 답, API v2)
 - GenRank.com 개발·영상 공모전 2027 개발 트랙 출품작
 
 ![울 빼고 첫 화면](docs/screenshot.png)
 
-## 무엇을 하나
+## 어떻게 써요
 
-1. 옷 그림을 눌러 오늘 빨래를 빨간 고무대야에 담습니다. 대야의 옷을 누르면 빠집니다.
-2. 우리 집 세제를 고릅니다. 이번 주 AI 답에 나온 세제가 맨 위에 있고, 없으면 뒷면을 직접 읽고 세 칸 중 하나를 고릅니다.
-3. 같이 돌리면 안 되는 옷이 빨랫줄로 빠집니다. 이 세제가 나온 AI 답 가운데 몇 개가 울 이야기를 했는지, 뒷면에는 뭐라고 적혔는지가 원문 주소와 함께 나옵니다.
-4. 남은 빨래를 통으로 나누고, 통마다 세제, 물 온도, 코스, 유연제, 말리는 법을 적습니다.
-5. 결과를 세탁기 문에 붙일 쪽지 그림으로 저장하고, 빨래를 돌릴 사람에게 같은 바구니 주소를 보내고, 꺼낼 시간을 달력 알림(.ics)으로 받습니다. 뒷면 글씨가 작으면 카메라로 키워 보는 라벨 돋보기를 씁니다.
+1. 우리 집 세제를 골라요. AI가 자주 추천한 세제가 위에 있어요. 목록에 없으면 통 뒷면을 보고 셋 중 하나를 골라요.
+2. 빨 옷을 눌러요.
+3. "울 니트만 빼고 돌리세요"처럼 한마디로 답해 줘요. 까닭과 뺀 옷 빠는 법도 알려 줘요.
 
-## 실행 방법
+AI가 어떤 세제를 추천했고 그 뒷면에는 뭐라고 적혀 있는지는 [AI가 한 말](https://simon0990.github.io/ul-ppaego/ai/) 쪽에 따로 모았어요.
 
-Node 20 이상이 필요합니다.
+## 돌려 보기
+
+Node 20 이상이 필요해요.
 
 ```bash
 npm install
-npm test          # 규칙, 세는 법, API 오류 처리 시험
-npm run build     # dist/ 에 정적 파일을 만듭니다
+npm test
+npm run build     # dist/ 에 정적 파일이 생겨요
 npm run serve     # http://localhost:4173/ul-ppaego/
 ```
 
-키가 없으면 `data/sample` 의 견본 데이터로 만들어지고, 모든 화면에 "견본 데이터" 표시와 `noindex` 가 붙습니다. 실제 데이터는 이렇게 받습니다.
+키가 없으면 `data/sample` 의 연습용 답으로 만들어요. 숫자 옆에 "연습용"이라고 적히고 검색에도 안 걸려요. 진짜 답은 이렇게 받아요.
 
 ```bash
 GENRANK_API_KEY=... npm run sync && npm run build
 ```
 
-GitHub에서는 저장소의 Settings > Secrets and variables > Actions 에 `GENRANK_API_KEY` 를 넣으면 `.github/workflows/weekly.yml` 이 매주 새 측정을 받아 다시 배포합니다. 키는 저장소, 화면, 로그에 남지 않습니다.
+GitHub에서는 Settings > Secrets and variables > Actions 에 `GENRANK_API_KEY` 를 넣으면 [weekly.yml](.github/workflows/weekly.yml) 이 매주 새 답을 받아 다시 배포해요. 키는 저장소, 화면, 로그 어디에도 남지 않아요.
 
-## 사용한 GenRank.com API 경로
+## GenRank.com API를 쓰는 곳
 
 | 경로 | 쓰는 곳 |
 |---|---|
-| `GET /api/v2/questions/{slug}/results?language=ko` | 이번 주 AI 답 원문과 답에 나온 이름. 첫 화면의 세제, 세제별 언급 수, 답 벽 |
-| `GET /api/v2/questions/{slug}/results?language=ko&week=YYYY-MM-DD` | 지난 3주 답. 한 번 받은 주는 저장해 두고 다시 받지 않습니다 |
+| `GET /api/v2/questions/{slug}/results?language=ko` | 이번 주 AI 답. 세제 순서, 첫 화면의 AI 한마디, 세제마다 몇 번 나왔는지 |
+| `GET /api/v2/questions/{slug}/results?language=ko&week=YYYY-MM-DD` | 지난 3주 답. 한 번 받은 주는 다시 안 받아요 |
 
-질문 17개를 씁니다([data/questions.json](data/questions.json)). 세제 3개, 섬유유연제 1개, 니트·울코트·패딩·플리스·바람막이·레깅스·운동 티셔츠·맨투맨·린넨 셔츠·와이셔츠·청바지·언더웨어 13개입니다. 새 주가 측정되면 갱신합니다.
+질문은 17개예요([data/questions.json](data/questions.json)). 세제 3개, 유연제 1개, 옷 13개.
 
-### 저장하는 것과 저장하지 않는 것
+답 전문은 저장하지도 보여 주지도 않아요. 답에 나온 이름, 울이나 세탁 얘기를 했는지, 짧은 인용만 4주치 남겨요. GenRank.com [이용약관](https://www.genrank.com/terms)에 맞춘 거예요. 답이 몇 개인지는 GenRank.com이 발표한 게 아니라 울 빼고가 센 거예요.
 
-- `data/genrank/` 에는 답마다 부른 이름, 울·중성세제·세탁 이야기를 했는지, 화면에 보이는 짧은 인용만 4주치 저장합니다.
-- 답 전문은 저장소에도 화면에도 싣지 않습니다. 전문은 GenRank.com의 질문 쪽으로 이어 줍니다. GenRank.com [이용약관](https://www.genrank.com/terms) 3조가 지수의 전부나 상당한 부분을 다시 제공하지 말라고 하기 때문입니다.
-- 답의 수는 GenRank.com이 발표한 결과가 아니라 울 빼고가 그 답을 읽고 센 것입니다.
+## 같이 쓴 자료
 
-## 함께 엮은 자료
-
-| 자료 | 내용 | 파일 |
-|---|---|---|
-| 세제·유연제 표시사항 | 제조사, 판매처 상품정보에서 읽은 금지 옷감, 액성, 표준사용량. 문구마다 원문 주소와 확인일 | [data/labels-detergent.json](data/labels-detergent.json), [data/labels-softener.json](data/labels-softener.json) |
-| 옷 브랜드의 세탁 안내 | 유니클로, 노스페이스, 안다르 등 공식 안내 30개 | [data/brand-care.json](data/brand-care.json) |
-| 옷감별 세탁 규칙 | Woolmark, LG전자, LG생활건강, 한국의류학회지, KS K 0021 | [data/garments.json](data/garments.json) |
-| 한국소비자원 캡슐세제 시험 | 찬물에서 녹는 정도, 캡슐 하나의 빨래량 (비교공감 제2026-13호) | [data/labels-detergent.json](data/labels-detergent.json) 의 `kca` |
-
-## 판단은 이렇게 합니다
-
-- 규칙은 [src/engine.mjs](src/engine.mjs) 한 파일에 있습니다. 세제 뒷면이 막거나 옷 라벨이 막으면 뺍니다. 뒷면을 확인하지 못한 세제는 된다고 하지 않습니다.
-- AI 답 원문에서 울, 실크, 중성세제 이야기를 세는 규칙은 [src/analyze.mjs](src/analyze.mjs) 에 있습니다. "겨울", "서울", "울트라" 속의 "울"은 세지 않습니다.
-- AI가 자주 부른 이름은 품질 순위도 판매 순위도 아닙니다.
-- 옷과 통의 무게는 추정값입니다. 내 옷 안쪽 라벨이 다르면 라벨이 먼저입니다.
-
-## 오류가 나면
-
-- API가 느리거나 막히면 정해진 만큼 기다렸다 다시 부르고, 그래도 안 되면 저장해 둔 지난 답으로 만듭니다. 화면에 어느 주 답인지 적습니다.
-- 브라우저가 새 데이터를 받지 못해도 처음 받은 화면은 그대로 쓸 수 있고, 다시 받기 단추가 나옵니다.
-- 자바스크립트가 꺼져 있어도 첫 결과와 옷별, 세제별 쪽은 읽을 수 있습니다.
-
-이 상태들은 주소 뒤에 붙여 바로 볼 수 있습니다.
-
-| 주소 | 보이는 것 |
+| 자료 | 파일 |
 |---|---|
-| `?demo=slow` | 목록이 늦게 올 때 |
-| `?demo=error` | 목록을 받지 못했을 때와 다시 받기 |
-| `?demo=noanswer` | GenRank.com이 답을 하나도 주지 않은 주 |
-| `?demo=empty` | 바구니가 비었을 때 |
+| 세제 뒷면 문구. 69개를 찾아 57개를 읽었고, 문구마다 원문 주소와 읽은 날이 있어요 | [labels-detergent.json](data/labels-detergent.json) |
+| 유연제 뒷면 문구 | [labels-softener.json](data/labels-softener.json) |
+| 옷 만든 곳의 세탁 안내 30개 | [brand-care.json](data/brand-care.json) |
+| 옷감마다 빠는 법. Woolmark, LG전자, LG생활건강, 한국의류학회지 등 | [garments.json](data/garments.json) |
 
-## AI 도구와 다른 사람이 만든 것
+## 빼라 마라는 누가 정해요
 
-- 주제 조사, 자료 모으기, 코드, 옷 그림, 문구 초안, 시연 영상 녹화에 Claude(Claude Code)를 썼습니다. 빨래를 나누는 판단은 AI가 하지 않고 정해 둔 규칙이 합니다.
-- 글꼴: IBM Plex Sans KR (SIL OFL 1.1, [src/fonts/OFL-IBM-Plex-Sans-KR.txt](src/fonts/OFL-IBM-Plex-Sans-KR.txt)).
-- 공유 그림을 만드는 데 [@resvg/resvg-js](https://github.com/thx/resvg-js) (MPL-2.0)를 씁니다.
-- 제품명과 상표는 각 회사의 것입니다. 표시사항 문구는 확인을 위해 짧게 인용했습니다.
+AI가 그때그때 정하지 않아요. [engine.mjs](src/engine.mjs) 의 규칙이 정해요. 세제 뒷면이 막거나 옷이 막으면 빼요. 뒷면을 못 읽은 세제는 못 읽었다고 말해요. 답을 읽고 세는 규칙은 [analyze.mjs](src/analyze.mjs) 에 있어요. "겨울", "서울"의 "울"은 안 세요.
 
-코드는 [MIT](LICENSE) 라이선스입니다.
+AI가 자주 말한 세제가 좋은 세제나 많이 팔린 세제라는 뜻은 아니에요.
+
+## 잘 안 될 때
+
+- GenRank.com에서 답을 못 받으면 지난번에 받아 둔 답으로 만들어요.
+- 휴대폰이 목록을 못 받으면 첫 화면은 그대로 두고 "다시 받기"가 나와요. 주소 뒤에 `?demo=slow`, `?demo=error` 를 붙이면 볼 수 있어요.
+- 자바스크립트가 꺼져 있어도 첫 답과 나머지 쪽은 읽을 수 있어요.
+
+## AI로 만든 부분과 남이 만든 것
+
+- 자료 모으기, 코드, 그림, 문구 초안, 시연 영상 녹화에 Claude(Claude Code)를 썼어요.
+- 글꼴은 [주아](src/fonts/OFL-jua.txt)와 [Gothic A1](src/fonts/OFL-gothic-a1.txt)이에요. 둘 다 SIL OFL 1.1.
+- 공유 그림은 [@resvg/resvg-js](https://github.com/thx/resvg-js)(MPL-2.0)로 만들어요.
+- 제품 이름과 상표는 각 회사 것이에요. 뒷면 문구는 확인하려고 짧게 옮겼어요.
+
+코드는 [MIT](LICENSE) 라이선스예요.

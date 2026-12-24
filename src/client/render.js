@@ -4,8 +4,7 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&am
 export const GENRANK = "https://www.genrank.com/ko-kr";
 
 const ymd = (d) => /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
-/** "2026-12-20" → "12월 20일 주" */
-export const weekText = (w) => { const m = ymd(w); return m ? `${Number(m[2])}월 ${Number(m[3])}일 주` : ""; };
+const monthDay = (d) => { const m = ymd(d); return m ? `${Number(m[2])}월 ${Number(m[3])}일` : ""; };
 export const dayText = (d) => { const m = ymd(d); return m ? `${Number(m[1])}년 ${Number(m[2])}월 ${Number(m[3])}일` : ""; };
 
 export const flat = (id, cls = "") => `<svg class="flat c-${id}${cls ? ` ${cls}` : ""}" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-${id}"/></svg>`;
@@ -30,7 +29,8 @@ export function sheetHtml(a, base = "") {
   }).join("");
 }
 
-export const credit = ({ week, sample }, path = "") => `출처 <a href="${GENRANK}${path}" rel="noopener" target="_blank">GenRank.com</a>${sample ? " (지금은 연습용)" : week ? `, ${weekText(week)}` : ""}`;
+/** GenRank.com 답을 쓴 곳마다 붙는 출처. path 는 원본 쪽(질문, 이름, 카테고리)이다. */
+export const credit = ({ week, sample }, path = "") => `출처 <a href="${GENRANK}${path}" rel="noopener" target="_blank">GenRank.com</a>${sample ? " (지금은 연습용 숫자)" : `, ${monthDay(week)}에 물어본 답`}`;
 /** 목록에 없는 세제: 통 뒷면을 보고 셋 중 하나를 고른다. */
 const own = (id, short, label) => ({ id, short, own: true, name: "우리 집 세제", kind: "detergent", role: "general", form: "liquid", label: { bans: [], quote: null, ph: null, source: null, status: "verified", ...label } });
 export const OWN = Object.fromEntries([
