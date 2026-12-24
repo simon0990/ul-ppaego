@@ -1,7 +1,7 @@
 // 첫 화면: 바구니 도구, 결과, 이어서 할 일, AI 답을 뒤집어 본 벽, 쪽 목록.
 import { sortBasket, encodeBasket } from "../engine.mjs";
 import { stageInner, stageAlt } from "../client/stage.js";
-import { reasonHtml, loadsHtml, quoteHtml, namedHtml, toldHtml, srcTag } from "../client/render.js";
+import { reasonHtml, loadsHtml, quoteHtml, namedHtml, toldHtml, srcTag, headHtml } from "../client/render.js";
 import { esc, flat, countLink, credit, grQ, grE, grC, weekText, topDetergent, topBrand, DEFAULT_BASKET, categoryOf, josa } from "./parts.mjs";
 
 const pct = (a, b) => (b ? a / b : 0);
@@ -30,7 +30,7 @@ export function knitLine(s) {
 export function labelLine(s) {
   if (!s.labelsRead) return { h: "AI가 부른 세제의 뒷면을 아직 읽지 못했습니다", p: "판매처와 제조사 쪽에서 표시사항을 확인하는 대로 채웁니다." };
   const h = `뒷면을 읽은 세제 ${s.labelsRead}가지 가운데 ${s.labelsBanWool}가지가 울, 실크, 중성세제 전용 옷을 막았습니다`;
-  const named = `AI 답에 나온 세제 이름은 ${s.productsNamed}가지이고, 그중 ${s.labelsRead}가지의 뒷면 표시사항을 찾아 읽었습니다.`;
+  const named = `이번 주까지 4주 동안의 AI 답에 나온 세제 이름은 ${s.productsNamed}가지이고, 그중 ${s.labelsRead}가지의 뒷면 표시사항을 찾아 읽었습니다.`;
   if (s.labelsSilent === 0) return { h, p: `${named} 읽은 것은 모두 울이나 실크, 중성세제 전용 옷에 쓰지 말라고 적어 두었습니다.` };
   if (s.labelsBanWool === 0) return { h: `뒷면을 읽은 세제 ${s.labelsRead}가지, 울을 막은 것은 없습니다`, p: `${named} 울이나 실크를 빼라고 적은 것은 없었습니다. 적혀 있지 않다고 써도 된다는 뜻은 아닙니다.` };
   return { h, p: `${named} ${s.labelsBanWool}가지는 울이나 실크, 중성세제 전용 옷에 쓰지 말라고 적었고, ${s.labelsSilent}가지는 그런 말이 없습니다. 적혀 있지 않다고 써도 된다는 뜻은 아닙니다.` };
@@ -128,10 +128,10 @@ function labelsHtml(ctx) {
   const study = ctx.garments.find((g) => g.id === "silk").sources.find((x) => x.type === "academic");
   return `<section class="labels" id="labels" aria-labelledby="labels-h">
 <h2 id="labels-h">${t.h}</h2><p class="lede">${t.p}</p>
-<div class="labels__cols">
-<div><h3>울, 실크, 중성세제 전용 옷을 막은 뒷면 ${s.labelsBanWool}가지</h3><ul class="minis">${banned.slice(0, 4).map((r) => li(r, true)).join("") || `<li class="none">없습니다.</li>`}</ul></div>
-<div><h3>그 말이 없는 뒷면 ${s.labelsSilent}가지</h3><p class="fine">뒷면에 없을 뿐입니다. 울 니트와 실크는 어느 세제든 울 전용 중성세제로 따로 빱니다.</p><ul class="blank">${silent.slice(0, 5).map(quiet).join("") || `<li class="none">없습니다.</li>`}</ul></div>
+<div class="labels__one">
+<h3>울, 실크, 중성세제 전용 옷을 막은 뒷면 ${s.labelsBanWool}가지</h3><ul class="minis">${banned.slice(0, 4).map((r) => li(r, true)).join("") || `<li class="none">없습니다.</li>`}</ul>
 </div>
+<p class="fine">나머지 ${s.labelsSilent}가지 뒷면에는 그런 말이 없습니다. 적혀 있지 않을 뿐이라, 울 니트와 실크는 어느 세제든 울 전용 중성세제로 따로 빱니다.</p>
 <p><a class="btn btn--plain" href="${base}/detergent/">세제 뒷면 모두 보기</a></p>
 ${tricky.length ? `<div class="labels__tricky"><h3>중성이라고 적혔는데 단백질 분해 효소가 든 세제 ${tricky.length}가지</h3><p>울과 실크는 단백질 섬유입니다. 뒷면의 "중성"만 보고 니트를 넣으면 안 되는 까닭입니다. 성분 칸에 프로테아제나 서브틸리신이라는 이름이 적혀 있습니다.</p><ul class="blank">${tricky.map(quiet).join("")}</ul>${quoteHtml({ who: study.publisher, text: study.quote, ko: study.quote_ko, source: study })}</div>` : ""}
 ${credit(ctx, { q: ctx.questions.detergent.map((q) => q.slug), category: categoryOf(ctx, "detergent") })}
@@ -146,7 +146,7 @@ function linksHtml(ctx) {
   return `<section class="dir" aria-labelledby="dir-h"><h2 id="dir-h">옷 하나, 세제 하나씩 찾아보기</h2>
 <div class="dir__block" id="clothes"><h3>옷별 세탁법</h3><ul class="dir__g">${ctx.garments.map((g) => `<li><a href="${base}/wash/${g.id}/">${flat(g.id, { size: 64 })}<span>${esc(g.name)}</span></a></li>`).join("")}</ul></div>
 <div class="dir__block" id="detergents"><h3>AI 답에 많이 나온 세제 <small>답에 나온 횟수 순서. 품질이나 판매 순위가 아닙니다.</small></h3><ol class="dir__t">${named.slice(0, 6).map((d) => `<li><a href="${base}/detergent/${d.id}/">${esc(d.name)}</a>${countLink(d)}</li>`).join("")}</ol></div>
-<div class="dir__block"><h3>모아 보기</h3><ul class="dir__t dir__t--plain"><li><a href="${base}/detergent/">세제 뒷면 ${ctx.products.filter((p) => p.kind === "detergent").length}가지</a></li><li><a href="${base}/softener/">섬유유연제 ${softs}가지</a></li><li><a href="${base}/care/">옷 브랜드의 공식 세탁 안내 ${ctx.brandCare.length}개</a></li><li><a href="${base}/ask/">AI에게 물은 질문 ${asked}개</a></li></ul></div>
+<div class="dir__block"><h3>모아 보기</h3><ul class="dir__t dir__t--plain"><li><a href="${base}/detergent/">세제 뒷면 ${ctx.products.filter((p) => p.kind === "detergent" && p.label.status !== "not_found").length}가지</a></li><li><a href="${base}/softener/">섬유유연제 ${softs}가지</a></li><li><a href="${base}/care/">옷 브랜드의 공식 세탁 안내 ${ctx.brandCare.length}개</a></li><li><a href="${base}/ask/">AI에게 물은 질문 ${asked}개</a></li></ul></div>
 ${credit(ctx, { category: categoryOf(ctx, "detergent") })}
 </section>`;
 }
@@ -163,21 +163,22 @@ export function renderHome(ctx) {
   const body = `
 <section class="tool" aria-labelledby="pitch">
 <div class="pitch"><h1 id="pitch"><span>세탁기 돌리기 전에,</span> <span>빼야 할 옷을 골라 드립니다</span></h1>
-<p class="gap">${gapLine(ctx.insights.stats, srcTag(grC(categoryOf(ctx, "detergent")), week, ctx.sample))}</p></div>
+<p class="gap">${gapLine(ctx.insights.stats, srcTag(grC(categoryOf(ctx, "detergent")), week, ctx.sample))}</p><p class="notice" id="memo" role="status" hidden></p></div>
 <div class="stage" id="stage"><svg class="stage__svg" viewBox="0 -8 390 304" role="img" aria-labelledby="stage-alt"><title id="stage-alt">${esc(stageAlt(result, product))}</title><g id="stage-inner">${stageInner(result, product)}</g></svg>
 <button type="button" class="stage__det" data-open="detergent" aria-haspopup="dialog"><span class="vh" id="det-short">${esc(product ? product.name : "세제 고르지 않음")}.</span><em>세제 바꾸기</em></button></div>
 <div class="rackwrap"><p class="notice" id="net" role="status" hidden></p><h2 class="rack__h" id="rack-h">옷을 눌러 담으세요 <small>대야나 줄의 옷을 누르면 빠집니다</small></h2>
 <ul class="rack" id="rack" aria-labelledby="rack-h" tabindex="-1">${rackHtml(ctx, basket)}</ul>
 <p class="fine rack__note"><button type="button" class="link" id="empty">비우기</button> <button type="button" class="link" id="reset">처음대로</button> <label class="check"><input type="checkbox" id="compact"> 수건도 색깔 옷과 함께</label></p></div>
-<div class="verdict" id="verdict"><p class="verdict__h" id="headline" role="status" aria-live="polite">${esc(result.headline)}</p>
-<div id="told">${toldHtml(row, { sample: ctx.sample, week })}</div>
+<div class="verdict" id="verdict"><p class="verdict__h" id="headline" role="status" aria-live="polite">${headHtml(result.headline)}</p>
+<div id="told">${toldHtml(row, { sample: ctx.sample, week, models: ctx.insights.stats.models, empty: !ctx.insights.detergents.length })}</div>
 <div id="reason">${reasonHtml(result, product)}</div>
 <div class="quick" role="group" aria-label="이 결과로 이어서 할 일"><button type="button" data-quick="note">쪽지로 저장</button><button type="button" data-quick="share">돌리는 사람에게</button><button type="button" data-quick="ics"><span id="quick-min">${firstRun}분</span> 뒤 꺼내기 알림</button></div>
 <p class="fine keep">고른 세제와 옷은 이 기기에 남습니다. 다음 빨래 날에는 옷만 누르면 됩니다.</p><p class="quick__msg" id="quick-msg" role="status"></p><input class="act__url" id="share-url" readonly hidden aria-label="바구니 주소">
 <noscript><p class="noscript">이 브라우저는 자바스크립트가 꺼져 있어 옷을 바꿔 담을 수 없습니다. 위 결과는 처음 바구니 기준입니다. 아래 옷별, 세제별 쪽은 그대로 볼 수 있습니다.</p></noscript>
 <div id="det-credit">${namedHtml({ sample: ctx.sample, week, questions: qmap, category: ctx.questions.category.detergent, det: row, knit: knit?.row, knitTotal: ctx.insights.stats.knitAnswers })}</div>
+${freshHtml(ctx)}
 ${stale}
-<p class="notice" id="memo" hidden></p></div>
+</div>
 <div class="controls">
 <h2 class="h-sm">옷 브랜드를 알면 골라 주세요</h2>
 <p class="fine">브랜드의 공식 안내가 일반 규칙보다 먼저입니다. 같은 레깅스라도 안다르는 강력효소를 쓰지 말라고 적었습니다.</p>
@@ -185,7 +186,6 @@ ${stale}
 <h2 class="h-sm">우리 집 세제와 유연제</h2>
 <div class="picks"><button type="button" class="pick" data-open="detergent" aria-haspopup="dialog"><span class="pick__k">세제</span><span class="pick__v" id="pick-det">${esc(product ? product.name : "고르지 않음")}</span><span class="pick__go">바꾸기</span></button>
 <button type="button" class="pick" data-open="softener" aria-haspopup="dialog"><span class="pick__k">유연제</span><span class="pick__v" id="pick-soft">넣지 않음</span><span class="pick__go">고르기</span></button></div>
-${freshHtml(ctx)}
 <p class="fine">목록에는 AI 답에 나온 이름이 먼저 나옵니다. ${topSoft ? `유연제는 ${esc(josa(topSoft.name.split(" ")[0], "이", "가"))} 가장 많이 나왔습니다.` : ""}</p>
 </div>
 <div class="result" id="result"><h2>통마다 이렇게 돌리세요</h2>

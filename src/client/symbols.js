@@ -53,7 +53,7 @@ export function symbolsForLoad(load, size = 54) {
   if (load.id === "shop") { add(DRAW.nowash(), "물세탁 금지"); add(DRAW.dryclean(), "드라이클리닝"); return out; }
   const temp = load.maxTemp || 30;
   const neutral = load.detergent.use === "neutral";
-  if (load.id === "wool") add(DRAW.hand(temp, true), `손세탁 ${temp}℃ 중성세제`);
+  if (load.id === "wool" && !load.machine) add(DRAW.hand(temp, true), `손세탁 ${temp}℃ 중성세제`);
   else add(DRAW.machine(temp, { weak: /약하게/.test(load.spin), neutral }), `${temp}℃ 이하${/약하게/.test(load.spin) ? " 약하게" : ""}${neutral ? " 중성세제" : ""}`);
   if (load.dryer === "no") add(DRAW.notumble(), "건조기 금지");
   else if (load.dryer === "mixed") { /* 옷마다 달라서 말로만 적는다 */ }

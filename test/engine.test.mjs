@@ -43,11 +43,11 @@ test("뒷면을 확인하지 못한 세제는 된다고 말하지 않는다", ()
 test("수건과 기능성 옷에는 유연제를 넣지 않는다", () => { for (const id of ["towel", "leggings", "shell"]) assert.equal(matchSoftener(G.get(id), { id: "x" }).status, "stop"); });
 test("기본 바구니: 니트와 레깅스를 빼고 수건과 맨투맨을 한 번에 돌린다", () => {
   const r = basket([["knit"], ["towel", 4], ["leggings"], ["sweat"]], "kirkland-ultra-clean-pacs");
-  assert.equal(r.headline, "니트, 레깅스는 빼고, 한 번 돌리세요."); assert.equal(r.runs, 1); assert.equal(r.loads[0].title, "면 빨래 통");
+  assert.equal(r.headline, "니트, 레깅스는 빼고, 이 세제로 한 번 돌리세요."); assert.equal(r.runs, 1); assert.equal(r.loads[0].title, "면 빨래 통");
 });
 test("큰 글씨와 통 목록이 어긋나지 않는다", () => {
   assert.equal(basket([["down"]], "persil-disc").headline, "경량패딩은 중성세제로 따로 빠세요.");
-  assert.equal(basket([["knit"], ["towel", 4], ["leggings"], ["sweat"]], "aekyung-wool-shampoo").headline, "니트는 손으로, 레깅스는 모아 두고, 한 번 돌리세요.");
+  assert.equal(basket([["knit"], ["towel", 4], ["leggings"], ["sweat"]], "aekyung-wool-shampoo").headline, "니트는 손으로, 레깅스는 모아 두고, 이 세제로 한 번 돌리세요.");
   assert.equal(basket([["knit"]], "aekyung-wool-shampoo").headline, "니트는 이 세제로 손세탁하세요.");
   assert.equal(basket([["knit"]], "persil-disc").headline, "니트는 울 전용 중성세제로 손세탁하세요.");
   assert.equal(basket([["coat"]], "persil-disc").headline, "세탁기에 넣지 말고 세탁소에 맡기세요.");
@@ -72,4 +72,13 @@ test("공유 주소는 그대로 되돌아오고, 모르는 값은 버린다", (
 test("알림 파일은 UTC로 적는다", () => { const s = pickupIcs({ minutes: 70, title: "빨래 꺼내기", now: new Date("2026-12-27T14:00:00Z") }); assert.match(s, /DTSTART:20261227T151000Z/); assert.ok(s.endsWith("\r\n")); });
 test("옷 16가지 x 세제 전부: 멈추라고 할 때는 이유가 있고, 인용에는 원문 주소가 있다", () => {
   for (const g of G.values()) for (const d of D.values()) { const m = matchDetergent(g, d); assert.ok(m.reason, `${g.id} ${d.id}`); for (const q of m.quotes) assert.ok(q.text && q.source?.url, `${g.id} ${d.id}`); if (m.status === "stop") assert.ok(m.quotes.length, `근거 없음 ${g.id} ${d.id}`); }
+});
+
+test("브랜드가 세탁기 약한 코스를 허락한 니트는 손세탁이라고 하지 않는다", () => {
+  const cos = B.get("cos-wool"), knit = G.get("knit"), d = D.get("persil-disc");
+  const r = sortBasket({ garments: [{ garment: knit, qty: 1, brand: cos }, { garment: G.get("towel"), qty: 4 }], detergent: d });
+  const wool = r.loads.find((l) => l.id === "wool");
+  assert.equal(wool.slot, "apart"); assert.match(wool.method, /울·섬세 코스/);
+  assert.equal(r.headline, "니트는 빼고, 이 세제로 한 번 돌리세요.");
+  assert.equal(sortBasket({ garments: [{ garment: knit, qty: 1 }], detergent: d }).loads[0].slot, "hand");
 });

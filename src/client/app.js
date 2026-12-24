@@ -2,7 +2,7 @@
 // 첫 HTML에 결과가 이미 있으므로, 목록(app.json)을 받지 못해도 화면은 남는다.
 import { sortBasket, encodeBasket, decodeBasket, pickupIcs } from "./engine.mjs";
 import { stageInner, stageLayout, stageModel, pieceTransform, stageAlt, shortName } from "./stage.js";
-import { reasonHtml, loadsHtml, loadsText, namedHtml, toldHtml, toldText, labelSays, esc, weekText, OWN, OWN_CHOICES } from "./render.js";
+import { reasonHtml, loadsHtml, loadsText, namedHtml, toldHtml, toldText, headHtml, labelSays, esc, weekText, OWN, OWN_CHOICES } from "./render.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -41,6 +41,8 @@ async function load() {
     const res = await fetch(boot.data, { signal: ctl.signal });
     if (!res.ok) throw new Error(String(res.status));
     app = await res.json();
+    // ?demo=noanswer: GenRank.com 이 답을 하나도 주지 않은 주
+    if (new URLSearchParams(location.search).get("demo") === "noanswer") $(".gap").hidden = true, app = { ...app, detergents: [], softeners: [], brands: {}, stats: { ...app.stats, models: 0, detergentAnswers: 0, knitAnswers: 0 } };
     notice("#net", "");
     start();
   } catch {
@@ -80,7 +82,7 @@ function start() {
   }
   if (new URLSearchParams(location.search).get("demo") === "empty") state.basket = [];
   if (!store.ok) memo.push("이 브라우저는 저장소가 막혀 있어 바구니를 기억하지 못합니다. 지금 쓰는 데는 문제없습니다.");
-  if (memo.length) notice("#memo", memo.join(" "));
+  if (memo.length) { notice("#memo", memo.join(" ")); $(".gap").hidden = true; }
   const age = app.meta.week ? (Date.now() - Date.parse(app.meta.week + "T00:00:00+09:00")) / 864e5 : 0;
   if ((app.meta.failed || []).length || age > 10) $("#stale").hidden = false;
   $("#compact").checked = state.compact;
@@ -113,8 +115,9 @@ function render({ first = false, from = null } = {}) {
       el.animate([{ transform: start, opacity: was ? 1 : 0.2 }, { transform: to, opacity: 1 }], { duration: was ? 460 : 520, easing: "cubic-bezier(.2,.9,.25,1.05)" });
     }
   }
-  say($("#headline"), result.headline);
-  $("#told").innerHTML = toldHtml(maps.dets.get(state.detergent), { sample: app.meta.sample, week: app.meta.week });
+  if ($("#headline").textContent !== result.headline) $("#headline").innerHTML = headHtml(result.headline);
+  $("#told").innerHTML = toldHtml(maps.dets.get(state.detergent), { sample: app.meta.sample, week: app.meta.week, models: app.stats.models, empty: !app.detergents.length });
+  document.body.classList.toggle("is-empty", !result.loads.length);
   $("#reason").innerHTML = reasonHtml(result, det);
   $("#strips").innerHTML = loadsHtml(result, { detergent: det, softener: soft });
   say($("#det-short"), det ? `${det.name}.` : "세제 고르지 않음.");
@@ -192,7 +195,7 @@ $("#brands")?.addEventListener("change", (e) => {
   const b = state.basket.find((x) => x.id === id); if (b) { b.brand = e.target.value || null; render(); }
 });
 $("#empty")?.addEventListener("click", () => { if (maps) { state.basket = []; render(); } });
-$("#reset")?.addEventListener("click", () => { if (maps) { state.basket = boot.basket.map((b) => ({ ...b })); state.detergent = boot.detergent; state.softener = null; state.compact = false; $("#compact").checked = false; notice("#memo", ""); render(); } });
+$("#reset")?.addEventListener("click", () => { if (maps) { state.basket = boot.basket.map((b) => ({ ...b })); state.detergent = boot.detergent; state.softener = null; state.compact = false; $("#compact").checked = false; notice("#memo", ""); $(".gap").hidden = false; render(); } });
 $("#compact")?.addEventListener("change", (e) => { state.compact = e.target.checked; render(); });
 
 /* ---------- 세제, 유연제 고르기 ---------- */
@@ -218,6 +221,7 @@ function drawPicker() {
   const group = (title, note, list) => list.length ? `<h3>${title}<small>${note}</small></h3><ul>${list.map((p) => option(p, rows.get(p.id), cur)).join("")}</ul>` : "";
   let html = "";
   if (kind === "softener" && !q) html += `<ul><li><button type="button" class="popt" data-pick="" aria-pressed="${!cur}"><span class="popt__n">유연제 넣지 않음</span><span class="popt__m"></span><span class="popt__s">유연제 칸을 비워 둡니다.</span></button></li></ul>`;
+  if (!rows.size) html += `<p class="notice">이번에는 이 질문의 AI 답을 받지 못했습니다. 뒷면을 찾아본 제품만 보여 드립니다.</p>`;
   html += group(`이번 주 AI 답에 나온 ${kind === "detergent" ? "세제" : "유연제"}`, `${weekText(app.meta.week)}${app.meta.sample ? ", 견본 데이터" : ", 출처 GenRank.com"}. 답에 많이 나온 순서이고 품질 순위가 아닙니다.`, week);
   html += group("지난 3주 답에 나온 이름", "이번 주 답에는 없었습니다.", month);
   html += group("그 밖에 뒷면을 찾아본 제품", "AI 답에는 나오지 않았습니다.", rest);

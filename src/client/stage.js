@@ -11,7 +11,7 @@ export function stageModel(result) {
   for (const load of result.loads) for (const it of load.items) {
     const st = it.match.status;
     const brand = it.garment.brand?.brand;
-    const base = { key: it.garment.id, id: it.garment.id, name: `${brand && result.loads.length && it.qty ? `${brand} ` : ""}${shortName(it.garment)}`, qty: it.qty };
+    const base = { key: it.garment.id, id: it.garment.id, short: shortName(it.garment), name: `${brand && result.loads.length && it.qty ? `${brand} ` : ""}${shortName(it.garment)}`, qty: it.qty };
     if (st === "shop") hung.push({ ...base, tag: "세탁소로", warn: true });
     else if (st === "stop") hung.push({ ...base, tag: it.match.side === "garment" ? "이 세제는 안 됨" : "뒷면이 금지", warn: true });
     else if (load.slot === "keep") hung.push({ ...base, tag: "모아 두기", warn: false });
@@ -32,7 +32,7 @@ export function stageLayout(model) {
   model.hung.forEach((p, i) => {
     const x = 14 + (362 * (i + 0.5)) / Math.max(n, 1);
     const sag = 9 * (1 - ((x - 195) / 195) ** 2);
-    out.push({ ...p, where: "line", x: x - size / 2, y: 13 + sag, k: size / 120, r: 0, size, showTag: n <= 4 });
+    out.push({ ...p, where: "line", x: x - size / 2, y: 13 + sag, k: size / 120, r: 0, size, showTag: n <= 4, slot: n > 4 && n <= 7 ? 362 / n : 0 });
   });
   model.pile.slice(0, SLOTS.length).forEach((p, i) => {
     const [cx, top, r] = SLOTS[i];
@@ -55,6 +55,10 @@ function piece(p) {
 function pegAndTag(p) {
   const cx = p.x + p.size / 2, top = p.y;
   const peg = `<rect class="peg${p.warn ? " peg--warn" : ""}" x="${(cx - 4).toFixed(1)}" y="${(top - 6).toFixed(1)}" width="8" height="19" rx="2"/><path class="pegline" d="M${(cx - 4).toFixed(1)} ${(top + 3).toFixed(1)}h8"/>`;
+  if (p.slot) { // 옷이 많으면 이름만 적은 작은 꼬리표
+    const name = p.short, w = p.slot - 4, x = cx - w / 2, y = top + p.size - 4, fs = Math.min(10.5, (w - 5) / name.replace(/ /g, "").length);
+    return `<g class="tagg" data-for="${p.key}">${peg}<rect class="tag${p.warn ? " tag--warn" : ""}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="17" rx="1.5"/><text class="tag-n" style="font-size:${fs.toFixed(1)}px" x="${cx.toFixed(1)}" y="${(y + 12).toFixed(1)}" text-anchor="middle">${esc(name)}</text></g>`;
+  }
   if (!p.showTag) return `<g class="tagg" data-for="${p.key}">${peg}</g>`;
   const w = Math.max(50, Math.max(p.name.replace(/ /g, "").length * 10.8 + 4, p.tag.length * 8.8) + 14), x = cx - w / 2, y = top + p.size - 13;
   return `<g class="tagg" data-for="${p.key}">${peg}<rect class="tag${p.warn ? " tag--warn" : ""}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="31" rx="1.5"/><text class="tag-n" x="${cx.toFixed(1)}" y="${(y + 12.500).toFixed(1)}" text-anchor="middle">${esc(p.name)}</text><text class="tag-t" x="${cx.toFixed(1)}" y="${(y + 25).toFixed(1)}" text-anchor="middle">${esc(p.tag)}</text></g>`;

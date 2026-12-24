@@ -72,6 +72,7 @@ GitHub에서는 저장소의 Settings > Secrets and variables > Actions 에 `GEN
 |---|---|
 | `?demo=slow` | 목록이 늦게 올 때 |
 | `?demo=error` | 목록을 받지 못했을 때와 다시 받기 |
+| `?demo=noanswer` | GenRank.com이 답을 하나도 주지 않은 주 |
 | `?demo=empty` | 바구니가 비었을 때 |
 
 ## AI 도구와 다른 사람이 만든 것

@@ -47,7 +47,8 @@ const ABOUT = {
   shop: /드라이클리닝|dry.?clean/i,
   softener: /유연제|softener/i,
 };
-const firstOf = (g, ...topics) => { for (const t of topics) { const q = garmentSource(g, ABOUT[t]); if (q) return q; } return null; };
+/** 고른 브랜드가 직접 한 말이 있으면 그 말이 먼저다. */
+const firstOf = (g, ...topics) => { const all = topics.map((t) => garmentSource(g, ABOUT[t])).filter(Boolean); return all.find((q) => q.who.endsWith(" 안내")) || all[0] || null; };
 
 /**
  * 세제 하나와 옷 하나를 맞대 본다.
@@ -190,14 +191,16 @@ export function sortBasket({ garments, detergent = null, softener = null, compac
     load.maxTemp = load.id === "shop" || !temps.length ? null : Math.min(...temps);
     load.weightKg = Math.round(load.items.reduce((sum, i) => sum + (i.garment.weight_g || 0) * i.qty, 0) / 100) / 10;
     if (load.id === "light") load.title = lightTitle(load.items);
+    // 브랜드가 세탁기 약한 코스를 허락한 옷만 있으면 손세탁이라고 하지 않는다.
+    if (load.id === "wool" && load.items.every((i) => i.garment.care.wash !== "hand")) Object.assign(load, { ...SOFT, title: "울·실크 약한 코스", machine: true });
     const st = load.items.map((i) => i.match.status);
     load.detergent = { use: load.id === "shop" ? "none" : st.includes("stop") ? "neutral" : st.includes("check") ? "check" : "mine", wool: load.id === "wool" };
   }
-  const machine = (l) => l.id !== "shop" && l.id !== "wool";
-  const small = (l) => l.weightKg < SMALL_KG && ["delicate", "down", "under"].includes(l.id);
+  const machine = (l) => l.id !== "shop" && (l.id !== "wool" || l.machine);
+  const small = (l) => l.weightKg < SMALL_KG && ["wool", "delicate", "down", "under"].includes(l.id);
   const main = loads.some((l) => machine(l) && !small(l));
   for (const load of loads) {
-    load.slot = load.id === "shop" ? "shop" : load.id === "wool" ? "hand" : small(load) && main ? "keep" : load.detergent.use === "neutral" ? "apart" : "run";
+    load.slot = load.id === "shop" ? "shop" : load.id === "wool" && !load.machine ? "hand" : load.id !== "wool" && small(load) && main ? "keep" : load.detergent.use === "neutral" ? "apart" : "run";
     load.now = load.slot === "run" || load.slot === "apart";
     load.softenerUse = !softener ? "none" : load.items.some((i) => i.softener.status === "stop") ? "no" : "ok";
     const dryers = load.items.map((i) => i.garment.care.dryer);
@@ -234,8 +237,8 @@ export function headline(loads) {
     // 막힌 옷은 "빼고", 막힌 것은 아니지만 따로 가는 옷은 어떻게 할지를 말한다.
     const held = (i) => i.match.status !== "ok";
     const say = (list, verb) => (list.length ? `${nameList(list)} ${verb}, ` : "");
-    const ways = say(items(out).filter(held), "빼고") + say(items(by("hand")).filter((i) => !held(i)), "손으로") + say(items(by("keep")).filter((i) => !held(i)), "모아 두고");
-    if (ways) return `${ways}${n} 번 돌리세요.`;
+    const ways = say(items(out).filter(held), "빼고") + say(items(by("hand")).filter((i) => !held(i)), "손으로") + say(items(by("apart")).filter((i) => !held(i)), "따로") + say(items(by("keep")).filter((i) => !held(i)), "모아 두고");
+    if (ways) return `${ways}${run.every((l) => l.detergent.use === "mine") ? "이 세제로 " : ""}${n} 번 돌리세요.`;
     return run.some((l) => l.detergent.use === "check") ? `뒷면을 확인하고 ${n} 번 돌리세요.` : run.length > 1 ? `빼야 할 옷은 없습니다. ${n} 번에 나눠 돌리세요.` : "빼야 할 옷은 없습니다. 한 번에 돌리세요.";
   }
   if (by("apart").length) return `${nameList(items(by("apart")))} 중성세제로 따로 빠세요.`;

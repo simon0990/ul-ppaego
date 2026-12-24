@@ -120,9 +120,9 @@ export function analyze(store, { questions, products, brandCare }) {
         const r = resolve(e, q);
         if (!r || seen.has(r.key)) continue;
         seen.add(r.key);
-        const row = map.get(r.key) || { ...r, mentions: 0, latest: 0, prev: 0, told: 0, said: null, models: new Set(), questions: new Set(), entitySlug: e.slug || null };
+        const row = map.get(r.key) || { ...r, mentions: 0, latest: 0, prev: 0, told: 0, said: null, models: new Set(), now: new Set(), questions: new Set(), entitySlug: e.slug || null };
         row.mentions += 1;
-        if (a.week === week) row.latest += 1;
+        if (a.week === week) { row.latest += 1; row.now.add(a.model); }
         if (a.week === before) row.prev += 1;
         // 화면에 옮겨 보일 답 한 토막: 가장 최근 주에서, 이름을 두고 가장 길게 말한 답
         const about = sentenceAbout(a.text, e.name), old = row.said;
@@ -132,7 +132,7 @@ export function analyze(store, { questions, products, brandCare }) {
         map.set(r.key, row);
       }
     }
-    return [...map.values()].map((r) => ({ ...r, models: [...r.models], questions: [...r.questions] })).sort((a, b) => b.mentions - a.mentions || b.latest - a.latest || a.key.localeCompare(b.key));
+    return [...map.values()].map((r) => ({ ...r, models: [...r.models], now: r.now.size, questions: [...r.questions] })).sort((a, b) => b.mentions - a.mentions || b.latest - a.latest || a.key.localeCompare(b.key));
   };
   const cleaning = /세제|캡슐|디스크|젤|겔|세탁|파워|클린|워시|비트|퍼실|액츠|리큐|테크|커클랜드|persil|kirkland/i;
   const productRow = (e, q) => {
@@ -161,6 +161,7 @@ export function analyze(store, { questions, products, brandCare }) {
     fresh: recent.size > 1 ? detergents.filter((d) => d.latest > 0 && d.latest === d.mentions).map((d) => ({ key: d.key, id: d.id, name: d.name, bans: d.id ? woolBan(byId.get(d.id).label) : null })) : [],
     stats: {
       detergentAnswers: total(groups.detergent),
+      models: new Set(groups.detergent.flatMap((q) => q.answers.filter((a) => a.week === week).map((a) => a.model))).size,
       detergentWool: sum(groups.detergent, (a) => a.wool),
       detergentCare: sum(groups.detergent, (a) => a.wool || a.neutral),
       detergentNeutral: sum(groups.detergent, (a) => a.neutral),

@@ -167,11 +167,11 @@ main { display: block; }
 .rack__note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
 .stage .pc, .stage .tagg { cursor: pointer; }
 /* AI가 한 말 위에 세제 뒷면 라벨을 덧댄다 */
-.ai { background: var(--tile-d); padding: 12px 14px 20px; font-size: 0.8438rem; line-height: 1.55; }
+.ai { background: var(--tile-d); padding: 12px 14px 20px; font-size: 0.8125rem; line-height: 1.5; }
 .ai__t { font-weight: 700; font-size: 0.7812rem; }
-.ai__t span { font-weight: 400; margin-left: 4px; }
-.ai blockquote { font-size: 0.9375rem; margin: 3px 0 6px; }
-.ai__n { font-weight: 700; }
+.ai__n { font-weight: 700; font-size: 1.0625rem; line-height: 1.45; letter-spacing: -0.02em; margin: 3px 0 6px; }
+.ai blockquote { font-size: 0.8438rem; margin: 0 0 6px; }
+.is-empty #told, .is-empty .quick, .is-empty .keep { display: none; }
 .ai + *, #told:not(:empty) + #reason { margin-top: -10px; padding: 0 8px; position: relative; }
 .srctag { font-weight: 400; font-size: 0.75rem; color: var(--mute); white-space: nowrap; }
 .cnt { font-weight: 700; font-size: 0.8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -179,9 +179,13 @@ main { display: block; }
 .readit { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--ink); display: grid; gap: 8px; }
 .readit button { min-height: 44px; padding: 8px 12px; text-align: left; background: #fff; border: 1.5px solid var(--ink); border-radius: 2px; font-weight: 700; font-size: 0.8438rem; }
 .keep { margin-top: 8px; }
-.rackwrap .notice { margin: 6px 0 8px; }
+.rackwrap .notice, .pitch .notice { margin: 6px 0 8px; }
 .no-data .rack, .no-data .rack__note { opacity: 0.4; pointer-events: none; }
-.pitch h1 span { display: inline-block; }
+.pitch h1 span, .verdict__h span { display: inline-block; white-space: pre-wrap; }
+.minis li { display: grid; grid-template-rows: 1fr auto; }
+.labels__one { margin-top: 20px; }
+.labels__one h3 { font-size: 0.9375rem; margin-bottom: 8px; }
+.labels__one + .fine { margin: 10px 0 14px; }
 .brands { display: grid; gap: 6px; }
 .brands li { display: grid; grid-template-columns: 5.5em 1fr; align-items: center; gap: 8px; }
 .brands label { font-weight: 700; font-size: 0.8438rem; }
@@ -388,7 +392,7 @@ main { display: block; }
 .plain--q q { display: block; quotes: none; font-size: 0.8125rem; line-height: 1.5; margin-top: 3px; }
 .plain--q small { display: block; margin: 2px 0 0; }
 .tablewrap { overflow-x: auto; background: var(--satin); padding: 4px 12px 8px; }
-.care { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 0.8438rem; }
+.care { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 0.8438rem; }
 .care th, .care td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.16); font-weight: 400; vertical-align: middle; }
 .care thead th { font-weight: 700; border-bottom: 1px solid var(--ink); }
 .care tbody a { display: flex; align-items: center; gap: 8px; font-weight: 700; min-height: 44px; }
@@ -423,8 +427,9 @@ main { display: block; }
   .stage { grid-area: stage; margin: 0; }
   .verdict { grid-area: verdict; padding-top: 30px; }
   .verdict__h { font-size: 2.875rem; line-height: 1.18; margin-bottom: 20px; max-width: 12em; }
-  .ai { font-size: 0.9375rem; max-width: 576px; }
-  .ai blockquote { font-size: 1.0625rem; }
+  .ai { font-size: 0.875rem; max-width: 576px; padding: 16px 18px 26px; }
+  .ai__n { font-size: 1.25rem; }
+  .ai blockquote { font-size: 0.9375rem; }
   .verdict .tag-label { max-width: 560px; padding: 24px 18px 26px; }
   .verdict .tag-label blockquote, .verdict .tag-label__silent { font-size: 1.125rem; }
   .rackwrap { grid-area: rack; }
